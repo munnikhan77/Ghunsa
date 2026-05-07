@@ -1,5 +1,5 @@
 <template>
-  <header class="w-full z-[9999] bg-white sticky top-0 shadow-sm flex flex-col">
+ <header class="w-full z-[9999] bg-white sticky top-0 flex flex-col">
     <div class="bg-[#EAF6FC] px-4 sm:px-6 lg:px-[120px] py-3 sm:py-4 flex items-center justify-between">
       
       <!-- Logo -->
@@ -24,7 +24,7 @@
         <input 
           type="text" 
           placeholder="Search here" 
-          class="w-full bg-white border border-gray-100 rounded-full py-2.5 pl-11 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all shadow-sm" 
+          class="w-full bg-white border border-gray-100 rounded-full py-2.5 pl-11 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all " 
         />
       </div>
 
@@ -40,10 +40,18 @@
           </svg>
         </div>
 
-        <button class="bg-[#2FA4D9] hover:bg-[#258ab8] text-white px-6 sm:px-8 py-2.5 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-lg">
+           <nav>
+        <NuxtLink  
+        to="/donate"
+          
+        >
+          <button class="bg-[#2FA4D9] hover:bg-[#258ab8] text-white px-6 sm:px-8 py-2.5 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-lg">
           Donate
         </button>
 
+        </NuxtLink>
+      </nav>
+     
         <button class="md:hidden text-gray-600 hover:text-gray-900 focus:outline-none" @click="showMobileMenu = !showMobileMenu">
           <svg v-if="!showMobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>

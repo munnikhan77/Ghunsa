@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <path d="M10 32L20 8L30 32" stroke="#E77619" stroke-width="2.5" fill="none"/>
+  <path d="M13 26H27" stroke="#E77619" stroke-width="2"/>
+  <text x="36" y="25" font-family="'Noto Sans', sans-serif" font-size="12" font-weight="700" fill="#333">AMBITION</text>
+  <text x="36" y="37" font-family="'Noto Sans', sans-serif" font-size="10" font-weight="600" fill="#E77619">GURU</text>
+</svg>

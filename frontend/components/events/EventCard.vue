@@ -1,11 +1,11 @@
 <template>
   <div
-    class="relative w-full h-[360px] rounded-[16px] overflow-hidden group bg-white shadow-[0_4px_4px_rgba(0,0,0,0.04),0_4px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+    class="relative w-full h-[390px] rounded-[16px] overflow-hidden group bg-white shadow-[0_4px_4px_rgba(0,0,0,0.04),0_4px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
     <img :src="imageSrc" :alt="title"
       class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
 
     <div
-      class="absolute top-4 right-4 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-gray-800 tracking-wide z-10">
+      class="absolute top-4 right-4 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-[#454F5D] tracking-wide z-10">
       {{ date }}
     </div>
 

@@ -829,11 +829,6 @@
     "@floating-ui/utils" "^0.2.10"
     vue-demi ">=0.13.0"
 
-"@hugeicons-pro/core-solid-sharp@^3.1.0":
-  version "3.3.0"
-  resolved "https://npm.hugeicons.com/@hugeicons-pro/core-solid-sharp/-/core-solid-sharp-3.3.0.tgz#cd0bcb8ab0d00e29b8b779e309ac2ab519209c29"
-  integrity sha512-lwB+dIYHDZKg1r90nGgaf9jiEdZPLVmpZsvpx6hdGzY8Wx7IGAGb8oxs2CJ2pYU1Qw5VI8KVYhKrTVLyjzA7pA==
-
 "@hugeicons-pro/core-stroke-rounded@^1.0.16":
   version "1.0.16"
   resolved "https://npm.hugeicons.com/@hugeicons-pro/core-stroke-rounded/-/core-stroke-rounded-1.0.16.tgz"
@@ -2654,6 +2649,11 @@
   version "0.0.21"
   resolved "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.21.tgz"
   integrity sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==
+
+"@types/youtube@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@types/youtube/-/youtube-0.2.0.tgz#6ab06ea67a301e42cd732d2bd0cf6532c40487f3"
+  integrity sha512-Y+y6RKuqhurm5yWfUt3eT2QdHZNl09+OT86I2yOKGfJzTZCaR5eSf6m7zIGnlUHiUuYm4i/hUTDJ++E53OVh0g==
 
 "@typescript-eslint/eslint-plugin@^8.39.1":
   version "8.41.0"
@@ -5757,6 +5757,11 @@ levn@^0.4.1:
   dependencies:
     prelude-ls "^1.2.1"
     type-check "~0.4.0"
+
+libphonenumber-js@^1.12.41:
+  version "1.12.42"
+  resolved "https://registry.yarnpkg.com/libphonenumber-js/-/libphonenumber-js-1.12.42.tgz#794db17340b0a04f8d193b65dc7998e3e6e1088c"
+  integrity sha512-oKQFPTibqQwZZkChCDVMFVJXMZdyJNqDWZWYNn8BgyAaK/6yFJEowxCY0RVFirRyWP63hMRuKlkSEd9qlvbWXg==
 
 lightningcss-darwin-arm64@1.30.1:
   version "1.30.1"

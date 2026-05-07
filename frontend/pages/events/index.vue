@@ -5,7 +5,7 @@
       <p class="text-gray-500 text-sm sm:text-base">A Long description will be written here</p>
     </div>
 
-    <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px]">
+    <div class="web-container mx-auto">
       <div
         v-if="displayedEvents.length"
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8"

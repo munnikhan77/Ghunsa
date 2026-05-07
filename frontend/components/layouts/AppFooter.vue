@@ -27,6 +27,7 @@
           </div>
 
           <h1 class="text-white font-bold text-3xl sm:text-4xl md:text-5xl xl:text-[52px] leading-[1.15] mt-1">
+            Your Support
             <span class="text-[#FF6B9D]">Changes</span>
             <br />Everything.
           </h1>
