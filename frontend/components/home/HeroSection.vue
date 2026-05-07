@@ -23,9 +23,8 @@
       />
     </div>
 
-   
-    <div class=" mt-[20px] absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10">
-      <div class="max-w-5xl">
+    <div class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10">
+      <div class="max-w-5xl translate-y-12">
         <h1 
           class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-transparent select-none font-sans" 
           style="-webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.95); text-stroke: 1.5px rgba(255, 255, 255, 0.95); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"
@@ -39,7 +38,7 @@
       class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10"
       :style="{ clipPath: `inset(0 0 0 ${sliderPos}%)` }"
     >
-      <div class="max-w-5xl">
+      <div class="max-w-5xl translate-y-12">
         <h1 class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-white select-none font-sans" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));">
           Education For All,<br />Everywhere.
         </h1>
@@ -55,21 +54,20 @@
       </NuxtLink>
     </div>
 
-    <!-- Vertical Split Slider Handle Line -->
     <div 
       class="absolute top-0 bottom-0 z-30 w-[1.5px] bg-white pointer-events-none"
       :style="{ left: `${sliderPos}%` }"
     >
       <div 
-        class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5    shadow-2xl pointer-events-auto cursor-grab active:cursor-grabbing hover:scale-110 active:scale-95 transition-transform"
+        class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 shadow-2xl pointer-events-auto cursor-grab active:cursor-grabbing hover:scale-110 active:scale-95 transition-transform"
         :style="{ top: `${handleY}%` }"
         @mousedown="startDragging"
         @touchstart="startDragging"
       >
-        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
           <path d="M14 19l-7-7 7-7v14z"/>
         </svg>
-        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
           <path d="M10 5l7 7-7 7V5z"/>
         </svg>
       </div>
@@ -85,14 +83,13 @@ import heroBefore from "assets/img/home/hero_before.png";
 import heroAfter from "assets/img/home/hero-after.png";
 
 const sliderContainer = ref<HTMLElement | null>(null);
-const sliderPos = ref(50); // Currently rendered X position
-const targetPos = ref(50); // Intended target X position
-const handleY = ref(50); // Currently rendered Y position (defaults to middle)
-const targetY = ref(50); // Intended target Y position
+const sliderPos = ref(50);
+const targetPos = ref(50);
+const handleY = ref(50);
+const targetY = ref(50);
 const isDragging = ref(false);
 let animationFrameId: number | null = null;
 
-// Smooth double-axis lerp animation loop (smoothly eases horizontal line & vertical handle together)
 const updateSmoothly = () => {
   const diffX = targetPos.value - sliderPos.value;
   const diffY = targetY.value - handleY.value;
@@ -100,14 +97,14 @@ const updateSmoothly = () => {
   let needsUpdates = false;
 
   if (Math.abs(diffX) > 0.05) {
-    sliderPos.value += diffX * 0.12; // Easing speed (lerp factor)
+    sliderPos.value += diffX * 0.12;
     needsUpdates = true;
   } else {
     sliderPos.value = targetPos.value;
   }
 
   if (Math.abs(diffY) > 0.05) {
-    handleY.value += diffY * 0.12; // Vertical easing speed
+    handleY.value += diffY * 0.12;
     needsUpdates = true;
   } else {
     handleY.value = targetY.value;
@@ -121,9 +118,8 @@ const updateSmoothly = () => {
 };
 
 const setTargetPosition = (percentageX: number, percentageY: number) => {
-  // Clamp boundaries for perfect edge rendering & safety padding
   targetPos.value = Math.max(0.5, Math.min(99.5, percentageX));
-  targetY.value = Math.max(5, Math.min(95, percentageY)); // Prevent handle sliding off top/bottom edges
+  targetY.value = Math.max(5, Math.min(95, percentageY));
   
   if (!animationFrameId) {
     animationFrameId = requestAnimationFrame(updateSmoothly);
@@ -146,13 +142,11 @@ const updateDragPosition = (e: MouseEvent | TouchEvent) => {
   setTargetPosition(percentageX, percentageY);
 };
 
-// Drag state listeners
 const startDragging = (e: MouseEvent | TouchEvent) => {
   isDragging.value = true;
-  e.preventDefault(); // Stop text selection and default scrolling
+  e.preventDefault();
   updateDragPosition(e);
 
-  // Bind move & release handlers on document level to handle rapid mouse sweeps seamlessly
   window.addEventListener('mousemove', handleDragging);
   window.addEventListener('mouseup', stopDragging);
   window.addEventListener('touchmove', handleDragging, { passive: false });
@@ -172,7 +166,6 @@ const stopDragging = () => {
   window.removeEventListener('touchend', stopDragging);
 };
 
-// Keyboard Arrow Accessibility
 const handleKeyDown = (e: KeyboardEvent) => {
   if (e.key === 'ArrowLeft') {
     setTargetPosition(sliderPos.value - 5, handleY.value);
@@ -190,7 +183,6 @@ onUnmounted(() => {
   if (animationFrameId) {
     cancelAnimationFrame(animationFrameId);
   }
-  // Safe cleanup in case unmounted while dragging
   stopDragging();
 });
 </script>

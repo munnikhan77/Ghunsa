@@ -2,6 +2,7 @@
   <div class="bg-[#FBFCFE] relative">
     <!-- Hero section -->
     <HeroSection />
+    
     <HomeBlogs />
 
     <HomeImpact />
@@ -14,17 +15,13 @@
 
     <HomeEvents />
 
-    <!-- Success Stories (Video Testimonials) -->
     <SuccessStories />
 
-    <!-- Global Partners Section (Self-contained) -->
     <AboutGlobalPartnersSection />
 
-    <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
       <SocialMedia />
 
-      <!-- Carousel sticks only while this parent is visible -->
       <div class="sticky bottom-0 z-0">
         <ClientsCarousel class="py-6" />
       </div>
@@ -44,7 +41,6 @@
     <GetStartedSection />
   </div>
 </template>
-
 
 <script setup lang="ts">
 import HeroSection from "@/components/home/HeroSection.vue";
@@ -70,4 +66,3 @@ import SociairSays from "~/components/home/SociairSays.vue";
 import FAQ from "~/components/home/FAQ.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
 </script>
-

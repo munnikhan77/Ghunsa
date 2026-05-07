@@ -9,7 +9,6 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
 
-        <!-- MAIN VIDEO -->
         <div class="flex flex-col gap-3">
 
           <ScriptYouTubePlayer
@@ -54,7 +53,6 @@
 
         </div>
 
-        <!-- SIDEBAR -->
         <div class="bg-[#22252B] rounded-2xl overflow-hidden flex flex-col">
 
           <div class="flex items-center justify-between px-5 py-4 border-b border-[#2D3039]">

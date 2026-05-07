@@ -3,19 +3,14 @@
     <!-- MISSION & VALUES -->
     <AboutMissionValues :data="missionValuesData" />
 
-    <!-- DIVIDER -->
     <div class="w-full h-px bg-gray-100"></div>
 
-    <!-- VISION FROM EXPERIENCE -->
     <AboutVisionExperience :data="visionExperienceData" />
 
-    <!-- DIVIDER -->
     <div class="w-full h-px bg-gray-100"></div>
 
-    <!-- GLOBAL PARTNERS -->
     <AboutGlobalPartners :data="globalPartnersData" />
 
-    <!-- WITNESS THE CHANGE (YouTube) -->
     <AboutWitnessChange :data="witnessChangeData" />
   </div>
 </template>
@@ -31,17 +26,14 @@ import type { VisionExperienceData } from "~/components/about/AboutVisionExperie
 import type { GlobalPartnersData } from "~/components/about/AboutGlobalPartners.vue";
 import type { WitnessChangeData } from "~/components/about/AboutWitnessChange.vue";
 
-// Import images
 import missionImage from "~/assets/img/about/mission-values.png";
 import founderImage from "~/assets/img/about/Yangzom-sherpa.png";
 
-// Partner logos
 import ambitionGuru from "~/assets/img/about/partners/ambition-guru.svg";
 import sociair from "~/assets/img/about/partners/sociair.svg";
 import loremPixy from "~/assets/img/about/partners/lorem-pixy.svg";
 import diamondCorp from "~/assets/img/about/partners/diamond-corp.svg";
 
-// ── Section 1: Mission & Values ──────────────────────────────────────────────
 const missionValuesData: MissionValuesData = {
   title: "Our Mission & Values",
   subtitle: "A Long description will be written here",
@@ -55,7 +47,6 @@ const missionValuesData: MissionValuesData = {
   imageAlt: "Community engagement in rural Nepal",
 };
 
-// ── Section 2: Vision from Experience ────────────────────────────────────────
 const visionExperienceData: VisionExperienceData = {
   sectionTitle: "A vision from experience",
   quoteText:
@@ -66,7 +57,6 @@ const visionExperienceData: VisionExperienceData = {
   imageSrc: founderImage,
 };
 
-// ── Section 3: Global Partners ───────────────────────────────────────────────
 const globalPartnersData: GlobalPartnersData = {
   title: "Our Global Partners",
   subtitle: "A Long description will be written here",
@@ -81,7 +71,6 @@ const globalPartnersData: GlobalPartnersData = {
   ],
 };
 
-// ── Section 4: Witness the Change (YouTube) ──────────────────────────────────
 const witnessChangeData: WitnessChangeData = {
   title: "Witness the change",
   subtitle: "A Long description will be written here",
@@ -89,7 +78,7 @@ const witnessChangeData: WitnessChangeData = {
     {
       id: "1",
       title: "Empowering way access in rural Nepal",
-      youtubeId: "RVC76dtfujs",
+      youtubeId: "R6MlUcmOul8",
     },
     {
       id: "2",
