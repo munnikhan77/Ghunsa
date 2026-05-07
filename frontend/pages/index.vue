@@ -1,7 +1,22 @@
 <template>
   <div class="bg-[#FBFCFE] relative">
     <!-- Hero section -->
-    <HeroSection class="lg:h-[100vh]"/>
+    <HeroSection />
+
+    <!-- Know About Our Founder (Self-contained) -->
+    <HomeFounder />
+
+    <!-- Engaging Photoshoots for Impact (Self-contained Slider) -->
+    <PhotoshootsCarousel />
+
+    <!-- Schedule a Physical Visit (Self-contained Dynamic Form) -->
+    <PhysicalVisit />
+
+    <!-- Our Events Section (Self-contained, Interactive Details Modal) -->
+    <HomeEvents />
+
+    <!-- Global Partners Section (Self-contained) -->
+    <AboutGlobalPartnersSection />
 
     <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
@@ -30,7 +45,12 @@
 
 
 <script setup lang="ts">
-  import HeroSection from "@/components/home/HeroSection.vue";
+import HeroSection from "@/components/home/HeroSection.vue";
+import HomeFounder from "~/components/home/HomeFounder.vue";
+import PhotoshootsCarousel from "~/components/home/PhotoshootsCarousel.vue";
+import PhysicalVisit from "~/components/home/PhysicalVisit.vue";
+import HomeEvents from "~/components/home/HomeEvents.vue";
+import AboutGlobalPartnersSection from "~/components/about/AboutGlobalPartnersSection.vue";
 import SocialMedia from "~/components/home/animation/socialMedia.vue";
 import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
 import ReadyToSimplify from "~/components/home/ReadyToSimplify.vue";
@@ -44,12 +64,5 @@ import WhatTheySay from "~/components/home/WhatTheySay.vue";
 import SociairSays from "~/components/home/SociairSays.vue";
 import FAQ from "~/components/home/FAQ.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
-// import BusinessClock from "~/components/home/BusinessClock.vue";
-
-// import videoSrc from "@/assets/videos/testvideo.mp4";
-// import play_video from "@/assets/svgs/play_video.svg";
-// import run_business_section from "~/assets/img/run-business-section.png";
-// import socialMedia from "/assets/svgs/manage-social-medias.svg";
-// import GetToKnow from "/assets/videos/testvideo.mp4";
-// import UiButton from "~/components/UiButton.vue";
 </script>
+
