@@ -33,7 +33,7 @@ import type { WitnessChangeData } from "~/components/about/AboutWitnessChange.vu
 
 // Import images
 import missionImage from "~/assets/img/about/mission-values.png";
-import founderImage from "~/assets/img/about/founder-portrait.png";
+import founderImage from "~/assets/img/about/Yangzom-sherpa.png";
 
 // Partner logos
 import ambitionGuru from "~/assets/img/about/partners/ambition-guru.svg";

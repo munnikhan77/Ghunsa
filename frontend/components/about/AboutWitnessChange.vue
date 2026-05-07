@@ -1,5 +1,5 @@
 <template>
-  <section id="about-witness-change" class="bg-[#1A1D23] py-12 lg:py-20">
+  <section id="about-witness-change" class=" py-12 lg:py-20">
     <div class="web-container">
 
       <div class="text-center mb-10 lg:mb-14">

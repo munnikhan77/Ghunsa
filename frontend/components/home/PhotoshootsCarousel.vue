@@ -73,84 +73,53 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref } from 'vue'
 
-// Import images directly so they are bundled by Vite
+// Import images
 import photoshoot1 from "@/assets/img/photoshoot_1.png";
 import photoshoot2 from "@/assets/img/photoshoot_2.png";
 import photoshoot3 from "@/assets/img/photoshoot_3.png";
 
 const slides = [
-  { id: 1, image: photoshoot1, alt: "Ghunsa Foundation - School kids walking and laughing outdoors" },
-  { id: 2, image: photoshoot2, alt: "Ghunsa Foundation - Children doing arts and crafts in scenic village" },
-  { id: 3, image: photoshoot3, alt: "Ghunsa Foundation - Outdoor interactive lesson in mountains" }
-];
+  { id: 1, image: photoshoot1, alt: "Photoshoot 1" },
+  { id: 2, image: photoshoot2, alt: "Photoshoot 2" },
+  { id: 3, image: photoshoot3, alt: "Photoshoot 3" }
+]
 
-const currentIndex = ref(0);
-const autoplayInterval = ref<any>(null);
+const currentIndex = ref(0)
 
 const nextSlide = () => {
-  currentIndex.value = (currentIndex.value + 1) % slides.length;
-  resetAutoplay();
-};
+  currentIndex.value = (currentIndex.value + 1) % slides.length
+}
 
 const prevSlide = () => {
-  currentIndex.value = (currentIndex.value - 1 + slides.length) % slides.length;
-  resetAutoplay();
-};
+  currentIndex.value =
+    (currentIndex.value - 1 + slides.length) % slides.length
+}
 
 const goToSlide = (index: number) => {
-  currentIndex.value = index;
-  resetAutoplay();
-};
+  currentIndex.value = index
+}
 
-// Autoplay features
-const startAutoplay = () => {
-  autoplayInterval.value = setInterval(() => {
-    currentIndex.value = (currentIndex.value + 1) % slides.length;
-  }, 5000); // 5 seconds interval
-};
-
-const stopAutoplay = () => {
-  if (autoplayInterval.value) {
-    clearInterval(autoplayInterval.value);
-  }
-};
-
-const resetAutoplay = () => {
-  stopAutoplay();
-  startAutoplay();
-};
-
-// Touch Swiping logic for high-quality mobile UX
-let touchStartX = 0;
-let touchEndX = 0;
+// Touch Swipe
+let touchStartX = 0
+let touchEndX = 0
 
 const handleTouchStart = (e: TouchEvent) => {
-  touchStartX = e.changedTouches[0].screenX;
-};
+  touchStartX = e.changedTouches[0].screenX
+}
 
 const handleTouchEnd = (e: TouchEvent) => {
-  touchEndX = e.changedTouches[0].screenX;
-  handleSwipe();
-};
+  touchEndX = e.changedTouches[0].screenX
 
-const handleSwipe = () => {
-  const threshold = 50; // swipe 50px to register
+  const threshold = 50
+
   if (touchStartX - touchEndX > threshold) {
-    nextSlide(); // Swiped left -> next slide
+    nextSlide()
   } else if (touchEndX - touchStartX > threshold) {
-    prevSlide(); // Swiped right -> prev slide
+    prevSlide()
   }
-};
-
-onMounted(() => {
-  startAutoplay();
-});
-
-onUnmounted(() => {
-  stopAutoplay();
-});
+}
 </script>
 
 <style scoped>

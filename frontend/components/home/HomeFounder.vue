@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import AboutVisionExperience from "~/components/about/AboutVisionExperience.vue";
-import founderImage from "~/assets/img/about/founder-portrait.png";
+import founderImage from "~/assets/img/about/Yangzom-sherpa.png";
 
 const founderData = {
   headerTitle: "Know About Our Founder",

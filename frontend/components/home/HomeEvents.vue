@@ -12,11 +12,11 @@
 
     <!-- Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div 
+      <NuxtLink 
         v-for="event in events" 
         :key="event.id"
-        @click="openEventModal(event)"
-        class="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group cursor-pointer border border-gray-100 hover:scale-[1.02]"
+        :to="`/events/${event.id}`"
+        class="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group cursor-pointer border border-gray-100 hover:scale-[1.02] block"
       >
         <!-- Background Image with Zoom Hover -->
         <div class="absolute inset-0 w-full h-full overflow-hidden">
@@ -42,13 +42,13 @@
           </h3>
 
           <!-- Styled CTA Button -->
-          <button 
-            class="w-full py-2.5 px-4 rounded-full border border-white/20 bg-white/5 hover:bg-[#2FA4D9] hover:border-[#2FA4D9] text-sm font-semibold text-white transition-all duration-300 shadow-sm hover:shadow-md"
+          <span 
+            class="w-full py-2.5 px-4 rounded-full border border-white/20 bg-white/5 group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-white transition-all duration-300 shadow-sm group-hover:shadow-md inline-block text-center"
           >
             {{ event.buttonText }}
-          </button>
+          </span>
         </div>
-      </div>
+      </NuxtLink>
     </div>
 
     <!-- Bottom View All Button -->
@@ -64,65 +64,10 @@
       </NuxtLink>
     </div>
 
-    <!-- Interactive Event Modal -->
-    <transition name="modal-fade">
-      <div 
-        v-if="selectedEvent" 
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-        @click.self="closeEventModal"
-      >
-        <div class="bg-white rounded-[32px] overflow-hidden max-w-lg w-full shadow-2xl border border-gray-100 animate-scaleUp">
-          <!-- Modal Banner Image -->
-          <div class="relative h-48 w-full">
-            <img :src="eventSeminarImage" :alt="selectedEvent.title" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <button 
-              @click="closeEventModal"
-              class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-all focus:outline-none"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div class="absolute bottom-4 left-6">
-              <span class="bg-[#C2407C] text-white text-xs font-bold px-3 py-1 rounded-full">
-                {{ selectedEvent.date }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Modal Body -->
-          <div class="p-6 sm:p-8">
-            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
-              {{ selectedEvent.title }}
-            </h3>
-            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
-              {{ selectedEvent.description }}
-            </p>
-
-            <div class="flex items-center justify-end gap-3 border-t border-gray-100 pt-5">
-              <button 
-                @click="closeEventModal"
-                class="px-5 py-2 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors"
-              >
-                Close
-              </button>
-              <button 
-                @click="handleRegister"
-                class="px-6 py-2.5 bg-[#2FA4D9] hover:bg-[#258ab8] text-white text-sm font-bold rounded-full transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95"
-              >
-                Confirm {{ selectedEvent.buttonText }}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </transition>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import eventSeminarImage from "@/assets/img/event_seminar.png";
 
 interface EventItem {
@@ -163,41 +108,4 @@ const events: EventItem[] = [
     description: "A major outreach campaign aimed at providing high-quality books, learning tablets, uniforms, and stationary packages to school children living in the most underprivileged and marginalized regions."
   }
 ];
-
-const selectedEvent = ref<EventItem | null>(null);
-
-const openEventModal = (event: EventItem) => {
-  selectedEvent.value = event;
-};
-
-const closeEventModal = () => {
-  selectedEvent.value = null;
-};
-
-const handleRegister = () => {
-  alert(`Thank you for choosing to ${selectedEvent.value?.buttonText}! Your interest has been recorded.`);
-  closeEventModal();
-};
 </script>
-
-<style scoped>
-@keyframes scaleUp {
-  from { transform: scale(0.92); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.animate-scaleUp {
-  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* Transitions for Modal Backdrop fading */
-.modal-fade-enter-active,
-.modal-fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.modal-fade-enter-from,
-.modal-fade-leave-to {
-  opacity: 0;
-}
-</style>
