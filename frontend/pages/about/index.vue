@@ -1,114 +1,82 @@
 <template>
   <div class="bg-[#FBFCFE]">
-    <div class="gap-0 relative">
-      <ImageWithContent
-        title="Smarter Works, One"
-        highlight="Insight"
-        titleSuffix="At A Time"
-        size="lg"
-        description="Sociair brings every interaction, insight, and automation into one
-        powerful platform — built to scale with your business, driven by
-        simplicity and intelligence."
-        type="image"
-        imageClass="w-full h-full object-cover scale-110"
-        :imageSrc="aboutUs"
-        imageAlt="about us image"
-        buttonLabel="Start Your Journey"
-        buttonTo="/register"
-      />
-    </div>
+    <!-- MISSION & VALUES -->
+    <AboutMissionValues :data="missionValuesData" />
 
-    <!-- WHAT WE ARE -->
-    <div>
-      <ImageWithContent
-        layout="reverse"
-        highlight="What"
-        titleSuffix="We Are"
-        description="Sociair is more than just a CRM — it’s a complete business operating
-        system. From customer engagement and communication to e-commerce and
-        analytics, we bring everything together in one intelligent, intuitive
-        platform."
-        description2="Our mission is simple: to empower growing businesses with the tools they
-        need to work smarter, move faster, and scale seamlessly."
-        type="image"
-        imageClass="w-full h-full rounded-[20px] object-cover"
-        :imageSrc="whatWeAre"
-        imageAlt="what we are image"
-        buttonLabel="Explore Our Platform"
-        buttonTo="/register"
-      />
-    </div>
-    <!-- OUR VALUES -->
-    <div class="web-container items-center py-20 px-30 gap-20">
-      <CallToActionText
-        title="Our"
-        highlight="Values"
-        layout="center"
-        titleClass="mb-10"
-      />
-      <GridSection />
-    </div>
+    <div class="w-full h-px bg-gray-100"></div>
 
-    <!-- WATCH A DEMO -->
-    <!-- <VideoWithTitle
-      title="How It"
-      highlight="Works"
-      titleSuffix=", Watch A"
-      highlightSuffix="Demo"
-      layout="center"
-      :videoSrc="videoSrc"
-      :playIcon="play_video"
-    /> -->
-        <VideoWithTitle
-      type="image"
-      title="Work, Shop, Connect, and Manage All With "
-      highlight="Sociair."
-      layout="center"
-      :imageSrc="workShopConnect"
-    />
+    <AboutVisionExperience :data="visionExperienceData" />
 
-    <!-- SYSTEM BEHIND SUCCESS -->
-    <ImageWithContent
-      title="The System Behind Your"
-      highlight="Success"
-      description="All your business essentials — from customer chats to reports — come together in one connected platform. Sociair makes every tool work smarter, together."
-      type="image"
-      imageClass="w-full h-full"
-      :imageSrc="SystemBehindSuccess"
-      imageAlt="what we are image"
-      buttonLabel="Discover the Platform"
-      buttonTo="/register"
-    />
+    <div class="w-full h-px bg-gray-100"></div>
 
-    <!-- GET STARTED -->
-    <GetStartedSection />
-    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
+    <AboutGlobalPartnersSection />
+
+    <AboutWitnessChange :data="witnessChangeData" />
   </div>
 </template>
 
 <script setup lang="ts">
-import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import ImageWithContent from "~/components/ImageWithContent.vue";
-import CallToActionText from "~/components/CallToActionText.vue";
-import GetStartedSection from "~/components/GetStartedSection.vue";
+import AboutMissionValues from "~/components/about/AboutMissionValues.vue";
+import AboutVisionExperience from "~/components/about/AboutVisionExperience.vue";
+import AboutGlobalPartners from "~/components/about/AboutGlobalPartners.vue";
+import AboutWitnessChange from "~/components/about/AboutWitnessChange.vue";
 
-// import videoSrc from "@/assets/videos/testvideo.mp4";
-// import play_video from "@/assets/svgs/play_video.svg";
-import workShopConnect from "assets/img/work-shop-connect.png";
+import type { MissionValuesData } from "~/components/about/AboutMissionValues.vue";
+import type { VisionExperienceData } from "~/components/about/AboutVisionExperience.vue";
+import type { GlobalPartnersData } from "~/components/about/AboutGlobalPartners.vue";
+import type { WitnessChangeData } from "~/components/about/AboutWitnessChange.vue";
 
-import aboutUs from "assets/img/aboutUs.png";
-import whatWeAre from "/assets/img/aboutUs2.png";
-import SystemBehindSuccess from "/assets/img/Group.png";
-import GridSection from "./gridSection.vue";
-import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
+import missionImage from "~/assets/img/about/mission-values.png";
+import founderImage from "~/assets/img/about/Yangzom-sherpa.png";
 
-const showRegisterModal = ref(false);
+import ambitionGuru from "~/assets/img/about/partners/ambition-guru.svg";
+import sociair from "~/assets/img/about/partners/sociair.svg";
+import loremPixy from "~/assets/img/about/partners/lorem-pixy.svg";
+import diamondCorp from "~/assets/img/about/partners/diamond-corp.svg";
 
-// const openRegisterModal = () => {
-//   showRegisterModal.value = true;
-// };
+const missionValuesData: MissionValuesData = {
+  title: "Our Mission & Values",
+  subtitle: "A Long description will be written here",
+  description:
+    "We treat every donation, whether it's a single coin in a collection jar or a seven-figure grant, with the same rigorous care. Detailed impact reports, quarterly independent audits, and real-time project dashboards allow supporters to trace each dollar from receipt to result.",
+  blockquote:
+    "By publishing success metrics and setbacks side-by-side, we make room for honest dialogue, faster course-corrections, and deeper trust between our team, our partners, and the communities we serve.",
+  description2:
+    "We also forge cross-border partnerships, pairing NGOs with small businesses, universities, and faith groups, because diverse expertise sparks innovation and ensures that our programs respect cultural context while scaling effectively.",
+  imageSrc: missionImage,
+  imageAlt: "Community engagement in rural Nepal",
+};
 
-const closeRegisterModal = () => {
-  showRegisterModal.value = false;
+const visionExperienceData: VisionExperienceData = {
+  sectionTitle: "A vision from experience",
+  quoteText:
+    "Ghunsa Foundation was established under the leadership of Ms. Yangzom Sherpa. The organization was inspired by her personal experiences growing up in remote areas of Nepal. She deeply understands the challenges students face due to the lack of access to education, proper guidance, and basic healthcare services. Based on these experiences and insights, she founded the Ghunsa Foundation with the goal of supporting students from rural and underprivileged communities.",
+  founderName: "Yangzom Sherpa",
+  founderTitle: "Founder & Board Chair",
+  founderLink: "#",
+  imageSrc: founderImage,
+};
+
+
+const witnessChangeData: WitnessChangeData = {
+  title: "Witness the change",
+  subtitle: "A Long description will be written here",
+  videos: [
+    {
+      id: "1",
+      title: "Empowering way access in rural Nepal",
+      youtubeId: "R6MlUcmOul8",
+    },
+    {
+      id: "2",
+      title: "Elephant Dream",
+      youtubeId: "R6MlUcmOul8",
+    },
+    {
+      id: "3",
+      title: "Google I/O Keynote",
+      youtubeId: "lyRPyRKHO8M",
+    },
+  ],
 };
 </script>

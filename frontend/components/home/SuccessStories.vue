@@ -1,0 +1,253 @@
+<template>
+  <section class="success-stories-section  select-none">
+    <div class="web-container">
+      <!-- Header -->
+      <div class="text-center mb-10 lg:mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+          Success Stories
+        </h2>
+        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Hear from our students whose life were transformed
+        </p>
+      </div>
+
+      <!-- Stories Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          v-for="story in stories"
+          :key="story.id"
+          class="bg-white rounded-[20px] overflow-hidden shadow-md hover:shadow-xl border border-gray-100 hover:border-gray-200 transition-all duration-500 group cursor-pointer flex flex-col hover:scale-[1.02]"
+          @click="openVideoModal(story)"
+        >
+          <!-- Thumbnail with Play Button & Duration -->
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+            <img
+              :src="story.thumbnail"
+              :alt="story.name"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+
+            <!-- Dark gradient overlay at bottom -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Play Button -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 bg-[#2FA4D9]/90 group-hover:bg-[#2FA4D9] rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Video Title Overlay -->
+            <div class="absolute bottom-0 left-0 right-0 p-3">
+              <p class="text-white text-xs sm:text-sm font-bold leading-tight line-clamp-1">
+                {{ story.videoTitle }}
+              </p>
+              <p class="text-white/80 text-[10px] sm:text-xs mt-0.5">
+                {{ story.videoSubtitle }}
+              </p>
+            </div>
+
+            <!-- Duration Badge -->
+            <div class="absolute bottom-3 right-3 bg-black/70 text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded">
+              {{ story.duration }}
+            </div>
+          </div>
+
+          <!-- Student Info -->
+          <div class="p-4 sm:p-5">
+            <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-0.5 group-hover:text-[#2FA4D9] transition-colors">
+              {{ story.name }}
+            </h3>
+            <p class="text-sm text-gray-500">
+              {{ story.school }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Modal -->
+    <transition name="modal-fade">
+      <div
+        v-if="activeStory"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        @click.self="closeVideoModal"
+      >
+        <div class="w-full max-w-4xl animate-scaleUp">
+          <!-- Close Button -->
+          <div class="flex justify-end mb-3">
+            <button
+              @click="closeVideoModal"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all focus:outline-none"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- YouTube Player -->
+          <div class="rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <ScriptYouTubePlayer
+              :key="activeStory.youtubeId"
+              :video-id="activeStory.youtubeId"
+              class="w-full aspect-video"
+            >
+              <!-- Placeholder before play -->
+              <template #placeholder="{ placeholder }">
+                <div class="relative w-full h-full cursor-pointer group">
+                  <img
+                    :src="placeholder || getYoutubeThumbnail(activeStory?.youtubeId)"
+                    class="w-full h-full object-cover"
+                    :alt="activeStory?.name"
+                  />
+                  <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-all">
+                    <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-200 shadow-2xl">
+                      <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
+                    <p class="text-white font-bold text-lg">{{ activeStory?.name }}</p>
+                    <p class="text-white/70 text-sm">{{ activeStory?.school }}</p>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Loading spinner -->
+              <template #loading>
+                <div class="w-full h-full bg-black/60 flex items-center justify-center">
+                  <div class="w-10 h-10 border-4 border-[#2FA4D9] border-t-transparent rounded-full animate-spin"></div>
+                </div>
+              </template>
+
+            </ScriptYouTubePlayer>
+          </div>
+
+          <!-- Student info below player -->
+          <div class="mt-4 text-center">
+            <h3 class="text-white font-bold text-xl">{{ activeStory.name }}</h3>
+            <p class="text-white/60 text-sm">{{ activeStory.school }}</p>
+          </div>
+        </div>
+      </div>
+    </transition>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+
+// Import thumbnail images
+import thumb1 from '@/assets/img/success_story_1.png';
+import thumb2 from '@/assets/img/success_story_2.png';
+import thumb3 from '@/assets/img/success_story_3.png';
+import thumb4 from '@/assets/img/success_story_4.png';
+
+interface SuccessStory {
+  id: number;
+  name: string;
+  school: string;
+  videoTitle: string;
+  videoSubtitle: string;
+  thumbnail: string;
+  duration: string;
+  youtubeId: string;
+}
+
+const stories: SuccessStory[] = [
+  {
+    id: 1,
+    name: 'Ravin Thapa',
+    school: 'Khumbu Secondary School',
+    videoTitle: 'SUCCESS STORY',
+    videoSubtitle: 'Journey to Achievement',
+    thumbnail: thumb1,
+    duration: '4:12',
+    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+  },
+  {
+    id: 2,
+    name: 'Sita Tamang',
+    school: 'Everest English School',
+    videoTitle: 'EMPOWERING YOUNG MINDS',
+    videoSubtitle: 'The Future of Education',
+    thumbnail: thumb2,
+    duration: '2:19',
+    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+  },
+  {
+    id: 3,
+    name: 'Dawa Lama',
+    school: 'Pathibhara Secondary School',
+    videoTitle: 'Unlocking Potential',
+    videoSubtitle: 'The Path to Success',
+    thumbnail: thumb3,
+    duration: '1:20',
+    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+  },
+  {
+    id: 4,
+    name: 'Maya Sherpa',
+    school: 'Kalika Secondary School',
+    videoTitle: 'Changing Lives Through Education',
+    videoSubtitle: 'Real Stories, Real Impact',
+    thumbnail: thumb4,
+    duration: '3:06',
+    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+  },
+];
+
+const activeStory = ref<SuccessStory | null>(null);
+
+function openVideoModal(story: SuccessStory) {
+  activeStory.value = story;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  activeStory.value = null;
+  document.body.style.overflow = '';
+}
+
+function getYoutubeThumbnail(id?: string) {
+  if (!id) return '';
+  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+}
+</script>
+
+<style scoped>
+.success-stories-section {
+  background: linear-gradient(180deg, #f0f7fc 0%, #FBFCFE 50%, #f0f7fc 100%);
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>

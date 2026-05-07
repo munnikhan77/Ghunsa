@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none">
+  <rect x="5" y="8" width="24" height="24" rx="6" fill="#E234B1" opacity="0.9"/>
+  <path d="M12 15L22 20L12 25Z" fill="white"/>
+  <text x="36" y="25" font-family="'Noto Sans', sans-serif" font-size="13" font-weight="600" fill="#555">LOREM</text>
+  <text x="90" y="25" font-family="'Noto Sans', sans-serif" font-size="13" font-weight="400" fill="#999">PIXY</text>
+</svg>

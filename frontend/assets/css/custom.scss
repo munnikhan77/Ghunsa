@@ -1,12 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap");
+
 :root {
-  --color-background: #ffffff; /* white background */
-  --color-text: #000000; /* black text */
-  font-family: "IBM Plex Sans", sans-serif;
+  --color-background: #ffffff;
+  --color-text: #000000;
+}
+
+body {
+  font-family: "Noto Sans", sans-serif;
 }
 
 .P1 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 400;
   font-size: 20px;
   line-height: 150%;
@@ -14,14 +18,14 @@
 }
 
 .P1-M {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 500;
   font-size: 20px;
   line-height: 150%;
   letter-spacing: 0%;
 }
 .P2 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 400;
   font-size: 12px;
   line-height: 150%;
@@ -29,7 +33,7 @@
 }
 
 .P3 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 150%;
@@ -37,7 +41,7 @@
 }
 
 .P3-M {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 150%;
@@ -45,7 +49,7 @@
 }
 
 .P4 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 150%;
@@ -53,7 +57,7 @@
 }
 
 .P5-S {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 150%;
@@ -61,7 +65,7 @@
 }
 
 .P5 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 500;
   font-size: 18px;
   line-height: 150%;
@@ -69,14 +73,14 @@
 }
 
 .P6 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 500;
   font-size: 20px;
   line-height: 150%;
   letter-spacing: 0%;
 }
 .D3 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 700;
   font-size: 42px; /* Mobile: 48px -> 36px */
   line-height: 130%;
@@ -91,7 +95,7 @@
 }
 
 .D3-M {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 600;
   font-size: 42px; /* Mobile: 48px -> 36px */
   line-height: 130%;
@@ -106,7 +110,7 @@
 }
 
 .H2 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 600;
   font-size: 32px; /* Mobile: 36px -> 24px */
   line-height: 130%;
@@ -121,7 +125,7 @@
 }
 
 .H3 {
-  font-family: "IBM Plex Sans", sans-serif;
+ font-family: "Noto Sans", sans-serif;
   font-weight: 600;
   font-size: 24px;
   line-height: 130%;
@@ -175,7 +179,7 @@
 
 @media (max-width: 1280px) {
   .H-2 {
-    font-family: "IBM Plex Sans", sans-serif;
+   font-family: "Noto Sans", sans-serif;
     font-size: 25px;
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -184,7 +188,7 @@
 }
 @media (max-width: 1024px) {
   .H-2 {
-    font-family: "IBM Plex Sans", sans-serif;
+   font-family: "Noto Sans", sans-serif;
     font-size: 36px;
     font-weight: 100;
     letter-spacing: -0.02em;
@@ -194,7 +198,7 @@
 
 @media (max-width: 640px) {
   .H-2 {
-    font-family: "IBM Plex Sans", sans-serif;
+   font-family: "Noto Sans", sans-serif;
     font-size: 36px;
     font-weight: 300;
     letter-spacing: -0.02em;

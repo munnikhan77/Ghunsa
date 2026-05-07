@@ -1,112 +1,195 @@
 <template>
-  <section>
-    <div
-      class="bg-[#FBFCFE] overflow-hidden"
-      style="
-        background: linear-gradient(
-          8.8deg,
-          #fbfcfe -5.41%,
-          #fbfcfe -0.47%,
-          rgba(253, 242, 251, 0.5) 52.08%,
-          rgba(254, 248, 243, 0.5) 64.74%,
-          rgba(222, 234, 251, 0.5) 93.93%
-        );
-      "
-    >
-      <div class="gap-0">
-        <ImageWithContent
-          highlight="Super App"
-          titleSuffix="For Your Businesses"
-          description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
-          highlightColor="Gradient"
-          highlightClass="font-900"
-          Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh]"
-          imageClass="w-full h-full scale-110"
-          size="lg-b"
-          type="image"
-          :imageSrc="homeHero"
-          imageAlt="Sociair Call Page Module"
-          buttonLabel="Book a free trial"
-          titleClass="leading-[1.3] !font-bold"
-          buttonTo="/register"
-          tag="h2"
-        />
-      </div>
-      <BaseAuthModal
-        :visible="showRegisterModal"
-        initial-modal="register"
-        @close="closeRegisterModal"
+  <section 
+    ref="sliderContainer"
+    class="relative w-full h-[75vh] min-h-[500px] lg:h-[85vh] overflow-hidden select-none cursor-default bg-black"
+  >
+    <!-- State 1 (BEFORE): Grayscale Remote Kids (Background layer) -->
+    <div class="absolute inset-0 w-full h-full">
+      <img 
+        :src="heroBefore" 
+        alt="Before: Remote kids carrying stones" 
+        class="w-full h-full object-cover grayscale brightness-[0.7] select-none pointer-events-none"
       />
-      <div
-        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center sm:gap-8 relative object-cover"
-      >
-        <div
-          v-for="(post, i) in posts"
-          :key="i"
-          class="flex justify-center items-center"
-          :class="[
-            post.class,
-            'sm:border-l border-[#DEEAFB] pl-4',
-            'sm:border-l-0',
-            'md:border-l md:pl-6',
-            'lg:border-l lg:pl-6',
-            i === 0 ? 'md:border-l-0 md:pl-0 lg:border-l-0 lg:pl-0' : '',
-          ]"
+    </div>
+
+    <div 
+      class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden"
+      :style="{ clipPath: `inset(0 0 0 ${sliderPos}%)` }"
+    >
+      <img 
+        :src="heroAfter" 
+        alt="After: Happy children learning with tablets" 
+        class="absolute inset-0 w-full h-full object-cover brightness-[0.85] select-none pointer-events-none"
+      />
+    </div>
+
+    <div class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10">
+      <div class="max-w-5xl translate-y-12">
+        <h1 
+          class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-transparent select-none font-sans" 
+          style="-webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.95); text-stroke: 1.5px rgba(255, 255, 255, 0.95); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"
         >
-          <img
-            :src="post.imageSrc"
-            alt="post image"
-            class="w-[55px] h-[49.82px] rounded-[10.35px]"
-          />
-          <div>
-            <div class="text-[#5C6A7C] P5">{{ post.title }}</div>
-            <p class="text-[#154687] H3">
-              {{ post.description }}
-            </p>
-          </div>
-        </div>
+          Education For All,<br />Everywhere.
+        </h1>
+      </div>
+    </div>
+
+    <div 
+      class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10"
+      :style="{ clipPath: `inset(0 0 0 ${sliderPos}%)` }"
+    >
+      <div class="max-w-5xl translate-y-12">
+        <h1 class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-white select-none font-sans" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));">
+          Education For All,<br />Everywhere.
+        </h1>
+      </div>
+    </div>
+
+    <div class="absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-20">
+      <NuxtLink 
+        to="/donate" 
+        class="px-10 py-3.5 bg-[#2FA4D9] hover:bg-[#258ab8] text-white text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
+      >
+        Donate Now
+      </NuxtLink>
+    </div>
+
+    <div 
+      class="absolute top-0 bottom-0 z-30 w-[1.5px] bg-white pointer-events-none"
+      :style="{ left: `${sliderPos}%` }"
+    >
+      <div 
+        class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 shadow-2xl pointer-events-auto cursor-grab active:cursor-grabbing hover:scale-110 active:scale-95 transition-transform"
+        :style="{ top: `${handleY}%` }"
+        @mousedown="startDragging"
+        @touchstart="startDragging"
+      >
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14 19l-7-7 7-7v14z"/>
+        </svg>
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M10 5l7 7-7 7V5z"/>
+        </svg>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import homeHero from "/assets/img/homeHero.png";
-import salesGrowth from "/assets/svgs/salesGrowth.svg";
-import activeUsers from "/assets/svgs/activeUsers.svg";
-import happyClient from "/assets/svgs/happyClients.svg";
-import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
+import { ref, onMounted, onUnmounted } from 'vue';
 
-const showRegisterModal = ref(false);
+// Import local assets
+import heroBefore from "assets/img/home/hero_before.png";
+import heroAfter from "assets/img/home/hero-after.png";
 
-// const openRegisterModal = () => {
-//   showRegisterModal.value = true;
-// };
+const sliderContainer = ref<HTMLElement | null>(null);
+const sliderPos = ref(50);
+const targetPos = ref(50);
+const handleY = ref(50);
+const targetY = ref(50);
+const isDragging = ref(false);
+let animationFrameId: number | null = null;
 
-const closeRegisterModal = () => {
-  showRegisterModal.value = false;
+const updateSmoothly = () => {
+  const diffX = targetPos.value - sliderPos.value;
+  const diffY = targetY.value - handleY.value;
+  
+  let needsUpdates = false;
+
+  if (Math.abs(diffX) > 0.05) {
+    sliderPos.value += diffX * 0.12;
+    needsUpdates = true;
+  } else {
+    sliderPos.value = targetPos.value;
+  }
+
+  if (Math.abs(diffY) > 0.05) {
+    handleY.value += diffY * 0.12;
+    needsUpdates = true;
+  } else {
+    handleY.value = targetY.value;
+  }
+
+  if (needsUpdates) {
+    animationFrameId = requestAnimationFrame(updateSmoothly);
+  } else {
+    animationFrameId = null;
+  }
 };
-const posts = [
-  {
-    imageSrc: salesGrowth,
-    title: "Sales Growth",
-    description: "99%",
-    class: "flex gap-4 items-center px-8 py-6 gap-6",
-  },
-  {
-    imageSrc: activeUsers,
-    title: "Active Users",
-    description: "1000+",
-    class:
-      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
-  },
-  {
-    imageSrc: happyClient,
-    title: "Happy Clients",
-    description: "2000+",
-    class:
-      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
-  },
-];
+
+const setTargetPosition = (percentageX: number, percentageY: number) => {
+  targetPos.value = Math.max(0.5, Math.min(99.5, percentageX));
+  targetY.value = Math.max(5, Math.min(95, percentageY));
+  
+  if (!animationFrameId) {
+    animationFrameId = requestAnimationFrame(updateSmoothly);
+  }
+};
+
+const updateDragPosition = (e: MouseEvent | TouchEvent) => {
+  if (!sliderContainer.value) return;
+
+  const rect = sliderContainer.value.getBoundingClientRect();
+  const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+  const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+
+  const offsetX = clientX - rect.left;
+  const offsetY = clientY - rect.top;
+
+  const percentageX = (offsetX / rect.width) * 100;
+  const percentageY = (offsetY / rect.height) * 100;
+
+  setTargetPosition(percentageX, percentageY);
+};
+
+const startDragging = (e: MouseEvent | TouchEvent) => {
+  isDragging.value = true;
+  e.preventDefault();
+  updateDragPosition(e);
+
+  window.addEventListener('mousemove', handleDragging);
+  window.addEventListener('mouseup', stopDragging);
+  window.addEventListener('touchmove', handleDragging, { passive: false });
+  window.addEventListener('touchend', stopDragging);
+};
+
+const handleDragging = (e: MouseEvent | TouchEvent) => {
+  if (!isDragging.value) return;
+  updateDragPosition(e);
+};
+
+const stopDragging = () => {
+  isDragging.value = false;
+  window.removeEventListener('mousemove', handleDragging);
+  window.removeEventListener('mouseup', stopDragging);
+  window.removeEventListener('touchmove', handleDragging);
+  window.removeEventListener('touchend', stopDragging);
+};
+
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowLeft') {
+    setTargetPosition(sliderPos.value - 5, handleY.value);
+  } else if (e.key === 'ArrowRight') {
+    setTargetPosition(sliderPos.value + 5, handleY.value);
+  }
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeyDown);
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId);
+  }
+  stopDragging();
+});
 </script>
+
+<style scoped>
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+</style>

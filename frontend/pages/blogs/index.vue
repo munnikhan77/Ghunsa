@@ -1,85 +1,39 @@
 <template>
-  <div class="bg-[#FBFCFE] overflow-hidden">
-    <!-- Hero Section -->
-    <div>
-      <!-- <ImageWithContent
-        title="Insights That"
-        highlight="Drive"
-        titleSuffix="Business "
-        highlightSuffix="Clarity"
-        description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
-        size="lg"
-        type="image"
-        Class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] gap-10 lg:gap-14 px-4 lg:px-8"
-        titleClass="leading-[1.3] lg-w-130 !font-bold"
-        textWrapperClass="!w-full max-w-lg"
-        :imageSrc="SociairIllustration"
-        imageAlt="Sociair Illustration"
-        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-12 lg:-mr-24 xl:-mr-30 h-auto object-cover mx-auto"
-        buttonLabel="Explore Featured Posts"
-        buttonTo="/"
-      /> -->
-      <ImageWithContent
-        title="Insights That"
-        highlight="Drive"
-        titleSuffix="Business "
-        highlightSuffix="Clarity"
-        description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
-        size="lg"
-        type="image"
-        :imageSrc="SociairIllustration"
-        imageAlt="Sociair Illustration"
-        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto scale-140 sm:pt-18 pt-10 pb-10 sm:pb-0"
-        buttonLabel="Explore Featured Posts"
-        buttonTo="#featured-posts"
-      />
+  <div class="bg-[#FAFAFA] min-h-screen py-12 lg:py-20">
+    <!-- Header -->
+    <div class="text-center">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-3">Our Latest Blogs</h1>
+      <p class="text-gray-500 text-sm sm:text-base">A Long description will be written here</p>
     </div>
-    <!-- Blog Grid -->
-    <div
-      v-if="posts.length"
-      id="featured-posts"
-      class="web-container px-4 md:px-8 lg:px-30 pb-20"
-      style="
-        background: linear-gradient(
-          110.87deg,
-          rgba(240, 248, 254, 0.02) 23.78%,
-          rgba(240, 248, 254, 0.2) 29.51%,
-          rgba(240, 248, 254, 0.3) 33.56%
-        );
-      "
-    >
-      <CallToActionText title="Sociair" highlight="Says" layout="center" />
 
+    <!-- Blog Grid -->
+    <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px]">
       <div
+        v-if="displayedPosts.length"
         :key="`page-${currentPage}`"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-6 lg:gap-8"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8"
+        id="featured-posts"
       >
         <NuxtLink
-          v-for="post in posts"
+          v-for="post in displayedPosts"
           :key="`${currentPage}-${post.id}`"
           :to="`/blogs/${post.id}`"
-          class="w-full"
+          class="block h-full outline-none"
         >
-          <Grid
-            titleClass="line-clamp-2 !font-semibold"
+          <BlogCard
             :imageSrc="post.imageSrc"
             :title="post.heading"
             :description="post.shortDescription"
-            shadow="yes"
-            class="w-full max-w-sm mx-auto h-auto min-h-[400px] gap-4 hover:bg-[#F0F8FE] transition-colors duration-200"
-            type="image"
-            button="yes"
-            buttonLabel="Read More"
-            :buttonTo="`/blogs/${post.id}`"
           />
         </NuxtLink>
       </div>
+
       <!-- Pagination -->
-      <div v-if="pagination && pagination.total > pagination.per_page" class="flex justify-center mt-8">
+      <div v-if="totalPages > 1" class="flex justify-center mt-12 sm:mt-16">
         <UiPagination
           v-model="currentPage"
-          :total-items="pagination.total"
-          :items-per-page="pagination.per_page"
+          :total-items="posts.length"
+          :items-per-page="itemsPerPage"
         />
       </div>
     </div>
@@ -87,87 +41,84 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
-import { storeToRefs } from "pinia";
-import { useBlogsStore } from "@/stores/blogs";
-
-import Grid from "~/components/Grid.vue";
-import ImageWithContent from "~/components/ImageWithContent.vue";
-import CallToActionText from "~/components/CallToActionText.vue";
-
-import SociairIllustration from "/assets/img/Sociair-blog.png";
+import { ref, computed, watch } from "vue";
 import UiPagination from "~/components/common/UiPagination.vue";
+import BlogCard from "~/components/blogs/BlogCard.vue";
 
-interface Post {
-  id: number;
-  imageSrc: string;
-  heading: string;
-  shortDescription: string;
-  date: string;
-  detail: string;
-  slug: string;
-  readTime: string | null;
-  tags: string[];
-}
+import blog1 from "~/assets/img/blogs/blog1.png";
+import blog2 from "~/assets/img/blogs/blog2.png";
+import blog3 from "~/assets/img/blogs/blog3.png";
+import blog4 from "~/assets/img/blogs/blog3.png";
 
-const store = useBlogsStore();
-const { pagination } = storeToRefs(store);
-const allPosts = ref<Post[]>([]);
-const posts = ref<Post[]>([]);
+
 const currentPage = ref(1);
-const itemsPerPage = 9;
+const itemsPerPage = 8; 
 
-async function loadBlogs() {
-  try {
-    const data = await store.getBlogs(1, 1000); // Request more blogs to ensure we get all
-    console.log('Total blogs loaded:', data.length);
-    
-    allPosts.value = data.map((item) => ({
-      id: item.id,
-      imageSrc: item.image || "/assets/img/default-blog.png",
-      heading: item.title || "",
-      shortDescription: item.short_description || "",
-      date: item.created_at_parsed || "",
-      detail: item.description || "",
-      slug: item.slug || "",
-      readTime: item.read_time || null,
-      tags: item.tags || [],
-    }));
-    
-    // Update pagination metadata for client-side pagination
-    pagination.value = {
-      current_page: currentPage.value,
-      last_page: Math.ceil(allPosts.value.length / itemsPerPage),
-      per_page: itemsPerPage,
-      total: allPosts.value.length,
-    };
-    
-    updateDisplayedPosts();
-
-  } catch (error) {
-    console.error("Failed to load blogs:", error);
+const posts = [
+  {
+    id: 1,
+    imageSrc: blog1,
+    heading: 'Empowering Dreams: A Visit to Ghunsa School',
+    shortDescription: 'Witnessing the transformative power of education in the heart of the community...'
+  },
+  {
+    id: 2,
+    imageSrc: blog2,
+    heading: 'Green Initiatives for a Sustainable Future',
+    shortDescription: 'How we are integrating environmental awareness into everyday life...'
+  },
+  {
+    id: 3,
+    imageSrc: blog3,
+    heading: 'The Impact of Quality Teachers',
+    shortDescription: 'A look at our latest teacher training program results and progress...'
+  },
+  {
+    id: 4,
+    imageSrc: blog4,
+    heading: 'Bridging the Digital Divide in Nepal',
+    shortDescription: 'Providing high-speed internet and digital tools to remote areas...'
+  },
+  {
+    id: 5,
+    imageSrc: blog1,
+    heading: 'Empowering Dreams: A Visit to Ghunsa School',
+    shortDescription: 'Witnessing the transformative power of education in the heart of the community...'
+  },
+  {
+    id: 6,
+    imageSrc: blog1,
+    heading: 'Green Initiatives for a Sustainable Future',
+    shortDescription: 'How we are integrating environmental awareness into everyday life...'
+  },
+  {
+    id: 7,
+    imageSrc: blog1,
+    heading: 'The Impact of Quality Teachers',
+    shortDescription: 'A look at our latest teacher training program results and progress...'
+  },
+  {
+    id: 8,
+    imageSrc: blog1,
+    heading: 'Bridging the Digital Divide in Nepal',
+    shortDescription: 'Providing high-speed internet and digital tools to remote areas...'
   }
-}
+];
 
-function updateDisplayedPosts() {
+const totalPages = computed(() => Math.ceil(posts.length / itemsPerPage));
+
+const displayedPosts = computed(() => {
   const startIndex = (currentPage.value - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  posts.value = allPosts.value.slice(startIndex, endIndex);
-  
-  // Scroll to top of blog grid on page change
-  const element = document.getElementById("featured-posts");
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-}
-
-// Watch for page changes and update displayed posts
-watch(currentPage, (newPage) => {
-  pagination.value.current_page = newPage;
-  updateDisplayedPosts();
+  return posts.slice(startIndex, endIndex);
 });
 
-onMounted(() => {
-  loadBlogs();
+watch(currentPage, () => {
+  if (import.meta.client) {
+    const element = document.getElementById("featured-posts");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 });
 </script>

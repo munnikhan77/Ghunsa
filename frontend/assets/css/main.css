@@ -1,5 +1,5 @@
-@import "./custom.scss";
 @import "tailwindcss";
+@import "./custom.scss";
 
 /* @import "@nuxt/ui"; */
 /* 

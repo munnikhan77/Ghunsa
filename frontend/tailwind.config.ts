@@ -9,6 +9,9 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+      sans: ["'Noto Sans'", "sans-serif"],
+    },
       screens: {
         xs: "480px",
         sm: "640px",
