@@ -8,16 +8,20 @@
     <HomeImpact />
 
     <HomeFounder />
-
-    <PhotoshootsCarousel />
-
-    <PhysicalVisit />
+    
+    <SuccessStories />
 
     <HomeEvents />
 
-    <SuccessStories />
+    <PhotoshootsCarousel />
 
     <AboutGlobalPartnersSection />
+    
+    <PhysicalVisit />
+
+    
+
+
 
   </div>
 </template>

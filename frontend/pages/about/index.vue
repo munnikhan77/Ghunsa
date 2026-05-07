@@ -9,7 +9,7 @@
 
     <div class="w-full h-px bg-gray-100"></div>
 
-    <AboutGlobalPartners :data="globalPartnersData" />
+    <AboutGlobalPartnersSection />
 
     <AboutWitnessChange :data="witnessChangeData" />
   </div>
@@ -57,19 +57,6 @@ const visionExperienceData: VisionExperienceData = {
   imageSrc: founderImage,
 };
 
-const globalPartnersData: GlobalPartnersData = {
-  title: "Our Global Partners",
-  subtitle: "A Long description will be written here",
-  partners: [
-    { name: "Ambition Guru", logoSrc: ambitionGuru },
-    { name: "Sociair", logoSrc: sociair },
-    { name: "Lorem Pixy", logoSrc: loremPixy },
-    { name: "Diamond Corp", logoSrc: diamondCorp },
-    { name: "Ambition Guru", logoSrc: ambitionGuru },
-    { name: "Sociair", logoSrc: sociair },
-    { name: "Lorem Pixy", logoSrc: loremPixy },
-  ],
-};
 
 const witnessChangeData: WitnessChangeData = {
   title: "Witness the change",
