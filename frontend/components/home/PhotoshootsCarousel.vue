@@ -13,8 +13,10 @@
     <!-- Carousel Frame -->
     <div 
       class="relative w-full aspect-[16/9] md:aspect-[21/10] max-h-[600px] rounded-[24px] overflow-hidden shadow-xl bg-gray-100 group"
-      @touchstart="handleTouchStart"
-      @touchend="handleTouchEnd"
+     @touchstart="handleTouchStart"
+     @touchend="handleTouchEnd"
+     @mouseenter="stopAutoSlide"
+    @mouseleave="startAutoSlide"
     >
       <!-- Slides -->
       <div class="relative w-full h-full">
@@ -73,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 // Import images
 import photoshoot1 from "@/assets/img/photoshoot_1.png";
@@ -101,12 +103,34 @@ const goToSlide = (index: number) => {
   currentIndex.value = index
 }
 
-// Touch Swipe
+
+let autoSlide: ReturnType<typeof setInterval>
+
+const startAutoSlide = () => {
+  autoSlide = setInterval(() => {
+    nextSlide()
+  }, 4000) 
+}
+
+const stopAutoSlide = () => {
+  clearInterval(autoSlide)
+}
+
+onMounted(() => {
+  startAutoSlide()
+})
+
+onBeforeUnmount(() => {
+  stopAutoSlide()
+})
+
+
 let touchStartX = 0
 let touchEndX = 0
 
 const handleTouchStart = (e: TouchEvent) => {
   touchStartX = e.changedTouches[0].screenX
+  stopAutoSlide() // pause while swiping
 }
 
 const handleTouchEnd = (e: TouchEvent) => {
@@ -119,11 +143,12 @@ const handleTouchEnd = (e: TouchEvent) => {
   } else if (touchEndX - touchStartX > threshold) {
     prevSlide()
   }
+
+  startAutoSlide() 
 }
 </script>
 
 <style scoped>
-/* Fade transition for premium smooth image transitions */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.8s ease-in-out;
