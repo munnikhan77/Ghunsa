@@ -23,68 +23,99 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@vueuse/motion/nuxt",
   ],
+
   app: {
     head: {
-      title: "Sociair - Your one window for Business Solutions",
+      title:
+        "The Ghunsa Foundation - Healthcare & Education for Remote Communities",
+
       htmlAttrs: {
         lang: "en",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: "/favicon.ico",
+        },
+      ],
+
       meta: [
+        {
+          hid: "description",
+          name: "description",
+          content:
+            "The Ghunsa Foundation is a Nepal-based non-profit organization dedicated to improving healthcare and education in remote communities, especially in the Taplejung district of Nepal.",
+        },
+
         {
           hid: "og:title",
           property: "og:title",
-          content: "Sociair - Your one window for Business Solutions",
+          content:
+            "The Ghunsa Foundation - Healthcare & Education for Remote Communities",
         },
+
         {
           hid: "og:description",
           property: "og:description",
           content:
-            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+            "Supporting healthcare, education, and community development in remote areas of Nepal through health posts, awareness camps, and educational initiatives.",
         },
+
         {
           hid: "og:image",
           property: "og:image",
-          content: "https://sociair.com/thumbnail.png",
+          content: "https://ghunsa.sociair.xyz/thumbnail.png",
+          // content: "http://127.0.0.1:3000/thumbnail.png",
         },
+
         {
           hid: "og:url",
           property: "og:url",
-          content: "https://sociair.com",
+          content: "https://ghunsa.sociair.xyz/",
         },
+
         {
           hid: "twitter:card",
           name: "twitter:card",
           content: "summary_large_image",
         },
+
         {
           hid: "twitter:title",
           name: "twitter:title",
-          content: "Sociair - Your one window for Business Solutions",
+          content:
+            "The Ghunsa Foundation - Healthcare & Education for Remote Communities",
         },
+
         {
           hid: "twitter:description",
           name: "twitter:description",
           content:
-            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+            "Improving healthcare access and educational opportunities for remote communities in Nepal.",
         },
+
         {
           hid: "twitter:image",
           name: "twitter:image",
-          content: "https://sociair.com/sociair-thumbnail.jpg",
+          content: "https://ghunsa.sociair.xyz/thumbnail.png",
         },
       ],
+
       script: [
-        {
-          src: "https://rybbit.sociair.xyz/api/script.js",
-          "data-site-id": "3",
-          defer: true,
-        },
+        // {
+        //   src: "https://rybbit.sociair.xyz/api/script.js",
+        //   "data-site-id": "3",
+        //   defer: true,
+        // },
+
         {
           src: "https://www.google.com/recaptcha/api.js",
           async: true,
           defer: true,
         },
+
         {
           src: "https://accounts.google.com/gsi/client",
           async: true,
@@ -93,19 +124,24 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   devServer: {
     host: "127.0.0.1",
     port: 3000,
   },
+
   runtimeConfig: {
     public: {
       API_URL:
         process.env.NUXT_PUBLIC_API_BASE_URL ||
-        "https://new-central-api.sociair.com/api",
-      script: [{
-        src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
-        "data-domain": "30"
-      }],
+        "https://ghunsa.sociair.xyz/api",
+
+      // script: [
+      //   {
+      //     src: "https://chat-website.sociair.io/profile/inject.js?host=https://https://ghunsa.sociair.xyz/",
+      //     "data-domain": "30",
+      //   },
+      // ],
     },
   },
 });

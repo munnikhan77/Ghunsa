@@ -2,6 +2,12 @@ import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
+interface AxiosErrorResponse {
+  response?: {
+    status?: number;
+  };
+}
+
 export const useScholarshipStore = defineStore("scholarship", () => {
   const loading = ref(false);
   const programs = ref([
@@ -22,9 +28,10 @@ export const useScholarshipStore = defineStore("scholarship", () => {
     try {
       const response = await $api.post("/central/website/scholarship-application", formData);
       return response.data;
-    } catch (err: any) {
-      console.warn("API submission failed. Checking if fallback is needed.", err);
-      if (err.response && (err.response.status === 404 || err.response.status === 405)) {
+    } catch (err: unknown) {
+      const error = err as AxiosErrorResponse;
+      console.warn("API submission failed. Checking if fallback is needed.", error);
+      if (error.response && (error.response.status === 404 || error.response.status === 405)) {
         console.log("Mocking success response for development demo...");
         return {
           status: "success",
@@ -32,7 +39,7 @@ export const useScholarshipStore = defineStore("scholarship", () => {
           data: formData
         };
       }
-      throw err;
+      throw error;
     } finally {
       loading.value = false;
     }
