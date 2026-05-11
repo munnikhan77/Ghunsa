@@ -7,7 +7,7 @@
       class="absolute inset-0 w-full h-full object-cover pointer-events-none"
     />
 
-    <div class="web-container relative z-10">
+    <div class="relative z-10">
       <!-- Header -->
       <div class="text-center mb-12 lg:mb-16">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">

@@ -7,24 +7,21 @@
 
     <HomeImpact />
 
+    <HomeMapImpact />
+
     <HomeFounder />
     
     <SuccessStories />
+    
     <HomeScholarship />
 
     <HomeEvents />
-
 
     <PhotoshootsCarousel />
 
     <AboutGlobalPartnersSection />
     
     <PhysicalVisit />
-
-    
-
-
-
   </div>
 </template>
 
@@ -37,6 +34,7 @@ import HomeEvents from "~/components/home/HomeEvents.vue";
 import HomeScholarship from "~/components/home/HomeScholarship.vue";
 import HomeBlogs from "~/components/home/HomeBlogs.vue";
 import HomeImpact from "~/components/home/HomeImpact.vue";
+import HomeMapImpact from "~/components/home/HomeMapImpact.vue";
 import SuccessStories from "~/components/home/SuccessStories.vue";
 import AboutGlobalPartnersSection from "~/components/about/AboutGlobalPartnersSection.vue";
 </script>

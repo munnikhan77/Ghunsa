@@ -40,6 +40,7 @@
       </svg>
     </div>
 
+    <!-- Bottom Left Floating Pen Outline -->
     <div class="absolute bottom-12 left-16 text-pink-500/10 w-24 h-24 pointer-events-none hidden lg:block transform -rotate-[35deg] hover:scale-115 hover:-rotate-[40deg] transition-all duration-700">
       <svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -47,6 +48,7 @@
     </div>
 
     <div class="web-container relative z-10 mx-auto">
+      <!-- Section Header -->
       <div class="text-center mb-10 lg:mb-14">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
           Apply for Scholarship
@@ -65,9 +67,9 @@
             :src="scholarshipBanner" 
             alt="Apply for Ghunsa Scholarship Program"
             class="w-full h-full object-cover pointer-events-none transition-transform duration-700 group-hover:scale-105"
-          />
+          >
           <!-- Dark overlay gradient -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-95"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-95" />
           
           <!-- Bottom content badge -->
           <div class="absolute bottom-8 left-8 right-8">
@@ -89,9 +91,9 @@
               Scholarship Application
             </h3>
             <!-- Custom pink/violet underline accent -->
-            <div class="w-16 h-1 bg-[#C2407C] rounded mb-8"></div>
+            <div class="w-16 h-1 bg-[#C2407C] rounded mb-8" />
 
-            <form @submit.prevent="handleSubmit" class="flex flex-col gap-5 flex-grow">
+            <form class="flex flex-col gap-5 flex-grow" @submit.prevent="handleSubmit">
               
               <!-- Full Name Field -->
               <div class="flex flex-col gap-1.5">
@@ -102,7 +104,7 @@
                   placeholder="eg. John Doe"
                   required
                   class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400 shadow-sm"
-                />
+                >
               </div>
 
               <!-- Contact Number Field -->
@@ -114,7 +116,7 @@
                   placeholder="98XXXXXXXX"
                   required
                   class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400 shadow-sm"
-                />
+                >
               </div>
 
               <!-- Scholarship Program Select Dropdown -->
@@ -150,7 +152,7 @@
                 :disabled="scholarshipStore.loading"
                 class="mt-6 w-full bg-[#2FA4D9] hover:bg-[#258ab8] disabled:bg-gray-400 text-white font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
               >
-                <span v-if="scholarshipStore.loading" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                <span v-if="scholarshipStore.loading" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 <span v-else>Submit Application</span>
               </button>
 
@@ -173,8 +175,8 @@
             
             <!-- Reset Button -->
             <button 
-              @click="resetForm"
               class="px-8 py-3 bg-[#2FA4D9] hover:bg-[#258ab8] text-white font-bold rounded-full transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 text-sm sm:text-base"
+              @click="resetForm"
             >
               Apply for Another Student
             </button>
