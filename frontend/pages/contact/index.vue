@@ -2,8 +2,8 @@
   <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px] py-12 lg:py-20 mb-10">
     <!-- Header Section -->
     <div class="text-center mb-12 sm:mb-16">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-3">{{ page.title }}</h1>
-      <p class="text-gray-500 text-sm sm:text-base">{{ page.subtitle }}</p>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-natural-900 mb-3">{{ page.title }}</h1>
+      <p class="text-natural-500 text-sm sm:text-base">{{ page.subtitle }}</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-10">
@@ -25,17 +25,12 @@
 
         <!-- Contact Details Row -->
         <div class="flex flex-col sm:flex-row justify-between gap-8 sm:gap-4 px-2">
-          <div
+          <div  
             v-for="item in contactDetails"
             :key="item.label"
             class="flex flex-col gap-3 sm:w-1/3"
           >
-            <div class="w-10 h-10 rounded-full bg-[#BA3572] flex items-center justify-center">
-              <div
-                class="w-4 h-4 bg-white"
-                :style="`mask-image: url('${item.icon}'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-image: url('${item.icon}');`"
-              />
-            </div>
+             <img :src="item.icon" :alt="item.label" class="w-10 h-10  object-contain" />
             <div>
               <h3 class="text-gray-900 font-semibold text-[15px]">{{ item.label }}</h3>
               <p class="text-gray-500 text-sm mt-0.5">{{ item.value }}</p>
@@ -99,34 +94,35 @@
 import { reactive } from 'vue'
 import ContactForm from './contactForm.vue'
 
-// ── Page header ─────────────────────────────────────────────────────────────
 const page = {
   title: 'Get in touch',
   subtitle: 'A Long description will be written here',
 }
 
-// ── Google Maps embed ────────────────────────────────────────────────────────
 const map = {
   embedUrl:
     'https://maps.google.com/maps?q=Ghunsa,Taplejung,Nepal&t=k&z=13&ie=UTF8&iwloc=&output=embed',
 }
 
-// ── Contact detail cards ─────────────────────────────────────────────────────
+import location from 'assets/svgs/location.png'
+import email from 'assets/svgs/email.png'
+import call from 'assets/svgs/phone.png'
+
 const contactDetails = [
   {
     label: 'Location',
     value: 'Kathmandu, Nepal',
-    icon: '/assets/svgs/contactUs/location.svg',
+    icon: location,
   },
   {
     label: 'Email Address',
     value: 'abcxyz@gmail.com',
-    icon: '/assets/svgs/contactUs/message.svg',
+    icon: email,
   },
   {
     label: 'Phone number',
     value: '+977-XXXXXXXXXX',
-    icon: '/assets/svgs/contactUs/call.svg',
+    icon: call,
   },
 ]
 

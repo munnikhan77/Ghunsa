@@ -1,6 +1,9 @@
 <template>
-  <section class="web-container py-12 lg:py-20 select-none">
-    <!-- Header -->
+  <section
+    class="web-container py-12 lg:py-20 select-none"
+    @mouseenter="stopAutoSlide"
+    @mouseleave="startAutoSlide"
+  >
     <div class="text-center mb-10 lg:mb-14">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
         Engaging Photoshoots for Impact
@@ -10,25 +13,22 @@
       </p>
     </div>
 
-    <!-- Carousel Frame -->
-    <div 
-      class="relative w-full aspect-[16/9] md:aspect-[21/10] max-h-[600px] rounded-[24px] overflow-hidden shadow-xl bg-gray-100 group"
-     @touchstart="handleTouchStart"
-     @touchend="handleTouchEnd"
-     @mouseenter="stopAutoSlide"
-    @mouseleave="startAutoSlide"
+    <div
+      class="relative w-full aspect-[16/9] md:aspect-[21/10] max-h-[600px] rounded-[24px] overflow-hidden shadow-xl bg-gray-100"
+      @touchstart="handleTouchStart"
+      @touchend="handleTouchEnd"
     >
       <!-- Slides -->
       <div class="relative w-full h-full">
         <transition-group name="fade">
-          <div 
-            v-for="(slide, index) in slides" 
+          <div
+            v-for="(slide, index) in slides"
             :key="slide.id"
             v-show="currentIndex === index"
             class="absolute inset-0 w-full h-full"
           >
-            <img 
-              :src="slide.image" 
+            <img
+              :src="slide.image"
               :alt="slide.alt"
               class="w-full h-full object-cover"
             />
@@ -36,11 +36,10 @@
         </transition-group>
       </div>
 
-      <!-- Navigation Arrows -->
       <!-- Left Arrow -->
-      <button 
-        @click="prevSlide"
-        class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+      <button
+        @click="prevSlide(); restartAutoSlide()"
+        class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
         aria-label="Previous Slide"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -48,10 +47,9 @@
         </svg>
       </button>
 
-      <!-- Right Arrow -->
-      <button 
-        @click="nextSlide"
-        class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+      <button
+        @click="nextSlide(); restartAutoSlide()"
+        class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
         aria-label="Next Slide"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -59,12 +57,15 @@
         </svg>
       </button>
 
-      <!-- Pagination Indicators (Pill and Dots) -->
+      <!-- Progress Bar -->
+      <div class="absolute bottom-0 left-0 h-[3px] bg-[#2FA4D9] transition-all duration-100 z-10" :style="{ width: progressWidth + '%' }"></div>
+
+      <!-- Pagination Dots -->
       <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-        <button 
-          v-for="(slide, index) in slides" 
+        <button
+          v-for="(slide, index) in slides"
           :key="slide.id"
-          @click="goToSlide(index)"
+          @click="goToSlide(index); restartAutoSlide()"
           class="h-2 rounded-full transition-all duration-300"
           :class="currentIndex === index ? 'w-8 bg-[#2FA4D9]' : 'w-2 bg-white/60 hover:bg-white/90'"
           :aria-label="`Go to slide ${index + 1}`"
@@ -77,43 +78,73 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-// Import images
-import photoshoot1 from "@/assets/img/photoshoot_1.png";
-import photoshoot2 from "@/assets/img/photoshoot_2.png";
-import photoshoot3 from "@/assets/img/photoshoot_3.png";
+import photoshoot1 from '@/assets/img/photoshoot_1.png'
+import photoshoot2 from '@/assets/img/photoshoot_2.png'
+import photoshoot3 from '@/assets/img/photoshoot_3.png'
 
 const slides = [
-  { id: 1, image: photoshoot1, alt: "Photoshoot 1" },
-  { id: 2, image: photoshoot2, alt: "Photoshoot 2" },
-  { id: 3, image: photoshoot3, alt: "Photoshoot 3" }
+  { id: 1, image: photoshoot1, alt: 'Photoshoot 1' },
+  { id: 2, image: photoshoot2, alt: 'Photoshoot 2' },
+  { id: 3, image: photoshoot3, alt: 'Photoshoot 3' },
 ]
 
 const currentIndex = ref(0)
+const progressWidth = ref(0)
 
 const nextSlide = () => {
   currentIndex.value = (currentIndex.value + 1) % slides.length
 }
 
 const prevSlide = () => {
-  currentIndex.value =
-    (currentIndex.value - 1 + slides.length) % slides.length
+  currentIndex.value = (currentIndex.value - 1 + slides.length) % slides.length
 }
 
 const goToSlide = (index: number) => {
   currentIndex.value = index
 }
 
+const AUTO_SLIDE_DELAY = 3000
+const PROGRESS_TICK = 50
 
-let autoSlide: ReturnType<typeof setInterval>
+let autoSlide: ReturnType<typeof setInterval> | null = null
+let progressTimer: ReturnType<typeof setInterval> | null = null
+let progressStart = 0
+
+const startProgress = () => {
+  clearInterval(progressTimer!)
+  progressWidth.value = 0
+  progressStart = Date.now()
+  progressTimer = setInterval(() => {
+    const elapsed = Date.now() - progressStart
+    progressWidth.value = Math.min((elapsed / AUTO_SLIDE_DELAY) * 100, 100)
+  }, PROGRESS_TICK)
+}
+
+const stopProgress = () => {
+  clearInterval(progressTimer!)
+  progressTimer = null
+  progressWidth.value = 0
+}
 
 const startAutoSlide = () => {
+  stopAutoSlide()
+  startProgress()
   autoSlide = setInterval(() => {
     nextSlide()
-  }, 4000) 
+    startProgress()
+  }, AUTO_SLIDE_DELAY)
 }
 
 const stopAutoSlide = () => {
-  clearInterval(autoSlide)
+  if (autoSlide) {
+    clearInterval(autoSlide)
+    autoSlide = null
+  }
+  stopProgress()
+}
+
+const restartAutoSlide = () => {
+  startAutoSlide()
 }
 
 onMounted(() => {
@@ -124,27 +155,23 @@ onBeforeUnmount(() => {
   stopAutoSlide()
 })
 
-
 let touchStartX = 0
 let touchEndX = 0
 
 const handleTouchStart = (e: TouchEvent) => {
   touchStartX = e.changedTouches[0].screenX
-  stopAutoSlide() // pause while swiping
+  stopAutoSlide()
 }
 
 const handleTouchEnd = (e: TouchEvent) => {
   touchEndX = e.changedTouches[0].screenX
-
   const threshold = 50
-
   if (touchStartX - touchEndX > threshold) {
     nextSlide()
   } else if (touchEndX - touchStartX > threshold) {
     prevSlide()
   }
-
-  startAutoSlide() 
+  startAutoSlide()
 }
 </script>
 

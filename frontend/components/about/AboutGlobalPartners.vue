@@ -1,6 +1,5 @@
 <template>
-  <section id="about-global-partners" class=" bg-[#FCFDFE] overflow-hidden select-none">
-    <!-- Section Header matching design exactly -->
+  <section id="about-global-partners" class="bg-[#FCFDFE] overflow-hidden select-none">
     <div class="text-center mb-12 lg:mb-16 web-container">
       <h2 class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#1F2937] tracking-tight">
         {{ data.title }}
@@ -11,7 +10,12 @@
     </div>
 
     <div class="relative w-full overflow-hidden py-4 mask-marquee">
-      <div class="marquee-track flex items-center gap-[40px]">
+      <div
+        ref="trackRef"
+        class="marquee-track flex items-center gap-[40px]"
+        @mouseenter="handleMouseEnter"
+        @mouseleave="handleMouseLeave"
+      >
         <div
           v-for="(partner, index) in [...data.partners, ...data.partners, ...data.partners, ...data.partners]"
           :key="'partner-' + index"
@@ -30,6 +34,8 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
+
 export interface Partner {
   name: string;
   logoSrc: string;
@@ -45,6 +51,27 @@ export interface GlobalPartnersData {
 defineProps<{
   data: GlobalPartnersData;
 }>();
+
+const trackRef = ref<HTMLElement | null>(null);
+let pauseTimer: ReturnType<typeof setTimeout> | null = null;
+
+function handleMouseEnter() {
+  if (pauseTimer) {
+    clearTimeout(pauseTimer);
+    pauseTimer = null;
+  }
+  if (trackRef.value) {
+    trackRef.value.style.animationPlayState = 'paused';
+  }
+}
+
+function handleMouseLeave() {
+  pauseTimer = setTimeout(() => {
+    if (trackRef.value) {
+      trackRef.value.style.animationPlayState = 'running';
+    }
+  }, 800);
+}
 </script>
 
 <style scoped>
@@ -66,7 +93,7 @@ defineProps<{
 }
 
 .marquee-track {
-  animation: marquee 25s linear infinite;
+  animation: marquee 40s linear infinite; /* ← slowed down from 25s */
   width: max-content;
 }
 
@@ -79,7 +106,4 @@ defineProps<{
   }
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
-}
 </style>

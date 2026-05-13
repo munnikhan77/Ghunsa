@@ -110,16 +110,14 @@
           </h3>
 
           <form @submit.prevent="step = 2" class="flex flex-col gap-4 md:gap-5">
-            <div class="flex flex-col sm:flex-row gap-4 md:gap-5">
-              <div class="flex flex-col gap-1.5 w-full">
-                <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">First Name</label>
-                <input type="text" placeholder="John" class="w-full bg-[#F5F7FA] border-none rounded-full py-3 md:py-3.5 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2FA4D9]/30 transition-shadow" required />
-              </div>
-              <div class="flex flex-col gap-1.5 w-full">
+              <div class="flex flex-col gap-1.5">
+              <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1"> Full Name</label>
+              <input type="text" placeholder="eg. John Doe" class="w-full bg-[#F5F7FA] border-none rounded-full py-3 md:py-3.5 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2FA4D9]/30 transition-shadow" required />
+            </div>
+              <!-- <div class="flex flex-col gap-1.5 w-full">
                 <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">Last Name</label>
                 <input type="text" placeholder="Doe" class="w-full bg-[#F5F7FA] border-none rounded-full py-3 md:py-3.5 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2FA4D9]/30 transition-shadow" required />
-              </div>
-            </div>
+              </div> -->
 
             <div class="flex flex-col gap-1.5">
               <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">Email Address</label>

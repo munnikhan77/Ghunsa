@@ -1,5 +1,5 @@
 <template>
-  <section class="relative overflow-hidden py-12 lg:py-20 select-none bg-white">
+  <section class="relative overflow-hidden  select-none bg-white">
     <!-- Floating Background Decorative Elements -->
     
     <!-- Top Left Dot Grid -->
@@ -83,7 +83,7 @@
         </div>
 
         <!-- Right: Form/Success Card Container -->
-        <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10 shadow-sm border border-white flex flex-col justify-center min-h-[500px]">
+        <div class="bg-gray-50 rounded-[32px] p-8 sm:p-10 shadow-sm border border-white flex flex-col justify-center min-h-[500px]">
           
           <!-- Application Form -->
           <div v-if="!submitted" class="flex flex-col h-full animate-fadeIn">
@@ -91,7 +91,7 @@
               Scholarship Application
             </h3>
             <!-- Custom pink/violet underline accent -->
-            <div class="w-16 h-1 bg-[#C2407C] rounded mb-8" />
+            <div class="w-16 h-1 bg-secondary-500 rounded mb-8" />
 
             <form class="flex flex-col gap-5 flex-grow" @submit.prevent="handleSubmit">
               
@@ -147,15 +147,31 @@
               </div>
 
               <!-- Submit Button -->
-              <button 
-                type="submit"
-                :disabled="scholarshipStore.loading"
-                class="mt-6 w-full bg-[#2FA4D9] hover:bg-[#258ab8] disabled:bg-gray-400 text-white font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-              >
-                <span v-if="scholarshipStore.loading" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span v-else>Submit Application</span>
-              </button>
+             <button
+  type="submit"
+  :disabled="
+    scholarshipStore.loading ||
+    !form.name.trim() ||
+    !form.phone.trim() ||
+    !form.program
+  "
+  class="mt-6 w-full font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md flex items-center justify-center gap-2"
+  :class="
+    scholarshipStore.loading ||
+    !form.name.trim() ||
+    !form.phone.trim() ||
+    !form.program
+      ? 'bg-[2C91C7] text-gray-500 cursor-not-allowed'
+      : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer'
+  "
+>
+  <span
+    v-if="scholarshipStore.loading"
+    class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+  />
 
+  <span v-else>Submit Application</span>
+</button>
             </form>
           </div>
 
