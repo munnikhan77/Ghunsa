@@ -30,7 +30,7 @@
             Application Information
           </h3>
           <!-- Underline accent -->
-          <div class="w-16 h-1 bg-[#C2407C] rounded mb-8"></div>
+          <div class="w-16 h-1 bg-secondary-500 rounded mb-8"></div>
 
           <form @submit.prevent="handleSubmit" class="flex flex-col gap-5 flex-grow">
             <!-- Row 1: Name and Phone -->
@@ -110,9 +110,12 @@
 
             <!-- Submit Button -->
             <button 
+            v-if="!submittedForm"
               type="submit"
-              :disabled="submitting"
-              class="mt-4 w-full bg-[#2FA4D9] hover:bg-[#258ab8] disabled:bg-gray-400 text-white font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-98 flex items-center justify-center gap-2"
+              :disabled="!form.name.trim() || !form.phone.trim() || !form.organization.trim() || !form.district.trim() || !form.municipality.trim() || !form.date"
+              class="mt-4 w-full text-white font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-98 flex items-center justify-center gap-2"
+              :class="!form.name.trim() ||  !form.municipality.trim() || !form.date  ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+      : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer' "
             >
               <span v-if="submitting" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
               <span v-else>Request visit</span>
@@ -169,6 +172,8 @@ const handleSubmit = () => {
     submitted.value = true;
   }, 1200);
 };
+
+const submittedForm = ref(false)
 
 const resetForm = () => {
   form.name = '';

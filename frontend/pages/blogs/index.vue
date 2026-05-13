@@ -2,16 +2,18 @@
   <div class="bg-[#FAFAFA] min-h-screen py-12 lg:py-20">
     <!-- Header -->
     <div class="text-center">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-3">Our Latest Blogs</h1>
-      <p class="text-gray-500 text-sm sm:text-base">A Long description will be written here</p>
+      <h1 class="D2  text-black mb-3">Our Latest Blogs</h1>
+      <p class="P2 text-gray-500">
+        A Long description will be written here
+      </p>
     </div>
 
     <!-- Blog Grid -->
-    <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px]">
+    <div class="web-container mx-auto">
       <div
         v-if="displayedPosts.length"
         :key="`page-${currentPage}`"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-4"
         id="featured-posts"
       >
         <NuxtLink
@@ -49,7 +51,6 @@ import blog1 from "~/assets/img/blogs/blog1.png";
 import blog2 from "~/assets/img/blogs/blog2.png";
 import blog3 from "~/assets/img/blogs/blog3.png";
 import blog4 from "~/assets/img/blogs/blog3.png";
-
 
 const currentPage = ref(1);
 const itemsPerPage = 8; 

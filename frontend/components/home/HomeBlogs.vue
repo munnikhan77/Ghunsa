@@ -2,7 +2,7 @@
   <section class="web-container py-12 lg:py-20 select-none">
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-natural-900 tracking-tight mb-3">
         Our Latest Blogs
       </h2>
       <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">

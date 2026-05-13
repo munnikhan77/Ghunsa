@@ -10,7 +10,7 @@
     <div class="web-container mx-auto">
       <div
         v-if="displayedProjects.length"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-4"
         id="projects-list"
       >
         <NuxtLink

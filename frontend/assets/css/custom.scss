@@ -7,132 +7,322 @@
 
 body {
   font-family: "Noto Sans", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
-.P1 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P1-M {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-.P2 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P3 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P3-M {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P4 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P5-S {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P5 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-
-.P6 {
- font-family: "Noto Sans", sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 150%;
-  letter-spacing: 0%;
-}
-.D3 {
- font-family: "Noto Sans", sans-serif;
+.D1 {
+  font-family: "Noto Sans", sans-serif;
   font-weight: 700;
-  font-size: 42px; /* Mobile: 48px -> 36px */
+  font-size: 40px;
   line-height: 130%;
   letter-spacing: 0%;
 }
 
-/* Desktop font size for D3 */
+@media (min-width: 768px) {
+  .D1 {
+    font-size: 56px;
+  }
+}
+
+.D2 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 130%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .D2 {
+    font-size: 40px;
+  }
+}
+
+.D3 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 130%;
+  letter-spacing: 0%;
+}
+
 @media (min-width: 768px) {
   .D3 {
     font-size: 48px;
   }
 }
 
-.D3-M {
- font-family: "Noto Sans", sans-serif;
+.D4 {
+  font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 42px; /* Mobile: 48px -> 36px */
+  font-size: 28px;
   line-height: 130%;
   letter-spacing: 0%;
 }
 
-/* Desktop font size for D3-M */
 @media (min-width: 768px) {
-  .D3-M {
-    font-size: 48px;
+  .D4 {
+    font-size: 32px;
+  }
+}
+
+.H1 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 130%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .H1 {
+    font-size: 24px;
   }
 }
 
 .H2 {
- font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 32px; /* Mobile: 36px -> 24px */
+  font-size: 18px;
   line-height: 130%;
   letter-spacing: 0%;
 }
 
-/* Desktop font size for H2 */
 @media (min-width: 768px) {
   .H2 {
-    font-size: 36px;
+    font-size: 20px;
   }
 }
 
 .H3 {
- font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 24px;
+  font-size: 16px;
   line-height: 130%;
   letter-spacing: 0%;
 }
 
-/* Default mobile screens */
+@media (min-width: 768px) {
+  .H3 {
+    font-size: 18px;
+  }
+}
+
+.H4 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 130%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .H4 {
+    font-size: 16px;
+  }
+}
+
+.P1 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P1 {
+    font-size: 18px;
+  }
+}
+
+.P1-M {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P1-M {
+    font-size: 18px;
+  }
+}
+
+.P1-SB {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P1-SB {
+    font-size: 18px;
+  }
+}
+
+.P2 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P2 {
+    font-size: 16px;
+  }
+}
+
+.P2-M {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P2-M {
+    font-size: 16px;
+  }
+}
+
+.P2-SB {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P2-SB {
+    font-size: 16px;
+  }
+}
+
+.P3 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P3 {
+    font-size: 14px;
+  }
+}
+
+.P3-M {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P3-M {
+    font-size: 14px;
+  }
+}
+
+.P3-SB {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 140%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .P3-SB {
+    font-size: 14px;
+  }
+}
+
+.S1 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.S1-M {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.S2 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.S2-M {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.B1 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 150%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .B1 {
+    font-size: 20px;
+  }
+}
+
+.B2 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .B2 {
+    font-size: 16px;
+  }
+}
+
+.B3 {
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 150%;
+  letter-spacing: 0%;
+}
+
+@media (min-width: 768px) {
+  .B3 {
+    font-size: 14px;
+  }
+}
+
 .web-container {
   --padding-left-mobile: 20px;
   --padding-right-mobile: 20px;
@@ -143,11 +333,11 @@ body {
   padding-right: var(--padding-right-mobile);
   padding-top: var(--padding-top-mobile);
   padding-bottom: var(--padding-bottom-mobile);
+
   max-width: 1920px;
   margin: 0 auto;
 }
 
-/* Tablet screens (min-width: 640px) */
 @media (min-width: 640px) {
   .web-container {
     --padding-left-tablet: 32px;
@@ -162,7 +352,6 @@ body {
   }
 }
 
-/* PC screens (min-width: 1024px) */
 @media (min-width: 1024px) {
   .web-container {
     --padding-left-pc: 120px;
@@ -177,38 +366,9 @@ body {
   }
 }
 
-@media (max-width: 1280px) {
-  .H-2 {
-   font-family: "Noto Sans", sans-serif;
-    font-size: 25px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 46.8px;
-  }
-}
-@media (max-width: 1024px) {
-  .H-2 {
-   font-family: "Noto Sans", sans-serif;
-    font-size: 36px;
-    font-weight: 100;
-    letter-spacing: -0.02em;
-    line-height: 46.8px;
-  }
-}
-
-@media (max-width: 640px) {
-  .H-2 {
-   font-family: "Noto Sans", sans-serif;
-    font-size: 36px;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    line-height: 46.8px;
-  }
-}
-
 .carousel-container {
   --padding-left-mobile: 0px;
-  --padding-right-mobile: 00px;
+  --padding-right-mobile: 0px;
   --padding-top-mobile: 16px;
   --padding-bottom-mobile: 16px;
 
@@ -216,11 +376,11 @@ body {
   padding-right: var(--padding-right-mobile);
   padding-top: var(--padding-top-mobile);
   padding-bottom: var(--padding-bottom-mobile);
+
   max-width: 1920px;
   margin: 0 auto;
 }
 
-/* Tablet screens (min-width: 640px) */
 @media (min-width: 640px) {
   .carousel-container {
     --padding-left-tablet: 32px;
@@ -235,7 +395,6 @@ body {
   }
 }
 
-/* PC screens (min-width: 1024px) */
 @media (min-width: 1024px) {
   .carousel-container {
     --padding-left-pc: 120px;

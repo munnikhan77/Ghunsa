@@ -22,7 +22,7 @@
       </div>
 
       <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16 bg-white">
-        <div class="mb-4 text-[#C2407C]">
+        <div class="mb-4 text-secondary-500">
           <svg
             width="36"
             height="26"
@@ -48,7 +48,7 @@
           <NuxtLink
             v-if="data.founderLink"
             :to="data.founderLink"
-            class="text-lg sm:text-[19px] text-[#2FA4D9] hover:text-[#258ab8] font-bold transition-colors"
+            class="text-lg sm:text-[19px] text-primary-500 hover:text-[#258ab8] font-bold transition-colors"
           >
             {{ data.founderName }}
           </NuxtLink>

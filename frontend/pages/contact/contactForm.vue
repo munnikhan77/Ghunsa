@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-[#F5F7FA] rounded-[32px] p-6 sm:p-10 h-fit">
-    <h2 class="text-2xl font-bold text-black tracking-wide">{{ heading }}</h2>
-    <div class="w-12 h-0.5 bg-[#BA3572] mt-3 mb-8" />
+  <div class="bg-gray-50 rounded-[32px] p-6 sm:p-10 h-fit">
+    <h2 class="text-2xl font-bold text-natural-800 tracking-wide">{{ heading }}</h2>
+    <div class="w-12 h-1 rounded bg-secondary-500 mt-3 mb-8" />
 
     <form @submit.prevent="handleSubmit" class="flex flex-col gap-5">
       <div v-for="field in fields" :key="field.name" class="flex flex-col gap-2">
@@ -12,20 +12,20 @@
           v-model="formData[field.name]"
           :placeholder="field.placeholder"
           :rows="field.rows"
-          class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all shadow-sm resize-none"
+          class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
         />
         <input
           v-else
           v-model="formData[field.name]"
           :type="field.type"
           :placeholder="field.placeholder"
-          class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all shadow-sm"
+          class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
         />
       </div>
 
       <button
         type="submit"
-        class="w-full bg-[#2FA4D9] hover:bg-[#258ab8] text-white font-semibold rounded-full py-3.5 mt-3 transition-all shadow-sm hover:shadow-md"
+        class="w-full bg-primary hover:bg-[#258ab8] text-white font-semibold rounded-full py-3.5 mt-3 transition-all shadow-sm hover:shadow-md"
       >
         {{ submitLabel }}
       </button>
