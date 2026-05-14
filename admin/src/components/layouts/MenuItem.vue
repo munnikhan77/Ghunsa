@@ -2,7 +2,7 @@
   <div :class="active ? 'active-menu-item' : ''">
     <div
       @click.stop="handleMenuItemClick"
-      class="tw-flex tw-items-center tw-h-[45px] tw-px-4 tw-justify-center hover:tw-bg-primary-50 tw-cursor-pointer"
+      class="tw-flex tw-items-center tw-h-[45px] tw-px-4 tw-justify-center hover:tw-bg-[#f4f4fd] tw-cursor-pointer"
       :class="{
         'tw-bg-[#eaeafb] tw-h-[48px]': active && !isMini,
         'tw-h-[45px] !tw-px-0': isMini,
