@@ -20,19 +20,21 @@ class DatabaseSeeder extends Seeder
             'view-testimonials', 'create-testimonials', 'edit-testimonials', 'delete-testimonials',
             'view-stories', 'create-stories', 'edit-stories', 'delete-stories',
             'view-faqs', 'create-faqs', 'edit-faqs', 'delete-faqs',
-            'view-guidelines', 'create-guidelines', 'edit-guidelines', 'delete-guidelines',
-            'view-contact-forms',
-            'view-demo-requests',
+            'view-donations', 'create-donations', 'edit-donations', 'delete-donations',
             'view-website', 'edit-website',
             'view-social-links', 'edit-social-links',
             'view-terms', 'edit-terms',
             'view-privacy', 'edit-privacy',
             'view-profile', 'edit-profile',
+            'view-contact-forms',
+            'view-contact-info',
         ];
 
         foreach ($permissionNames as $name) {
             Permission::firstOrCreate(['name' => $name, 'guard_name' => 'api']);
         }
+
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
         $admin = User::updateOrCreate(
             ['email' => 'admin@ghunsa.org'],
