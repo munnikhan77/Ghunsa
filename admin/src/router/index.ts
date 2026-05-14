@@ -1,37 +1,54 @@
-import { defineRouter } from '#q-app/wrappers';
+import { defineRouter } from '#q-app/wrappers'
 import {
   createMemoryHistory,
   createRouter,
   createWebHashHistory,
   createWebHistory,
-} from 'vue-router';
-import routes from './routes';
+} from 'vue-router'
+import routes from './routes'
+import { useAuthStore } from 'src/stores/auth/authStore'
 
-/*
- * If not building with SSR mode, you can
- * directly export the Router instantiation;
- *
- * The function below can be async too; either use
- * async/await or return a Promise which resolves
- * with the Router instance.
- */
-
-export default defineRouter((/* { store, ssrContext } */) => {
+export default defineRouter(function ({ store }) {
   const createHistory = process.env.SERVER
     ? createMemoryHistory
     : process.env.VUE_ROUTER_MODE === 'history'
       ? createWebHistory
-      : createWebHashHistory;
+      : createWebHashHistory
 
   const Router = createRouter({
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
-
-    // Leave this as is and make changes in quasar.conf.js instead!
-    // quasar.conf.js -> build -> vueRouterMode
-    // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE),
-  });
+  })
 
-  return Router;
-});
+  let isFetchingProfile = false
+
+  Router.beforeEach(async (to, from, next) => {
+    const auth = useAuthStore(store)
+
+    if (to.meta.requiresGuest && auth.isLoggedIn) {
+      return next({ name: 'Home' })
+    }
+
+    if (to.meta.requiresAuth && !auth.isLoggedIn) {
+      return next({ path: '/login' })
+    }
+
+    if (auth.isLoggedIn && (!auth.user || !auth.user.id) && !isFetchingProfile) {
+      isFetchingProfile = true
+      try {
+        await auth.fetchProfile()
+      } catch (error) {
+        console.error('Failed to fetch profile:', error)
+        auth.clearTokens()
+        isFetchingProfile = false
+        return next({ path: '/login' })
+      }
+      isFetchingProfile = false
+    }
+
+    return next()
+  })
+
+  return Router
+})
