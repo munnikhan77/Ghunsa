@@ -2,10 +2,6 @@ import type { RouteRecordRaw } from 'vue-router'
 
 import profile_routes from './routes/profile-routes'
 import website_routes from './routes/website-routes'
-import group_modules_routes from './routes/group-modules-routes'
-import modules_routes from './routes/modules-routes'
-import subscription_routes from './routes/subscription-routes'
-import guidelines_routes from './routes/guidelines-routes'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -35,44 +31,40 @@ const routes: RouteRecordRaw[] = [
     children: [
       ...profile_routes,
       ...website_routes,
-      ...group_modules_routes,
-      ...modules_routes,
-      ...subscription_routes,
-      ...guidelines_routes,
       {
         path: '',
         name: 'Home',
-        component: () => import('pages/dashboard/DashboardIndex.vue'),
+        component: () => import('pages/dashboard/index.vue'),
       },
       {
-        path: 'contact-form',
-        name: 'ContactForm',
+        path: 'contact',
+        name: 'Contact',
         children: [
           {
             path: '',
             name: 'ContactList',
-            component: () => import('pages/contactFormTable/index.vue'),
+            component: () => import('pages/contact/index.vue'),
           },
           {
             path: ':id',
             name: 'ContactDetail',
-            component: () => import('pages/contactFormTable/detail.vue'),
+            component: () => import('pages/contact/detail.vue'),
           },
         ],
       },
       {
-        path: 'demo-request',
-        name: 'DemoRequest',
+        path: 'donation',
+        name: 'Donation',
         children: [
           {
             path: '',
-            name: 'DemoList',
-            component: () => import('pages/demoRequest/index.vue'),
+            name: 'DonationList',
+            component: () => import('pages/donation/index.vue'),
           },
           {
             path: ':id',
-            name: 'DemoDetail',
-            component: () => import('pages/demoRequest/detail.vue'),
+            name: 'DonationDetail',
+            component: () => import('pages/donation/detail.vue'),
           },
         ],
       },

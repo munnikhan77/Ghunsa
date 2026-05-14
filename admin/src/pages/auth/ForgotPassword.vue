@@ -1,12 +1,10 @@
 <template>
-  <div class="tw-h-[100vh] tw-flex tw-flex-col tw-justify-between tw-items-center tw-py-[60px]">
-    <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10 tw-flex-grow tw-items-center">
+  <div class="tw-h-[100vh] tw-flex tw-flex-col tw-justify-between tw-items-center">
+    <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10 tw-flex-grow tw-items-center tw-justify-center">
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-6">
-        <NavLogo class="tw-w-[180px] tw-h-[45.45px]" />
-
+        <NavLogo class="tw-w-[180px] tw-h-[45.45px] tw-scale-150 " />
         <div class="H3">
-          <span class="tw-text-neutral-700">Your one window for </span>
-          <GradientTextWrapper text="Business Solutions" />
+          <span class="tw-text-neutral-700">The Ghunsa Foundation</span>
         </div>
       </div>
 
@@ -87,7 +85,7 @@
     </div>
 
     <div class="P3 tw-text-gray-400 tw-mt-10">
-      Copyright © Sociair
+      Copyright © Ghunsa Foundation
       {{ moment().year() }}.
     </div>
   </div>

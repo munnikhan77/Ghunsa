@@ -2,13 +2,12 @@
   <div
     class="tw-min-h-[100vh] tw-w-full tw-flex tw-flex-col tw-items-center tw-justify-between tw-py-10"
   >
-    <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10 tw-flex-grow">
+    <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10 tw-flex-grow tw-justify-center">
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-6">
         <NavLogo class="tw-w-[180px] tw-h-[45.45px]" />
 
         <h5 class="H3">
-          <span class="tw-text-neutral-700">Your one window for </span>
-          <GradientTextWrapper text="Business Solutions" />
+          <span class="tw-text-neutral-700">The Ghunsa Foundation</span>
         </h5>
       </div>
 
@@ -129,7 +128,7 @@
     </div>
 
     <div class="P3 tw-text-gray-400 tw-mt-10">
-      Copyright © Sociair
+      Copyright © Ghunsa Foundation
       {{ moment().year() }}.
     </div>
   </div>
@@ -148,7 +147,6 @@ import useValidation from 'src/composable/useValidation'
 
 import DynamicHugeIcon from 'src/components/common/DynamicHugeIcon.vue'
 import NavLogo from 'src/components/layouts/NavLogo.vue'
-import GradientTextWrapper from 'src/pages/auth/common/GradientTextWrapper.vue'
 
 import { useAuthStore } from 'src/stores/auth/authStore'
 

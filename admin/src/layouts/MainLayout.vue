@@ -58,7 +58,7 @@ import { useLayoutStore } from 'src/stores/layout/layoutStore';
 const { sideBarState, minMode } = storeToRefs(useLayoutStore());
 const route = useRoute();
 
-import { checkIfHasPermissions } from 'src/utils/moduleUtils';
+// import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const thumbStyle = {
   right: '2px !important',
@@ -92,10 +92,10 @@ const menuList = computed<Menu[]>(() => [
     show: true,
   },
   {
-    title: 'Registration',
-    hugeIcon: 'RegisterIcon',
-    routeName: 'DemoList',
-    routePath: '/demo-request',
+    title: 'Donations',
+    hugeIcon: 'MoneyBag02Icon',
+    routeName: 'DonationList',
+    routePath: '/donation',
     show: true,
 
     // show: checkIfHasPermissions(['view-demo-requests']),
@@ -104,7 +104,7 @@ const menuList = computed<Menu[]>(() => [
     title: 'Contact',
     hugeIcon: 'Note01Icon',
     routeName: 'ContactList',
-    routePath: '/contact-form',
+    routePath: '/contact',
     show:true,
     // show: checkIfHasPermissions(['view-contact-requests']),
   },

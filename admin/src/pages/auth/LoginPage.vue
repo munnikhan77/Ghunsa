@@ -3,11 +3,10 @@
     <div class="tw-flex tw-flex-col tw-items-center tw-justify-between tw-my-[60px] tw-w-[65%]">
       <div class="tw-flex tw-flex-col tw-gap-10 tw-w-[490px]">
         <div class="tw-flex tw-flex-col tw-gap-6 tw-items-center">
-          <NavLogo class="tw-w-[180px] tw-h-[45.45px]" />
+          <NavLogo class="tw-w-[180px] tw-h-[45.45px] tw-scale-150" />
 
           <h5 class="H3">
-            <span class="tw-text-neutral-700">Your one window for </span>
-            <GradientTextWrapper text="Business Solutions" />
+            <span class="tw-text-neutral-700">The Ghunsa Foundation</span>
           </h5>
         </div>
 
@@ -66,7 +65,7 @@
 
       <div class="tw-flex tw-flex-col tw-gap-4 tw-mt-14">
         <div class="P3 tw-text-gray-500 tw-text-center">
-          Copyright © Sociair {{ moment().year() }}.
+          Copyright © Ghunsa Foundation {{ moment().year() }}.
         </div>
       </div>
     </div>
