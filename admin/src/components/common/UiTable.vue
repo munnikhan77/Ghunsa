@@ -23,7 +23,6 @@
       <slot v-if="s && props" :name="`body-cell-${s}`" :props="props"></slot>
     </template>
 
-    <!-- Custom Slot for Body Cells -->
     <template
       v-for="(s, index) in customSlots"
       :key="index"
@@ -34,7 +33,6 @@
       </q-td>
     </template>
 
-    <!-- Click-to-copy columns (no consumer slot needed) -->
     <template
       v-for="(colName, idx) in copyOnClickColumns"
       :key="`copy-col-${idx}`"
@@ -53,7 +51,6 @@
       </q-td>
     </template>
 
-    <!-- Declarative actions column rendering -->
     <template v-if="actionColumn" v-slot:[`body-cell-${actionColumn}`]="props">
       <q-td :props="props">
         <div class="tw-flex tw-items-center tw-gap-2">
@@ -72,7 +69,6 @@
       </q-td>
     </template>
 
-    <!-- slot for social media overview table -->
     <template v-slot:body-cell-customer="props">
       <q-td :props="props">
         <div class="tw-flex tw-items-center tw-gap-4">
@@ -101,7 +97,6 @@
         </div>
       </q-td>
     </template>
-    <!-- Actions Column Slot -->
     <template v-slot:body-cell-actions="props">
       <q-td :props="props">
         <div class="tw-flex tw-items-center tw-gap-4">
@@ -139,77 +134,7 @@
         <div class="P3 tw-text-gray-500">No data</div>
       </div>
     </template>
-    <!-- <template v-slot:pagination="scope">
-      <q-btn
-        v-if="scope.pagesNumber > 2"
-        icon="first_page"
-        color="grey-8"
-        round
-        dense
-        flat
-        :disable="scope.isFirstPage"
-        @click="scope.firstPage"
-      />
 
-      <q-btn
-        icon="chevron_left"
-        color="grey-8"
-        round
-        dense
-        flat
-        :disable="scope.isFirstPage"
-        @click="scope.prevPage"
-      />
-
-      <q-btn
-        icon="chevron_right"
-        color="grey-8"
-        round
-        dense
-        flat
-        :disable="scope.isLastPage"
-        @click="scope.nextPage"
-      />
-
-      <q-btn
-        v-if="scope.pagesNumber > 2"
-        icon="last_page"
-        color="grey-8"
-        round
-        dense
-        flat
-        :disable="scope.isLastPage"
-        @click="scope.lastPage"
-      />
-    </template> -->
-
-    <!-- <template v-if="showPagination" #pagination>
-      <div class="tw-flex tw-items-center tw-gap-[7.5px]">
-        <IconButton
-          :dense="true"
-          :button-size="27"
-          :font-size="16"
-          :huge-icon="ArrowLeft01Icon"
-          icon-color="primary"
-          tooltip="Previous"
-          @click="previousPage"
-          :disable="pagination.page === 1"
-        />
-        <div class="P2-M tw-text-neutral-600">
-          {{ pagination.page }} - {{ pagination.rowsPerPage }} / {{ totalPages }}
-        </div>
-        <IconButton
-          :dense="true"
-          :button-size="27"
-          :font-size="16"
-          :huge-icon="ArrowRight01Icon"
-          icon-color="primary"
-          tooltip="Next"
-          @click="nextPage"
-          :disable="pagination.page >= totalPages"
-        />
-      </div>
-    </template> -->
     <template v-if="showBottom" #bottom>
       <slot name="bottom"></slot>
     </template>
@@ -225,14 +150,6 @@ import type { TableColumn } from 'src/interfaces/uitable.interface'
 import UiButton from 'src/components/common/UiButton.vue'
 import { Notify } from 'quasar'
 import { copyToClipboard } from 'src/utils/clipboard'
-
-// interface ActionButton {
-//   label: string
-//   variant?: 'primary' | 'secondary' | 'error' | 'normal'
-//   disabled?: boolean
-//   loading?: boolean
-//   onClick?: (row: any) => void
-// }
 
 interface Props {
   columns?: TableColumn[]
@@ -281,26 +198,6 @@ const pagination = ref({
   rowsPerPage: 10,
 })
 
-// const totalPages = computed(() => Math.ceil(props.rows.length / pagination.value.rowsPerPage))
-
-// const paginatedRows = computed(() => {
-//   const startIndex = (pagination.value.page - 1) * pagination.value.rowsPerPage
-//   const endIndex = startIndex + pagination.value.rowsPerPage
-//   return rows.slice(startIndex, endIndex)
-// })
-
-// const nextPage = () => {
-//   if (pagination.value.page < totalPages.value) {
-//     pagination.value.page++
-//   }
-// }
-
-// const previousPage = () => {
-//   if (pagination.value.page > 1) {
-//     pagination.value.page--
-//   }
-// }
-
 watch(
   () => props.rowsNumber,
   (newVal) => {
@@ -316,19 +213,6 @@ const onRequest = (req: any) => {
   pagination.value.page = page
   pagination.value.rowsPerPage = rowsPerPage
 }
-
-// watch(
-//   () => pagination.value.page,
-//   (newValue) => {
-//     emit('page-change', newValue)
-//   },
-// )
-// watch(
-//   () => pagination.value.rowsPerPage,
-//   (newValue) => {
-//     emit('rows-per-page-change', newValue)
-//   },
-// )
 
 const getSelectedString = () => {
   return selected.value.length === 0

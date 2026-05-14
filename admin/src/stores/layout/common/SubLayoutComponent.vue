@@ -9,9 +9,6 @@
       :width="200"
       class="tw-border-r tw-border-blue-50"
     >
-      <!-- @mouseenter="minMode = false"
-      @mouseleave="handleMouseLeave" -->
-      <!-- Minimize Button -->
       <div class="tw-absolute tw-right-[-5px] tw-top-[11px] tw-z-10">
         <UiIconButton
           :dense="true"
@@ -27,18 +24,8 @@
 
       <q-scroll-area ref="drawerScrollArea" class="fit" :thumb-style="thumbStyle">
         <q-list>
-          <!-- Header -->
-          <!-- <div
-            class="tw-px-4 tw-min-h-12 tw-py-[13.5px] tw-flex tw-items-center tw-w-full tw-justify-between"
-          >
-            <h6 v-if="!minMode" class="S2 tw-text-gray-400">{{ title }}</h6>
-          </div> -->
-
-          <!-- Menu Items -->
-
           <template v-for="menuItem in processedMenuList" :key="menuItem.title">
             <!-- Single Menu Item -->
-
             <div v-if="menuItem.show ?? true">
               <MenuItem
                 v-if="menuItem?.children === undefined || menuItem.children.length === 0"
@@ -55,28 +42,6 @@
 
               <!-- Menu Item with Children -->
               <template v-else>
-                <!-- <q-expansion-item :expand-icon="`img:${downArrow}`" class="S1-M tw-text-primary-700">
-              <template #header>
-                <div class="tw-w-full tw-flex tw-gap-4 tw-items-center">
-                  <DynamicHugeIcon :icon-name="menuItem.hugeIcon" :size="24" color="#154687" />
-                  <span class="header-label">{{ menuItem.title }}</span>
-                </div>
-              </template>
-
-              <q-list>
-                <MenuItem
-                  v-for="child in menuItem?.children"
-                  :key="child.routeName"
-                  :active="route.name === child.routeName"
-                  :title="child.title"
-                  :route-name="child.routeName"
-                  :tooltip="child.title"
-                  :huge-icon="child.hugeIcon"
-                  :is-mini="minMode"
-                />
-              </q-list>
-            </q-expansion-item> -->
-
                 <div
                   v-if="!minMode && menuItem.show_title"
                   class="tw-px-4 tw-py-[13.5px] tw-flex tw-items-center tw-w-full tw-justify-between"
@@ -136,9 +101,7 @@
 <script lang="ts" setup>
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-
 import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons-pro/core-stroke-standard'
-
 import MenuItem from 'src/components/layouts/MenuItem.vue'
 import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
 
@@ -163,7 +126,6 @@ const route = useRoute()
 const minMode = ref(true)
 const leftDrawerOpen = ref(false)
 const STORAGE_KEY = 'sub_layout_min_mode'
-
 const drawerScrollArea = ref()
 const activeMenuItem = ref()
 const contextMenuMode = ref(false)
@@ -220,13 +182,6 @@ watch(minMode, async (val) => {
   }
 })
 
-// const handleMouseLeave = () => {
-//   console.log('Mouse left the drawer area', contextMenuMode.value)
-//   if (!contextMenuMode.value) {
-//     minMode.value = true
-//   }
-// }
-
 const handleRightClick = () => {
   contextMenuMode.value = true
 }
@@ -257,7 +212,6 @@ onMounted(() => {
   } catch (err) {
     console.warn('Failed to read sublayout min mode:', err)
   }
-  // fallback to prop on first run if no saved preference
   minMode.value = props.miniMode
 })
 </script>

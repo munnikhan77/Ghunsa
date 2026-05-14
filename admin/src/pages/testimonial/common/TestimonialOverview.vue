@@ -3,7 +3,6 @@
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
       <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail.name" />
       <UiLabelValueCard class="tw-col-span-4" label="Subtitle" :value="detail.subtitle" />
-      <!-- <UiLabelValueCard class="tw-col-span-4" label="Content" :value="detail.content" /> -->
       <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
         <p class="tw-text-gray-500">Image</p>
         <div @click="showImageLightbox" v-if="detail?.upload?.path">
@@ -65,7 +64,7 @@ import UiImage from 'sociair-quasar-crud/src/templates/UiImage.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 import UiLightBox from 'src/components/common/UiLightBox.vue'
 
-const apiUrlPath = '/central/testimonials'
+const apiUrlPath = '/testimonials'
 const storeName = 'testimonial'
 
 const isImageLightboxOpen = ref(false)

@@ -6,13 +6,6 @@
     </div>
 
     <div class="tw-grid tw-grid-cols-4 tw-gap-3">
-      <!-- <AccountTypeSelectorCard
-        v-for="(data, index) in accountDetails"
-        :key="index"
-        :data="data"
-        @toggleSelection="toggleSelection(data)"
-        :selected="selectedCards.some((c) => c.label === data.label)"
-      /> -->
     </div>
 
     <div class="tw-flex tw-justify-between">
@@ -46,30 +39,13 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-
 import { ArrowRight02Icon } from '@hugeicons-pro/core-stroke-standard'
-
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
-
 import UiTitle from 'src/pages/auth/common/UiTitle.vue'
 import UiDescription from 'src/pages/auth/common/UiDescription.vue'
 
-// import AccountTypeSelectorCard from 'src/pages/auth/common/AccountTypeSelectorCard.vue'
-
-// import { accountDetails } from 'src/constants/modules'
-
 const emit = defineEmits(['next'])
-
 const selectedCards = ref<any[]>([])
-
-// const toggleSelection = (card: any) => {
-//   const index = selectedCards.value.findIndex((c) => c.label === card.label)
-//   if (index !== -1) {
-//     selectedCards.value.splice(index, 1)
-//   } else {
-//     selectedCards.value.push(card)
-//   }
-// }
 
 const nextStep = () => {
   if (selectedCards.value.length > 0) {

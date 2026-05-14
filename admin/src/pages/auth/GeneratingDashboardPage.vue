@@ -7,7 +7,7 @@
           data="We're currently working on generating your pages to provide you with the best experience possible. Hang tight!"
         />
       </div>
-     
+
       <CircularProgress />
 
     </div>
@@ -44,21 +44,17 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-
 import UiDialog from 'sociair-quasar-crud/src/templates/UiDialog.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
-
 import UiTitle from 'src/pages/auth/common/UiTitle.vue'
 import UiDescription from 'src/pages/auth/common/UiDescription.vue'
 import CircularProgress from 'src/pages/auth/common/CircularProgress.vue'
-
 import dashboard from 'src/assets/svgs/dashboard-image.svg'
 import welcomeImage from 'src/assets/svgs/welcome-image.svg'
 import sociair from 'src/assets/svgs/sociair.svg'
 
 
 const openWelcomeDialog = ref<boolean>(false)
-
 const getStarted = () => {
   openWelcomeDialog.value = false
 

@@ -15,7 +15,6 @@ export function toggleFullScreen() {
     doc.webkitFullscreenElement ||
     doc.msFullscreenElement
   ) {
-    // Exit fullscreen mode
     if (doc.exitFullscreen) {
       doc.exitFullscreen()
     } else if (doc.mozCancelFullScreen) {
@@ -26,7 +25,6 @@ export function toggleFullScreen() {
       doc.msExitFullscreen()
     }
   } else {
-    // Enter fullscreen mode
     const elem = document.documentElement as HTMLElement & {
       mozRequestFullScreen?: () => Promise<void>
       webkitRequestFullscreen?: () => Promise<void>

@@ -30,7 +30,7 @@
       >
         <UiFilePicker
           v-model="dStore.formData.image"
-          api-path="central/medias"
+          api-path="medias"
           :data="{
             type: 'upload_multiple',
           }"
@@ -84,7 +84,7 @@
             >
               <UiFilePicker
                 v-model="dStore.formData.image"
-                api-path="central/medias"
+                api-path="medias"
                 :data="{
                   type: 'upload_multiple',
                 }"
@@ -133,7 +133,7 @@ import {
 const router = useRouter()
 
 const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const apiUrlPath = 'blogs'
 const title = 'Blogs'
 const storeName = 'blog'
 
@@ -167,8 +167,4 @@ const finishCropper = (croppedImage: any) => {
 
   imageCropperDialog.value = false
 }
-
-// const handleFileDelete = (image: any) => {
-//   publishStore.handleRemoveImage(image)
-// }
 </script>

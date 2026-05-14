@@ -1,5 +1,5 @@
 <template>
-  <UiPermission :permissions="['']">
+  <UiPermission :permissions="['view-testimonials']">
     <TestimonialListComponent />
   </UiPermission>
 </template>

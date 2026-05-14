@@ -1,7 +1,6 @@
 <template>
   <div class="tw-p-2">
     <div
-      v-if="tenantInfo?.user_limit_reached"
       class="tw-mb-4 tw-bg-yellow-100 tw-border-l-4 tw-border-yellow-500 tw-text-yellow-700 tw-p-4"
     >
       <p class="tw-font-bold">Warning!</p>
@@ -16,9 +15,10 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="$t(findModuleAliasName('Users'))"
+      title="Users"
       :custom-slots="['name']"
       :disable_export_button="true"
+      :show-table-filter="false"
     >
       <template v-slot:name="slotProps">
         <div class="tw-flex tw-items-center tw-gap-1 q-mb-sm">
@@ -40,35 +40,19 @@
 
 <script lang="ts" setup>
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
-
-import { storeToRefs } from 'pinia'
-import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
-import { useAuthStore } from 'src/stores/auth/authStore'
-import { onMounted } from 'vue'
 import UiAvatar from '../common/UiAvatar.vue'
 import AssignChip from '../common/AssignChip.vue'
 
 const routePath = 'profile/user'
-const apiUrlPath = 'central/users'
+const apiUrlPath = 'users'
 const storeName = 'user'
-
-const dynamicStore = createDynamicStore(storeName, apiUrlPath)
-const dStore = dynamicStore()
-
-const { tenantInfo } = storeToRefs(useAuthStore())
 
 defineProps({
   filters: {
-    default: {}, // for default filtering. when using from another pages
+    default: {},
   },
 })
 
-onMounted(() => {
-  dStore.filters = {
-    get_all: true,
-  }
-})
 </script>
 
 <style lang="scss"></style>

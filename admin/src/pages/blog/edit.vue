@@ -41,7 +41,7 @@ const route = useRoute()
 const router = useRouter()
 
 const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const apiUrlPath = 'blogs'
 const title = 'Blog'
 const storeName = 'blog'
 

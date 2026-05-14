@@ -62,17 +62,6 @@ formSteps.forEach((step) => {
   formData.value[step.key] = {}
 })
 
-// const goBack = () => {
-//   console.log('button is clicked')
-//   if (stepFormRef.value) {
-//     stepFormRef.value.handlePrev()
-//   }
-// }
-
-// const handleStepUpdate = (newStep: number) => {
-//   currentStep.value = newStep
-// }
-
 const handleNext = () => {
   if (currentStep.value < formSteps.length - 1) {
     currentStep.value++

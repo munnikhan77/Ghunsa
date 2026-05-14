@@ -34,12 +34,6 @@ const profile_routes: RouteRecordRaw[] = [
                 path: '',
                 component: () => import('pages/profile/common/UserOverview.vue'),
               },
-              // Uncomment additional child routes if needed
-              // {
-              //   name: 'UserCalls',
-              //   path: 'calls',
-              //   component: () => import('pages/setup/user/common/UserCalls.vue'),
-              // },
             ],
           },
           {

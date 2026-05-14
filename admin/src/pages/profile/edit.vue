@@ -48,7 +48,7 @@ const route = useRoute()
 const router = useRouter()
 
 const routePath = 'profile/user'
-const apiUrlPath = 'central/users'
+const apiUrlPath = 'users'
 const title = 'Edit User'
 const storeName = 'user'
 
@@ -89,7 +89,7 @@ watch(
       }
     }, 0)
   },
-) // Set timeout because vue does not immediately update dom field until next reactivity cycle
+)
 
 onMounted(() => {
   dStore.formData = {}

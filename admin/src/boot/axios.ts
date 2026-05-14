@@ -23,24 +23,7 @@ const api = axios.create({
   baseURL: process.env.VITE_API_URL,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',
-    ...(import.meta.env.MODE === 'development' && {
-      'SC-Tenant': process.env.VITE_SC_TENANT_ID as string,
-    }),
   },
-})
-
-const chatApi = axios.create({
-  baseURL: process.env.VITE_CHAT_API_URL,
-  headers: {
-    'X-Requested-With': 'XMLHttpRequest',
-  },
-})
-
-chatApi.interceptors.request.use((config) => {
-  const token = getDecryptedLocalStorage('access_token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  else delete config.headers.Authorization
-  return config
 })
 
 api.interceptors.request.use((config) => {
@@ -101,12 +84,8 @@ api.interceptors.response.use(
     const message = error.response?.data?.message || error.message
 
     if (status === 401) {
-      // Toast.error(message, {
-      //   position: 'top-right',
-      // })
       LocalStorage.remove('access_token')
       window.location.href = '/login'
-      //  || status === 500 || status === 401
     } else if (status === 422 || status === 400) {
       Toast.error(message, {
         position: 'top-right tw-z-15000',
@@ -125,12 +104,8 @@ api.interceptors.response.use(
   },
 )
 export default defineBoot(({ app }) => {
-  // for use inside Vue files (Options API) through this.$axios and this.$api
-
   app.config.globalProperties.$axios = axios
   app.config.globalProperties.$api = api
-
-  app.config.globalProperties.$chatApi = chatApi
 })
 
-export { api, axios, chatApi }
+export { api, axios }

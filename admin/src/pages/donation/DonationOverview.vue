@@ -22,13 +22,6 @@
         </div>
       </div>
       <UiLabelValueCard class="tw-col-span-4" label="Mobile" :value="detail.mobile ?? '-'" />
-      <!-- <UiLabelValueCard class="tw-col-span-4" label="Message" :value="detail.message ?? '-'" />
-
-      <UiLabelValueCard
-        class="tw-col-span-4"
-        label="Created On"
-        :value="detail?.created_at_parsed ?? '-'"
-      /> -->
     </div>
     <div>
       <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
@@ -48,21 +41,15 @@ import ActivityTimeline from 'src/components/common/ActivityTimeline.vue'
 
 const $q = useQuasar()
 const storeName = 'DemoList'
-const apiUrlPath = 'central/demo-request'
-
+const apiUrlPath = 'demo-request'
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
-
 const detail: any = computed(() => store.detailData)
-
 const activityTimelineRef = ref<InstanceType<typeof ActivityTimeline> | null>(null)
-
 const refreshTimeline = () => {
   activityTimelineRef.value?.getActivityTimeline()
 }
-
 const tempStatus = ref<number | null>(null)
-
 const status = computed({
   get() {
     return detail.value?.status ?? 1
@@ -94,7 +81,7 @@ const confirmStatusChange = (value: 1 | 2) => {
 const handleStatusChange = (value: 1 | 2) => {
   api
     .post(
-      `central/demo-request/${detail.value?.id}?filters=${JSON.stringify({
+      `demo-request/${detail.value?.id}?filters=${JSON.stringify({
         get_all: true,
       })}`,
       {

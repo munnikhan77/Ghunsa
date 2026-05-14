@@ -15,7 +15,7 @@ export const useTermsAndConditionStore = defineStore('termsAndConditionStore', {
   actions: {
     async fetchTermsAndCondition() {
       try {
-        const res = await api.get('central/website/terms-and-conditions')
+        const res = await api.get('website/terms-and-conditions')
         this.termsAndCondition = res.data?.data ?? null
       } catch (error) {
         console.error('Error fetching Terms & Conditions:', error)
@@ -24,7 +24,7 @@ export const useTermsAndConditionStore = defineStore('termsAndConditionStore', {
 
     async saveTermsAndCondition(payload: any) {
       try {
-        const res = await api.post('central/website/terms-and-conditions', payload)
+        const res = await api.post('website/terms-and-conditions', payload)
         this.termsAndCondition = res.data?.data ?? payload
       } catch (error) {
         console.error('Error saving Terms & Conditions:', error)

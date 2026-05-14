@@ -11,7 +11,7 @@
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
-      :title="findModuleAliasName('FAQS')"
+      title="FAQs"
     />
 
     <UiDetailLayout :loading="isloading">
@@ -48,9 +48,7 @@
 import { useQuasar } from 'quasar'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-
 import { api } from 'boot/axios'
-
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 import UiAvatar from 'sociair-quasar-crud/src/templates/UiAvatar.vue'
 import UiDetailLayout from 'sociair-quasar-crud/src/templates/UiDetailLayout.vue'
@@ -58,21 +56,17 @@ import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard
 import UiTabs from 'sociair-quasar-crud/src/templates/UiTabs.vue'
 import UserLabel from 'src/components/common/UserLabel.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 import AddTagCard from 'src/components/common/AddTagCard.vue'
 
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const isloading = ref(false)
-
 const routePath = 'website/faqs'
-const apiUrlPath = 'central/faqs'
+const apiUrlPath = 'faqs'
 const storeName = 'faq'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
-
 const detail = ref({}) as any
 const tab = ref('overview')
 

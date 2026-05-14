@@ -42,22 +42,11 @@
           :loading="isForgotLoading"
           :disable="isForgotLoading"
         />
-        <q-btn
-          v-if="
-            checkIfHasPermissions(['view-hris-employees']) &&
-            checkIfModuleEnabled('HRIS_EMPLOYEE') &&
-            !detail.employee
-          "
-          color="primary"
-          label="Convert to Employee"
-          :to="`/hr/employee/convert-to-employee?user_id=${route.params.id}`"
-        />
       </template>
     </UiAccountPageNavbar>
 
     <UiDetailLayout>
       <template #left>
-        <!-- <UiAvatar :image="detail?.photo" :size="40" /> -->
         <div class="col-12">
           <UiLabelValueCard
             class="tw-col-span-4"
@@ -91,11 +80,6 @@
 import { api } from 'src/boot/axios'
 import { useQuasar } from 'quasar'
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
-import {
-  checkIfHasPermissions,
-  checkIfModuleEnabled,
-  findModuleAliasName,
-} from 'src/utils/moduleUtils'
 
 import UiDetailLayout from 'sociair-quasar-crud/src/templates/UiDetailLayout.vue'
 import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
@@ -111,16 +95,14 @@ import { ResetPasswordIcon, SentIcon } from '@hugeicons-pro/core-stroke-standard
 import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard.vue'
 import UiAvatar from 'sociair-quasar-crud/src/templates/UiAvatar.vue'
 import UserLabel from 'src/components/common/UserLabel.vue'
-// import UiAvatar from 'src/components/common/UiAvatar.vue'
-// import AddProfileCard from 'src/components/common/AddProfileCard.vue'
 
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
-const { forgotPasswordRequest, resendInvitation } = useAuthStore()
+const { forgotPasswordRequest } = useAuthStore()
 
 const routePath = 'profile/user'
-const apiUrlPath = 'central/users'
+const apiUrlPath = 'users'
 const isloading = ref(false)
 
 const storeName = 'user'
@@ -140,25 +122,14 @@ interface Tab {
   quantity?: number
 }
 
-interface UserCounts {
-  call_count: number
-  message_count: number
-  comment_count: number
-  ticket_count: number
-  deal_count: number
-  task_count: number
-}
-
-const userCounts = ref<UserCounts>({} as UserCounts)
-
 const tabs = computed<Tab[]>(() => [
   { value: 'overview', label: 'Overview', to: { name: 'UserOverview' }, show: true },
 
   {
     value: 'comments',
-    label: findModuleAliasName('COMMENT'),
+    label: 'Comment',
     to: { name: 'UserComments' },
-    show: checkIfModuleEnabled('COMMENT'),
+    show: false,
     quantity: userCounts?.value?.comment_count,
   },
 ])
@@ -259,19 +230,4 @@ const handleResendInvitation = async () => {
 onMounted(() => {
   getDetail()
 })
-
-// watch(
-//   () => detail.value,
-//   () => {
-//     if (detail.value?.id) {
-//       getCallCount()
-//       getMessageCount()
-//       getCommentCount()
-//       getTicketCount()
-//       getDealCount()
-//       getTaskCount()
-//     }
-//   },
-//   { immediate: true },
-// )
 </script>

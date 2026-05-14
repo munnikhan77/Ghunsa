@@ -11,19 +11,15 @@
 <script lang="ts" setup>
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 
 const router = useRouter()
-
 const routePath = 'subscriptions'
-const apiUrlPath = 'central/subscriptions'
+const apiUrlPath = 'subscriptions'
 const title = 'Subscription'
 const storeName = 'subscription'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
 

@@ -3,7 +3,6 @@
     <q-card-section>
       <div class="text-h6">
         Edit your image
-
         <div class="text-caption">Crop, resize, or select a smm media ratio for your image.</div>
       </div>
     </q-card-section>
@@ -60,42 +59,6 @@
           <div class="column items-center no-scroll">
             <div class="column items-center no-wrap">
               <div class="container"></div>
-
-              <!-- <div
-                v-if="preview"
-                class="row justify-between no-wrap q-mb-md q-mt-lg"
-                style="width: 98%"
-              >
-                <q-btn-group>
-                  <q-btn round icon="mdi-arrow-left" color="primary" @click="moveImage(-10, 0)">
-                    <q-tooltip content-class="bg-secondary">Move Left</q-tooltip>
-                  </q-btn>
-                  <q-btn round icon="mdi-arrow-right" color="primary" @click="moveImage(10, 0)">
-                    <q-tooltip content-class="bg-secondary">Move Right</q-tooltip>
-                  </q-btn>
-                  <q-btn round icon="mdi-arrow-up" color="primary" @click="moveImage(0, -10)">
-                    <q-tooltip content-class="bg-secondary">Move Up</q-tooltip>
-                  </q-btn>
-                  <q-btn round icon="mdi-arrow-down" color="primary" @click="moveImage(0, 10)">
-                    <q-tooltip content-class="bg-secondary">Move Down</q-tooltip>
-                  </q-btn>
-                </q-btn-group>
-                <q-btn round icon="rotate_left" color="primary" @click="rotateLeft()">
-                  <q-tooltip content-class="bg-secondary">Rotate left</q-tooltip>
-                </q-btn>
-                <q-btn round icon="rotate_right" color="primary" @click="rotateRight()">
-                  <q-tooltip content-class="bg-secondary">Rotate right</q-tooltip>
-                </q-btn>
-                <q-btn round icon="zoom_out" color="primary" @click="zoomOut()">
-                  <q-tooltip content-class="bg-secondary">Zoom Out</q-tooltip>
-                </q-btn>
-                <q-btn round icon="zoom_in" color="primary" @click="zoomIn()">
-                  <q-tooltip content-class="bg-secondary">Zoom In</q-tooltip>
-                </q-btn>
-                <q-btn round icon="settings_backup_restore" color="primary" @click="resetCropper()">
-                  <q-tooltip content-class="bg-secondary">Reset</q-tooltip>
-                </q-btn>
-              </div> -->
             </div>
           </div>
         </div>
@@ -130,11 +93,9 @@ const emit = defineEmits(['finishCropper'])
 
 const img = ref('')
 
-// Option 1: Define an interface for the component instance
 interface CropperInstance {
   getResult: () => { canvas: HTMLCanvasElement }
   refresh: () => void
-  // Add other methods you need to access
 }
 
 const cropperRef = ref<CropperInstance | null>(null)
@@ -147,8 +108,6 @@ const finish = () => {
     if (canvas) {
       canvas.toBlob((blob: any) => {
         const formData = new FormData()
-
-        // Pass the image file name as the third parameter if necessary.
         formData.append('croppedImage', blob /*, 'example.png' */)
         formData.set('upload_for', 'image')
         formData.set('uploaded_file', blob)
@@ -210,18 +169,6 @@ const sizeTemplateLists = ref([
     heightr: 1,
     icon: InstagramIcon,
   },
-  // {
-  //   templateLabel: "Post",
-  //   widthr: 1.91,
-  //   heightr: 1,
-  //   icon: linkedinIcon,
-  // },
-  // {
-  //   templateLabel: "Post",
-  //   widthr: 2,
-  //   heightr: 1,
-  //   icon: twitterIcon
-  // },
 ])
 
 onMounted(() => {
@@ -257,7 +204,6 @@ onMounted(() => {
 }
 
 .cropper {
-  /* margin-top: 200px; */
   height: 500px;
   width: 100%;
   background: #ddd;

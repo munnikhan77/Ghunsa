@@ -74,7 +74,6 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   transparent: 'tw-bg-transparent tw-text-primary',
 }
 
-// Define component props with proper types
 const props = defineProps({
   label: {
     type: String,

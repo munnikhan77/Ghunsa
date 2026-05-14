@@ -3,13 +3,8 @@ import { api } from 'boot/axios'
 import { ref, computed } from 'vue'
 import CryptoJS from 'crypto-js'
 
-import type { AcceptInviteRequest, LoginRequest } from 'src/types/api'
-import type {
-  ModuleInfo,
-  TenantInfo,
-  TenantModuleInfo,
-  TenantVerify,
-} from 'src/interfaces/mis.interface'
+import type { LoginRequest } from 'src/types/api'
+
 import type { Permissions, User } from 'src/interfaces/profile/profile.interface'
 
 const SECRET_KEY = import.meta.env.VITE_LOCAL_STORAGE_ENCRYPTION_KEY
@@ -53,13 +48,7 @@ interface ApiResponse<T = any> {
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User>({} as User)
-  const tenantInfo = ref<TenantInfo>()
-  const tenantModules = ref<TenantModuleInfo[]>([])
-  const moduleInfo = ref<ModuleInfo>()
-  const verifiedTenantInfo = ref<TenantVerify>({} as TenantVerify)
   const userPermission = ref<Permissions[]>([])
-  const userTenants = ref<any[]>([])
-  const userTenantsCount = ref(0)
 
   const isLoggedIn = computed(() => !!getToken())
 
@@ -111,31 +100,6 @@ export const useAuthStore = defineStore('auth', () => {
         .catch((err) => {
           reject(err)
         })
-    })
-  }
-
-  function fetchTenantInfo(): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      api
-        .get('/auth/tenant')
-        .then((res) => {
-          tenantInfo.value = res.data.data
-          tenantModules.value = res.data.data.modules
-          resolve(res)
-        })
-        .catch((err) => reject(err))
-    })
-  }
-
-  function fetchModuleInformation(): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      api
-        .get('/auth/module-information')
-        .then((res) => {
-          moduleInfo.value = res.data.data
-          resolve(res)
-        })
-        .catch((err) => reject(err))
     })
   }
 
@@ -192,60 +156,18 @@ export const useAuthStore = defineStore('auth', () => {
     })
   }
 
-  function acceptInvitation(payload: AcceptInviteRequest, id: string): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      api
-        .post(`/auth/accept-invitation/${id}`, payload)
-        .then((res) => resolve(res))
-        .catch((err) => reject(err))
-    })
-  }
-
-  function resendInvitation(id: string): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      api
-        .post(`/auth/resend-invitation/${id}`)
-        .then((res) => resolve(res))
-        .catch((err) => reject(err))
-    })
-  }
-
-  function verifyTenant(): Promise<ApiResponse> {
-    return new Promise((resolve, reject) => {
-      api
-        .get('/auth/verify/tenant')
-        .then((res) => {
-          verifiedTenantInfo.value = res.data.tenant
-          resolve(res)
-        })
-        .catch((err) => reject(err))
-    })
-  }
-
   return {
     user,
-    tenantInfo,
-    tenantModules,
-    moduleInfo,
-    verifiedTenantInfo,
     userPermission,
-    userTenants,
-    userTenantsCount,
     isLoggedIn,
-
     login,
     logout,
     fetchProfile,
-    fetchTenantInfo,
-    fetchModuleInformation,
     clearTokens,
     updateProfile,
     fetchPermission,
     changePassword,
     forgotPasswordRequest,
     resetPasswordGuest,
-    acceptInvitation,
-    resendInvitation,
-    verifyTenant,
   }
 })

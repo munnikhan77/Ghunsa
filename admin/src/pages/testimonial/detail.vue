@@ -11,7 +11,7 @@
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
-      :title="findModuleAliasName('TESTIMONIALS')"
+      title="Testimonials"
     />
 
     <UiDetailLayout :loading="isloading">
@@ -58,7 +58,6 @@ import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard
 import UiTabs from 'sociair-quasar-crud/src/templates/UiTabs.vue'
 import UserLabel from 'src/components/common/UserLabel.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 import AddTagCard from 'src/components/common/AddTagCard.vue'
 
 const $q = useQuasar()
@@ -67,7 +66,7 @@ const router = useRouter()
 const isloading = ref(false)
 
 const routePath = 'website/testimonials'
-const apiUrlPath = 'central/testimonials'
+const apiUrlPath = 'testimonials'
 const storeName = 'testimonial'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)

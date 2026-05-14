@@ -51,13 +51,6 @@
             <q-item @click="handleViewOnPlatform(link)" clickable class="hover:tw-bg-primary-50">
               <q-item-section>View on platform</q-item-section>
             </q-item>
-            <!-- <q-item clickable class="hover:tw-bg-primary-50">
-              <q-item-section>Mark as Follow up</q-item-section>
-            </q-item>
-
-            <q-item clickable class="hover:tw-bg-primary-50">
-              <q-item-section>Assign</q-item-section>
-            </q-item> -->
           </q-list>
         </q-menu>
       </UiIconButton>
@@ -67,12 +60,9 @@
 
 <script setup lang="ts">
 import { AlertCircleIcon, MoreVerticalCircle01Icon } from '@hugeicons-pro/core-stroke-standard'
-
 import { openLinkInNewTab } from 'src/utils/browserUtils'
-
 import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
 import DynamicHugeIcon from 'src/components/common/DynamicHugeIcon.vue'
-// import SocialMediaIcon from 'src/pages/social-media/profiles/common/SocialMediaIcon.vue'
 
 defineProps({
   profile: {

@@ -280,7 +280,6 @@ import Underline from '@tiptap/extension-underline'
 import { Color } from '@tiptap/extension-color'
 import Placeholder from '@tiptap/extension-placeholder'
 import ImageResize from 'tiptap-extension-resize-image'
-// import Image from '@tiptap/extension-image'
 
 import {
   LeftToRightListBulletIcon,
@@ -339,10 +338,6 @@ const editor = useEditor({
       showOnlyWhenEditable: true,
       showOnlyCurrent: false,
     }),
-    // Image.configure({
-    //   inline: false,
-    //   allowBase64: true,
-    // }),
     ImageResize.configure({
       inline: false,
       allowBase64: true,

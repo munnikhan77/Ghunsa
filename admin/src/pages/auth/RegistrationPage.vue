@@ -64,55 +64,26 @@
         {{ moment().year() }}.
       </div>
     </div>
-    <!-- <UiDialog
-      width="tw-w-[440px]"
-      v-model:show="openVerificationDialog"
-      title=""
-      position="standard"
-    > -->
-      <!-- <template #body>
-        <OtpVerfificationDialog :data="data" />
-      </template> -->
-    <!-- </UiDialog> -->
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-
 import moment from 'moment'
-
 import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import useValidation from 'src/composable/useValidation'
-
-// import UiDialog from 'src/templates/UiDialog.vue'
 import UiButton from 'src/components/common/UiButton.vue'
-
 import NavLogo from 'src/components/layouts/NavLogo.vue'
 import GradientTextWrapper from 'src/pages/auth/common/GradientTextWrapper.vue'
-// import ModuleCard from 'src/pages/auth/common/ModuleCard.vue'
-// import OtpVerfificationDialog from 'src/pages/auth/common/OtpVerificationDialog.vue'
-
-// import image from 'src/assets/svgs/verified-icon.svg'
-// import { modules } from 'src/constants/modules'
-
 import type { RegistrationRequest } from 'src/types/api.ts'
 
 const { isRequired } = useValidation()
-
 const openVerificationDialog = ref<boolean>(false)
 const isLoading = ref<boolean>(false)
 const form = ref<RegistrationRequest>({
   username: '',
   email: '',
 })
-
-// const data = {
-//   image: image,
-//   label: "Verify it's you",
-//   description:
-//     'We have sent a token to your number and email address. Please enter the token below.',
-// }
 
 const submitForm = () => {
   openVerificationDialog.value = !openVerificationDialog.value

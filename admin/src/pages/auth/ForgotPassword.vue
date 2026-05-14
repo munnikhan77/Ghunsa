@@ -100,7 +100,6 @@ import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 
 import NavLogo from 'src/components/layouts/NavLogo.vue'
-import GradientTextWrapper from 'src/pages/auth/common/GradientTextWrapper.vue'
 
 import EmailSentIcon from 'src/assets/svgs/email-sent.svg'
 

@@ -47,18 +47,14 @@
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
-
 import MenuItem from 'src/components/layouts/MenuItem.vue';
-
 import { resolveHugeIcon } from 'src/composable/useIconResolver';
 import NavBar from 'src/components/layouts/NavBar.vue';
-
 import { useLayoutStore } from 'src/stores/layout/layoutStore';
+import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const { sideBarState, minMode } = storeToRefs(useLayoutStore());
 const route = useRoute();
-
-// import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const thumbStyle = {
   right: '2px !important',
@@ -96,25 +92,21 @@ const menuList = computed<Menu[]>(() => [
     hugeIcon: 'MoneyBag02Icon',
     routeName: 'DonationList',
     routePath: '/donation',
-    show: true,
-
-    // show: checkIfHasPermissions(['view-demo-requests']),
+    show: checkIfHasPermissions(['view-donations']),
   },
   {
     title: 'Contact',
     hugeIcon: 'Note01Icon',
     routeName: 'ContactList',
     routePath: '/contact',
-    show:true,
-    // show: checkIfHasPermissions(['view-contact-requests']),
+    show: checkIfHasPermissions(['view-contact-forms']),
   },
   {
     title: 'Website',
     hugeIcon: 'WebDesign02Icon',
     routeName: 'Website',
     routePath: '/website',
-    show: true,
-    // show: checkIfHasPermissions(['view-website-setup']),
+    show: checkIfHasPermissions(['view-website']),
   },
 ]);
 </script>

@@ -67,7 +67,7 @@ const router = useRouter()
 const isloading = ref(false)
 
 const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const apiUrlPath = 'blogs'
 const storeName = 'blog'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)

@@ -66,13 +66,11 @@
 import { ref, reactive } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from 'src/stores/auth/authStore'
-
 import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiFormLabel from 'sociair-quasar-crud/src/templates/UiFormLabel.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 
 const { user } = storeToRefs(useAuthStore())
-
 const emailInput = ref<string>('')
 
 const profileForm = reactive<any>({

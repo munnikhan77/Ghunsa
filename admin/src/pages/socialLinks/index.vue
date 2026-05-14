@@ -1,8 +1,7 @@
 <template>
-  <UiPermission :permissions="['view-website-setup']">
+  <UiPermission :permissions="['view-social-links']">
     <div class="tw-p-4">
       <div class="H4 tw-text-primary-700 tw-py-4">Social Links</div>
-
       <div
         class="tw-flex tw-flex-col tw-gap-4 tw-border tw-p-4 tw-border-primary-100 tw-bg-white tw-rounded"
       >

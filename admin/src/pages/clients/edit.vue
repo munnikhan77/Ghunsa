@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      :title="findModuleAliasName('CLIENTS')"
+      title="Clients"
     />
   </div>
   <CreateForm
@@ -20,21 +20,16 @@
 import { onMounted } from 'vue'
 import { api } from 'boot/axios'
 import { useRoute, useRouter } from 'vue-router'
-
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
-
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 const route = useRoute()
 const router = useRouter()
-
 const routePath = 'website/clients'
-const apiUrlPath = 'central/clients'
+const apiUrlPath = 'clients'
 const storeName = 'client'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
 

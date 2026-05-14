@@ -79,9 +79,7 @@
 </template>
 <script setup lang="ts">
 import DynamicHugeIcon from 'src/components/common/DynamicHugeIcon.vue'
-
 import { AndroidIcon } from '@hugeicons-pro/core-stroke-standard'
-
 import googleAuth from 'src/assets/svgs/google-authenticator.svg'
 import microsoftAuth from 'src/assets/svgs/microsoft-authenticator.svg'
 import ios from 'src/assets/svgs/ios.svg'

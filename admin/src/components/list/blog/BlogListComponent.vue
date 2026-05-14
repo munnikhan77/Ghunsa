@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="findModuleAliasName('Blogs')"
+      title="Blogs"
       :customSlots="['description']"
     >
       <template #description="{ row }">
@@ -17,10 +17,10 @@
 
 <script lang="ts" setup>
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
+
 
 const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const apiUrlPath = 'blogs'
 const storeName = 'blog'
 
 defineProps({

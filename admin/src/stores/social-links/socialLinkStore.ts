@@ -15,7 +15,7 @@ export const useSocialLinksStore = defineStore('socialLinks', {
   actions: {
     async fetchSocialLinks() {
       try {
-        const res = await api.get('central/website/manager/social-links')
+        const res = await api.get('website/manager/social-links')
         this.socialLinks = res.data?.data ?? null
       } catch (error) {
         console.error('Error fetching social links:', error)
@@ -24,7 +24,7 @@ export const useSocialLinksStore = defineStore('socialLinks', {
 
     async saveSocialLinks(payload: any) {
       try {
-        const res = await api.post('central/website/manager/social-links', payload)
+        const res = await api.post('website/manager/social-links', payload)
         this.socialLinks = res.data?.data ?? payload
       } catch (error) {
         console.error('Error saving social links:', error)

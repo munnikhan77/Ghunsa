@@ -1,4 +1,3 @@
-// src/stores/activity/activityStore.ts
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
@@ -7,14 +6,11 @@ interface MediaItem {
   url?: string
   name?: string
   type?: string
-  // add more fields depending on what your API returns
 }
 
 export const useActivityStore = defineStore('activity', () => {
-  // --- STATE ---
   const medias = ref<MediaItem[] | null>(null)
 
-  // --- ACTIONS ---
   function setMedias(newMedias: MediaItem[] | null) {
     medias.value = newMedias
   }

@@ -6,7 +6,7 @@
       :height="height"
       :offset="300"
       message="No Activity"
-      :url="'central/activity-timeline/list'"
+      :url="'activity-timeline/list'"
       store-name="activity-timeline"
       :params="scrollParams"
       v-if="props.modelType || url"
@@ -137,7 +137,7 @@ interface Props {
   customHeight?: string
 }
 
-const dynamicStore = createDynamicStore('activity-timeline', 'central/activity-timeline/list')
+const dynamicStore = createDynamicStore('activity-timeline', 'activity-timeline/list')
 const store = dynamicStore()
 
 const props = withDefaults(defineProps<Props>(), {
@@ -247,7 +247,7 @@ const processDescription = (entry: any) => {
   if (!entry?.extras) return entry?.description
   let link = ''
   if (entry?.extras.product) {
-    link = `<a target="_blank" href="/central/products/${entry?.extras?.product?.id}" class="tw-text-primary-600 tw-underline S1-M">${entry?.extras?.product?.name}</a>`
+    link = `<a target="_blank" href="/products/${entry?.extras?.product?.id}" class="tw-text-primary-600 tw-underline S1-M">${entry?.extras?.product?.name}</a>`
     return entry?.description?.replace(entry?.extras?.product?.name, link)
   }
 
@@ -275,9 +275,9 @@ defineExpose({
   forceRefresh,
 })
 
-onMounted(() => {
+onMounted(async() => {
   if (props.modelType || props.url) {
-    getActivityTimeline()
+    await getActivityTimeline()
   }
 })
 </script>

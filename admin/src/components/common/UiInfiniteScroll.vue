@@ -86,7 +86,6 @@ const emit = defineEmits<{
   (e: 'loadMore', index: number, done: () => void): void
 }>()
 
-// const items = ref<any[]>([])
 const endPagination = ref(false)
 const isLoading = ref(false)
 const isLoadingMore = ref(false)
@@ -148,7 +147,6 @@ const onLoadMore = async (_: number, done: () => void): Promise<void> => {
     metaData.value = res.data.meta
     store.listData = [...store.listData, ...res.data.data]
 
-    // items.value.push(...res.data.data)
     localParams.page += 1
     done()
   } finally {
@@ -172,18 +170,16 @@ const refresh = throttle(() => {
 
 const onRefresh = async () => {
   localParams.page = 1
-  // items.value = []
   store.listData = []
   endPagination.value = false
   metaData.value = {}
 
-  await nextTick() // Ensure DOM updates reflect empty state before loading
+  await nextTick()
 
   handleOnLoadMore(0, () => {})
 }
 
 defineExpose({
-  // items,
   refresh,
 })
 

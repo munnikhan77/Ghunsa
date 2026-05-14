@@ -8,35 +8,6 @@
         {{ title ?? 'Description' }}
       </div>
     </div>
-    <!-- <div class="tw-flex tw-flex-col tw-border tw-border-primary-100 tw-p-3 tw-rounded-sm">
-      <div
-        ref="descriptionRef"
-        @click="toggleEditMode"
-        :class="[
-          'tw-break-words tw-overflow-hidden tw-text-ellipsis tw-transition-all',
-          showFullText ? '' : 'tw-line-clamp-3 tw-h-[62px]',
-        ]"
-      >
-        <p
-          style="white-space: break-spaces"
-          v-html="description ?? 'No description'"
-          :class="{ 'tw-text-gray-500': !description }"
-        ></p>
-      </div>
-
-      <div
-        v-if="isOverflowing || showFullText"
-        flat
-        dense
-        no-caps
-        class="S2 tw-text-primary hover:tw-underline tw-cursor-pointer tw-self-end"
-        @click="toggleShowFullText"
-      >
-        {{ showFullText ? 'Show less' : 'Show more' }}
-      </div>
-    </div> -->
-
-    <!-- <UiTipTapEditor v-model:modelValue="description" :allowIcons="false" /> -->
     <div>
       <UiTipTapEditor
         v-model:modelValue="description"
@@ -54,15 +25,9 @@
 </template>
 
 <script setup lang="ts">
-// import { Add01Icon, Edit01Icon } from '@hugeicons-pro/core-stroke-standard'
 import { api } from 'boot/axios'
 import { nextTick, onMounted, ref, watch } from 'vue'
-
-// import UiDialog from 'sociair-quasar-crud/src/templates/UiDialog.vue'
-// import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
-
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
-// import FormField from 'quasar-crud-yaj/src/templates/FormField.vue'
 import UiTipTapEditor from './UiTipTapEditor.vue'
 import { Notify } from 'quasar'
 interface Detail {
@@ -111,8 +76,8 @@ watch(
   { immediate: true },
 )
 
-watch([description, showFullText], () => {
-  nextTick(checkOverflow)
+watch([description, showFullText], async() => {
+ await nextTick(checkOverflow)
 })
 
 const updateDescription = async (id: number, descriptionValue: string) => {
@@ -150,7 +115,6 @@ const handleSave = async () => {
   } finally {
     isLoading.value = false
     showModal.value = false
-    // emit('refresh')
   }
 }
 

@@ -74,25 +74,19 @@
 
 <script lang="ts" setup>
 import { onMounted, ref, watch } from 'vue'
-
 import moment from 'moment'
-
 import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 import NavLogo from 'src/components/layouts/NavLogo.vue'
-import GradientTextWrapper from 'src/pages/auth/common/GradientTextWrapper.vue'
-
 import useValidation from 'src/composable/useValidation'
 import { useAuthStore } from 'src/stores/auth/authStore'
-
 import type { LoginRequest } from 'src/types/api'
 
 const { isRequired } = useValidation()
 const { login } = useAuthStore()
-
 const isLoading = ref<boolean>(false)
 
-const form = ref<LoginRequest>({
+  const form = ref<LoginRequest>({
   username: '',
   password: '',
 })
@@ -121,11 +115,6 @@ watch(
   (username: string) => {
     if (username?.length > username.replace(/\s+/g, '').length) {
       form.value.username = username.replace(/\s+/g, '')
-      // Notify.create({
-      //   message: 'Space not allowed in username',
-      //   color: 'negative',
-      //   position: 'top-right',
-      // })
     }
   },
 )
