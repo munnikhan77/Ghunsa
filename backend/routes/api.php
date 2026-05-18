@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlogController;
 use Illuminate\Support\Facades\Route;
+use YajTech\Crud\Helper\CrudRoute;
 
 Route::prefix('auth')->group(function () {
     Route::post('login', [AuthController::class, 'login']);
@@ -17,3 +19,12 @@ Route::prefix('auth')->group(function () {
     });
 });
 
+Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+    CrudRoute::generateRoutes('blogs', BlogController::class);
+    CrudRoute::generateRoutes('projects', BlogController::class);
+
+});
+
+
+
+YajTech\Crud\Helper\CrudRoute::generateRoutes('project', App\Http\Controllers\ProjectController::class);
