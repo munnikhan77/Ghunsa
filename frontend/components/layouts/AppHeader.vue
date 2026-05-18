@@ -66,13 +66,13 @@
           <span>English</span>
         </div>
 
-        <NuxtLink to="/donate">
+        <!-- <NuxtLink to="/donate">
           <button
             class="bg-primary-500 hover:bg-[#258ab8] text-white px-6 sm:px-8 py-2.5 rounded-full P2-SB transition-all"
           >
             Donate
           </button>
-        </NuxtLink>
+        </NuxtLink> -->
 
         <button
           class="md:hidden text-gray-600"
@@ -96,11 +96,11 @@
           v-for="link in navLinks"
           :key="link.label"
           :to="link.to"
-          class="B2 transition-colors"
+          class="P2-M transition-colors"
           :class="
             route.path === link.to || (link.to === '/' && route.path === '')
               ? 'text-secondary'
-              : 'text-gray-400 hover:text-gray-800'
+              : 'text-gray-400 hover:text-gray-500'
           "
         >
           {{ link.label }}
