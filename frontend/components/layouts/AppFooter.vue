@@ -46,7 +46,7 @@
           </p>
         </div>
 
-        <div class="w-full lg:w-[460px] xl:w-[500px] flex-shrink-0">
+        <!-- <div class="w-full lg:w-[460px] xl:w-[500px] flex-shrink-0">
           <div
             class="bg-white/10 backdrop-blur-md border border-white/20 rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl"
           >
@@ -91,7 +91,7 @@
               Donate Now
             </button>
           </div>
-        </div>
+        </div> -->
       </div>
 
       <div class="mt-12 sm:mt-16 lg:mt-20 w-full">
