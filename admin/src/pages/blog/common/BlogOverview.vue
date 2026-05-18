@@ -95,8 +95,8 @@ import { openLinkInNewTab } from 'src/utils/browserUtils'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-const storeName = 'blog'
-const apiUrlPath = 'admin/blogs'
+const storeName = 'blogCategory'
+const apiUrlPath = 'admin/blogCategories'
 
 const router = useRouter()
 

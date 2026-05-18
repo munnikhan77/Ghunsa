@@ -98,6 +98,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/blogs',
     show: true,
   },
+    {
+    title: 'Blog Categories',
+    hugeIcon: 'NewsIcon',
+    routeName: 'BlogCategoriesList',
+    routePath: '/admin/blogcategories',
+    show: true,
+  },
   {
     title: 'Projects',
     hugeIcon: 'NewsIcon',
