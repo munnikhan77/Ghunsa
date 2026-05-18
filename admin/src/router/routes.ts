@@ -2,6 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 import profile_routes from './routes/profile-routes'
 import website_routes from './routes/website-routes'
+import admin_routes from './routes/admin'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -31,6 +32,7 @@ const routes: RouteRecordRaw[] = [
     children: [
       ...profile_routes,
       ...website_routes,
+      ...admin_routes,
       {
         path: '',
         name: 'Home',

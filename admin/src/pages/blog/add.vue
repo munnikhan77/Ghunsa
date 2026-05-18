@@ -132,8 +132,8 @@ import {
 
 const router = useRouter()
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
 const title = 'Blogs'
 const storeName = 'blog'
 

@@ -40,8 +40,8 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 const route = useRoute()
 const router = useRouter()
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'central/blogs'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
 const title = 'Blog'
 const storeName = 'blog'
 

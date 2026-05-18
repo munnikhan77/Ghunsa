@@ -71,7 +71,7 @@ import UiAvatar from 'src/components/common/UiAvatar.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 // import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
 // import UiFilePicker from 'sociair-quasar-crud/src/templates/UiFilePicker.vue'
-import FilePickerPreview from 'src/pages/chat/FilePickerPreview.vue'
+import FilePickerPreview from 'src/assets/images/ghunsa-foundation-logo.jpg'
 
 import { useActivityStore } from 'src/stores/activityStore'
 

@@ -96,7 +96,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const storeName = 'blog'
-const apiUrlPath = 'central/blogs'
+const apiUrlPath = 'admin/blogs'
 
 const router = useRouter()
 

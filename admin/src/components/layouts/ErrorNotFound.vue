@@ -37,6 +37,6 @@
 </template>
 
 <script setup lang="ts">
-import SociairLogo from 'src/assets/svgs/sociair.svg'
-import UfoImage from 'src/assets/svgs/ufo.svg'
+import SociairLogo from 'src/assets/images/ghunsa-foundation-logo.jpg'
+import UfoImage from 'src/assets/images/ghunsa-foundation-logo.jpg'
 </script>
