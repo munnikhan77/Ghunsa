@@ -4,7 +4,7 @@
       class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0 bg-[url('~/assets/img/Footer/Footer.png')]"
     />
 
-    <div class="absolute inset-0 bg-black/50 z-10" />
+   <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,30,47,0.85)_0%,rgba(0,30,47,0.75)_20%,rgba(13,47,66,0.35)_50%,rgba(13,47,66,0)_100%)] z-10" />
 
     <div
       class="relative z-20 flex flex-col justify-between px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-12 sm:pt-16 lg:pt-24 pb-0"
@@ -31,14 +31,14 @@
             </div>
           </div>
 
-          <h1 class="text-white D2 sm:D3 lg:D1 leading-[1.15] mt-1">
+          <div class="text-white D2 mt-1">
             Your Support
             <span class="text-secondary-400">Changes</span>
             <br />
             Everything.
-          </h1>
+          </div>
 
-          <p class="text-neutral-50 P2 max-w-[540px]">
+          <p class="text-neutral-50 P1 max-w-[540px]">
             In the heart of the Ghunsa region, every contribution ripples through
             generations. Your kindness provides the tools for education, the
             stability of infrastructure, and the hope of a brighter tomorrow for
@@ -107,7 +107,7 @@
               v-for="link in navLinks"
               :key="link.label"
               :to="link.to"
-              class="P3-SB text-white/90 hover:text-[#2196F3] transition-colors"
+              class="P3-M text-neutral-50 hover:text-[#2196F3] transition-colors"
             >
               {{ link.label }}
             </NuxtLink>

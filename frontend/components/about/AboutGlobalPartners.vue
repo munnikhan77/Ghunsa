@@ -1,10 +1,10 @@
 <template>
   <section id="about-global-partners" class="bg-[#FCFDFE] overflow-hidden select-none">
     <div class="text-center mb-12 lg:mb-16 web-container">
-      <h2 class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#1F2937] tracking-tight">
+      <h2 class="D2 text-neutral-900 tracking-tight">
         {{ data.title }}
       </h2>
-      <p class="text-base sm:text-lg text-gray-400 font-medium mt-3 max-w-2xl mx-auto">
+      <p class="P1 text-neutral-500 font-medium mt-3 max-w-2xl mx-auto">
         {{ data.subtitle }}
       </p>
     </div>

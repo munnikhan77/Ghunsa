@@ -2,8 +2,8 @@
   <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px] py-12 lg:py-20 mb-10">
     <!-- Header Section -->
     <div class="text-center mb-12 sm:mb-16">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-natural-900 mb-3">{{ page.title }}</h1>
-      <p class="text-natural-500 text-sm sm:text-base">{{ page.subtitle }}</p>
+      <h1 class="D2 text-natural-900 mb-3">{{ page.title }}</h1>
+      <p class="P1 text-neutral-500">{{ page.subtitle }}</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-10">

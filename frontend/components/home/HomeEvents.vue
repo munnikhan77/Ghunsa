@@ -2,15 +2,14 @@
   <section class="web-container py-12 lg:py-20 select-none">
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+      <h2 class="D2 text-neutral-800 tracking-tight mb-3">
         Our Events
       </h2>
-      <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through workshops and community programs, we support learning, growth, and opportunity for young minds.
       </p>
     </div>
 
-    <!-- Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <NuxtLink 
         v-for="event in events" 

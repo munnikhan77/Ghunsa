@@ -1,47 +1,49 @@
 <template>
-  <div class="flex items-center justify-center gap-2 sm:gap-3 my-8 flex-wrap">
+  <div class="flex items-center justify-center gap-4 sm:gap-6 my-8 flex-wrap">
     <!-- Previous Button -->
     <button
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
+      class="flex items-center gap-1.5 text-sm sm:text-base font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed"
+      :class="currentPage === 1 ? 'text-[#D1D5DB]' : 'text-[#9CA3AF] hover:text-[#111827]'"
       :disabled="currentPage === 1"
       @click="previousPage"
     >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
+        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       Previous
     </button>
 
     <!-- Page Numbers -->
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <button
-        v-for="page in visiblePages"
-        :key="page"
-        :class="[
-          'min-w-[40px] sm:min-w-[44px] h-[40px] sm:h-[44px] rounded-full font-semibold transition-all duration-200 text-sm sm:text-base cursor-pointer',
-          currentPage === page
-            ? 'bg-[#2374E1] text-[#F0F8FE] shadow-md'
-            : 'border border-[#DEEAFB] text-[#2374E1] hover:bg-[#F0F8FE] hover:border-[#2374E1]',
-        ]"
-        @click="goToPage(page)"
-      >
-        {{ page }}
-      </button>
-
-      <!-- Ellipsis -->
-      <span v-if="hasRightEllipsis" class="px-2 text-[#73849B] font-medium">...</span>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <template v-for="(page, index) in paginationArray" :key="index">
+        <button
+          v-if="page !== '...'"
+          :class="[
+            'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm sm:text-base font-medium transition-colors duration-200 cursor-pointer',
+            currentPage === page
+              ? 'bg-[#318be7] text-white'
+              : 'text-[#6B7280] hover:bg-gray-100 hover:text-[#111827]',
+          ]"
+          @click="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+        <span v-else class="text-[#6B7280] font-medium px-1">...</span>
+      </template>
     </div>
 
     <!-- Next Button -->
     <button
       :disabled="currentPage === totalPages"
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
+      class="flex items-center gap-1.5 text-sm sm:text-base font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed"
+      :class="currentPage === totalPages ? 'text-[#D1D5DB]' : 'text-[#9CA3AF] hover:text-[#111827]'"
       @click="nextPage"
     >
       Next
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
+        <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </button>
-
-    <!-- Info -->
-    <div class="ml-2 sm:ml-4 text-sm sm:text-base text-[#73849B] font-medium">
-      Page {{ currentPage }} of {{ totalPages }}
-    </div>
   </div>
 </template>
 
@@ -71,34 +73,26 @@ const currentPage = computed({
 });
 
 const totalPages = computed(() =>
-  Math.ceil(props.totalItems / props.itemsPerPage)
+  Math.max(1, Math.ceil(props.totalItems / props.itemsPerPage))
 );
 
-const visiblePages = computed(() => {
-  const pages = [];
-  const maxVisible = 5;
-  const halfWindow = Math.floor(maxVisible / 2);
+const paginationArray = computed(() => {
+  const total = totalPages.value;
+  const current = currentPage.value;
 
-  let start = Math.max(1, currentPage.value - halfWindow);
-  let end = Math.min(totalPages.value, currentPage.value + halfWindow);
-
-  if (end - start < maxVisible - 1) {
-    if (start === 1) {
-      end = Math.min(totalPages.value, start + maxVisible - 1);
-    } else {
-      start = Math.max(1, end - maxVisible + 1);
-    }
+  if (total <= 6) {
+    return Array.from({ length: total }, (_, i) => i + 1);
   }
 
-  for (let i = start; i <= end; i++) {
-    pages.push(i);
+  if (current <= 3) {
+    return [1, 2, 3, 4, '...', total];
   }
 
-  return pages;
-});
+  if (current >= total - 2) {
+    return [1, '...', total - 3, total - 2, total - 1, total];
+  }
 
-const hasRightEllipsis = computed(() => {
-  return visiblePages.value[visiblePages.value.length - 1] < totalPages.value;
+  return [1, '...', current - 1, current, current + 1, '...', total];
 });
 
 const previousPage = () => {

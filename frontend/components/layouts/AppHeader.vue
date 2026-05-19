@@ -41,7 +41,7 @@
         <input
           type="text"
           placeholder="Search here"
-          class="P2 w-full bg-white border border-gray-100 rounded-full py-2.5 pl-11 pr-4 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9]"
+          class="P2 w-full bg-white  rounded-full py-2.5 pl-11 pr-4 focus:outline-none"
         />
       </div>
 
@@ -92,11 +92,12 @@
       class="hidden md:flex bg-white px-4 sm:px-6 lg:px-[120px] py-3 items-center justify-between border-b border-gray-100"
     >
       <nav class="flex items-center gap-8 lg:gap-10">
+       
         <NuxtLink
           v-for="link in navLinks"
           :key="link.label"
           :to="link.to"
-          class="B2 transition-colors"
+          class="P2-M transition-colors"
           :class="
             route.path === link.to || (link.to === '/' && route.path === '')
               ? 'text-secondary'
