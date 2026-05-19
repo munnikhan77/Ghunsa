@@ -3,10 +3,10 @@
     <div class="web-container">
       <!-- Header -->
       <div class="text-center mb-10 lg:mb-14">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+        <h2 class="D2 text-natural-900 tracking-tight mb-3">
           Success Stories
         </h2>
-        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
           Hear from our students whose life were transformed
         </p>
       </div>
@@ -33,7 +33,7 @@
 
             <!-- Play Button -->
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-12 h-12 bg-[#2FA4D9]/90 group-hover:bg-[#2FA4D9] rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+              <div class="w-12 h-12 bg-[#4197C399] group-hover:bg-[#2FA4D9] rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
                 <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
@@ -58,7 +58,7 @@
 
           <!-- Student Info -->
           <div class="p-4 sm:p-5">
-            <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-0.5 group-hover:text-[#2FA4D9] transition-colors">
+            <h3 class="P1-SB text-[#262626] leading-snug mb-0.5 group-hover:text-[#2FA4D9] transition-colors">
               {{ story.name }}
             </h3>
             <p class="text-sm text-gray-500">

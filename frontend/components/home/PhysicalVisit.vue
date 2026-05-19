@@ -2,10 +2,10 @@
   <section class="web-container py-12 lg:py-20">
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+      <h2 class="D2 text-neutral-900 tracking-tight mb-3">
         Schedule a physical visit
       </h2>
-      <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through sustainable programs and community partnership, we're building a brighter future for the next generation
       </p>
     </div>
@@ -42,7 +42,7 @@
                   type="text" 
                   placeholder="eg. John Doe"
                   required
-                  class="w-full bg-white border border-gray-100 rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400"
+                  class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
@@ -54,7 +54,7 @@
                   required
                   pattern="[0-9]{10}"
                   title="Please enter a valid 10-digit phone number"
-                  class="w-full bg-white border border-gray-100 rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400"
+                 class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
             </div>
@@ -67,7 +67,7 @@
                 type="text" 
                 placeholder="eg. Manager"
                 required
-                class="w-full bg-white border border-gray-100 rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400"
+                class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
               />
             </div>
 
@@ -80,7 +80,7 @@
                   type="text" 
                   placeholder="eg. Kathmandu"
                   required
-                  class="w-full bg-white border border-gray-100 rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400"
+                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
@@ -90,7 +90,7 @@
                   type="text" 
                   placeholder="eg. Kathmandu Municipality"
                   required
-                  class="w-full bg-white border border-gray-100 rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400"
+                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
             </div>
@@ -103,7 +103,7 @@
                   v-model="form.date"
                   type="datetime-local" 
                   required
-                  class="w-full bg-white border border-gray-100 rounded-[14px] pl-4 pr-11 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400 text-gray-700"
+                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
             </div>
@@ -114,8 +114,8 @@
               type="submit"
               :disabled="!form.name.trim() || !form.phone.trim() || !form.organization.trim() || !form.district.trim() || !form.municipality.trim() || !form.date"
               class="mt-4 w-full text-white font-bold py-3.5 sm:py-4 rounded-full transition-all shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-98 flex items-center justify-center gap-2"
-              :class="!form.name.trim() ||  !form.municipality.trim() || !form.date  ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-      : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer' "
+              :class="!form.name.trim() ||  !form.municipality.trim() || !form.date  ? 'bg-[#2C91C766] text-gray-500 cursor-not-allowed'
+             : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer' "
             >
               <span v-if="submitting" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
               <span v-else>Request visit</span>

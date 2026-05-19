@@ -25,7 +25,7 @@
         class="w-[85%] py-2.5 rounded-full B3 transition-all duration-300"
         :class="
           isFilled
-            ? 'bg-[#2FA4D9] text-white hover:bg-[#258ab8] border border-[#2FA4D9]'
+            ? 'bg-primary-500 text-white hover:bg-[#258ab8] border border-[#2FA4D9]'
             : 'bg-transparent text-[#4FC3F7] border border-[#4FC3F7]/40 hover:bg-[#2FA4D9] hover:text-white hover:border-[#2FA4D9]'
         "
       >

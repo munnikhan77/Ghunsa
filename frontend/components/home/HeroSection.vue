@@ -13,7 +13,7 @@
 
     <div
       class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden"
-      :style="{ clipPath: `inset(0 0 0 ${sliderPos}%)` }"
+      :style="{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }"
     >
       <img
         :src="heroAfter"
@@ -36,7 +36,7 @@
 
     <div
       class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10"
-      :style="{ clipPath: `inset(0 0 0 ${sliderPos}%)` }"
+      :style="{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }"
     >
       <div class="max-w-5xl translate-y-12">
         <h1
@@ -89,8 +89,8 @@ import heroAfter from "assets/img/home/hero-after.png";
 
 const sliderContainer = ref<HTMLElement | null>(null);
 
-const sliderPos = ref(100);
-const targetPos = ref(100);
+const sliderPos = ref(0);
+const targetPos = ref(0);
 
 const handleY = ref(18);
 const targetY = ref(18);
@@ -129,7 +129,7 @@ const updateSmoothly = () => {
 };
 
 const setTargetPosition = (percentageX: number, percentageY: number) => {
-  targetPos.value = Math.max(0, Math.min(99.5, percentageX));
+  targetPos.value = Math.max(0.5, Math.min(100, percentageX));
   targetY.value = Math.max(5, Math.min(95, percentageY));
 
   if (!animationFrameId) {

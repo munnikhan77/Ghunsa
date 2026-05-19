@@ -1,9 +1,9 @@
 <template>
-  <div class="bg-[#FAFAFA] min-h-screen py-12 lg:py-20">
+  <div class="bg-[#FAFAFA] min-h-screen pt-12 lg:pt-20">
     <!-- Header -->
     <div class="text-center">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-3">Our Projects</h1>
-      <p class="text-gray-500 text-sm sm:text-base">A Long description will be written here</p>
+      <h1 class="D2 text-neutral-800  mb-3">Our Projects</h1>
+      <p class="text-neutral-500 P1">A Long description will be written here</p>
     </div>
 
     <!-- Projects Grid -->
@@ -53,7 +53,7 @@ const currentPage = ref(1);
 const itemsPerPage = 8; 
 
 // Fully static projects array to match the provided screenshot
-const projects = [
+const basePosts = [
   { 
     id: 1, 
     imageSrc: blog1, 
@@ -111,6 +111,11 @@ const projects = [
     buttonLabel: 'Donate Now' 
   }
 ];
+
+const projects = Array.from({ length: 80 }, (_, i) => ({
+  ...basePosts[i % basePosts.length],
+  id: i + 1,
+}));
 
 const totalPages = computed(() => Math.ceil(projects.length / itemsPerPage));
 
