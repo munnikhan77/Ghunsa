@@ -112,6 +112,20 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/projects',
     show: true,
   },
+   {
+    title: 'Events',
+    hugeIcon: 'NewsIcon',
+    routeName: 'EventsList',
+    routePath: '/admin/events',
+    show: true,
+  },
+    {
+    title: 'Inquiry',
+    hugeIcon: 'NewsIcon',
+    routeName: 'InquiryList',
+    routePath: '/admin/inquiries',
+    show: true,
+  },
   {
     title: 'Donations',
     hugeIcon: 'MoneyBag02Icon',
