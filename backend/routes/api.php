@@ -3,6 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogCategoryController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EventsController;
+use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use YajTech\Crud\Helper\CrudRoute;
@@ -25,10 +28,6 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('blogs', BlogController::class);
     CrudRoute::generateRoutes('projects', ProjectController::class);
     CrudRoute::generateRoutes('blogcategories', BlogCategoryController::class);
-
+    CrudRoute::generateRoutes('inquiries', InquiryController::class);
+    CrudRoute::generateRoutes('events', EventsController::class);
 });
-
-
-
-// YajTech\Crud\Helper\CrudRoute::generateRoutes('project', App\Http\Controllers\ProjectController::class);
-// YajTech\Crud\Helper\CrudRoute::generateRoutes('blogcategory', App\Http\Controllers\BlogCategoryController::class);

@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->string('title')->unique();
             $table->string('slug')->unique();
-            $table->tinyInteger('status')->default(0);
+            $table->tinyInteger('status')->default(1);
             $table->text('short_description')->nullable();
             $table->longText('description')->nullable();
             $table->string('seo_title')->nullable();

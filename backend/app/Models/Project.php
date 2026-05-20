@@ -7,59 +7,72 @@ use Illuminate\Database\Eloquent\Model;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class  Project extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($blog) {
+            $blog->slug = Str::slug($blog->title);
+        });
+
+        static::updating(function ($blog) {
+            $blog->slug = Str::slug($blog->title);
+        });
+    }
+
     public static function getColumns(): array
     {
-       return [
-[
-        'name' => 'sn',
-        'label' => 'SN',
-        'align' => 'left',
-        'type' => 'text',
-        'sortable' => false,
-        ],
-        [
-            'name' => 'title',
-            'label' => 'Tilte',
-            'align' => 'left',
-            'type' => 'text',
-            'sortable' => true,
-        ],
-        [
-            'name' => 'short_description',
-            'label' => 'Short Description',
-            'align' => 'left',
-            'type' => 'text',
-            'sortable' => false,
-        ],
-        [
-            'name' => 'description',
-            'label' => 'Description',
-            'align' => 'left',
-            'type' => 'text',
-            'sortable' => false,
-        ],
-        [
-            'name' => 'status',
-            'label' => 'Status',
-            'align' => 'left',
-            'type' => 'boolean',
-            'sortable' => true,
-        ]
+        return [
+            [
+                'name' => 'sn',
+                'label' => 'SN',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
+                'name' => 'title',
+                'label' => 'Tilte',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => true,
+            ],
+            [
+                'name' => 'short_description',
+                'label' => 'Short Description',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
+                'name' => 'description',
+                'label' => 'Description',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
+                'name' => 'status',
+                'label' => 'Status',
+                'align' => 'left',
+                'type' => 'boolean',
+                'sortable' => true,
+            ]
 
 
-    ]
-;
+        ];
     }
 
     public static function getFields(): array
     {
-       return [
-  [
+        return [
+            [
                 'name' => 'title',
                 'label' => 'Title',
                 'type' => 'text',
@@ -77,9 +90,6 @@ class  Project extends Model
                 'wrapper' => [
                     'class' => 'col-12',
                 ],
-                'rules' => [
-                    'required' => true,
-                ],
             ],
             [
                 'name' => 'description',
@@ -87,9 +97,6 @@ class  Project extends Model
                 'type' => 'tiptap_editor',
                 'wrapper' => [
                     'class' => 'col-12',
-                ],
-                'rules' => [
-                    'required' => true,
                 ],
             ],
             [
@@ -105,7 +112,7 @@ class  Project extends Model
                 ],
                 'show_label' => true,
             ],
-             [
+            [
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Image',
@@ -126,7 +133,7 @@ class  Project extends Model
                 ],
                 'rules' => ['nullable', 'string'],
             ],
-             [
+            [
                 'name' => 'seo_description',
                 'label' => 'SEO Description',
                 'type' => 'textarea',
@@ -147,39 +154,37 @@ class  Project extends Model
                     'nullable'
                 ]
             ],
-    ]
-;
+        ];
     }
 
     public static function getTableMetas(): array
     {
-       return [
-             'add_button' => true,
-             'refresh_button' => true,
-             'export_button' => true,
-             'filter_button' => true,
-       ];
+        return [
+            'add_button' => true,
+            'refresh_button' => true,
+            'export_button' => true,
+            'filter_button' => true,
+        ];
     }
 
     public static function getFilters(): array
     {
-       return [
-[
-        'name' => '',
-        'column' => '',
-        'type' => 'text',
-        'relation' => 'where',
-        'dense' => true,
-        'label' => '',
-        'wrapper' => [
-            'class' => 'col-3',
+        return [
+            [
+                'name' => '',
+                'column' => '',
+                'type' => 'text',
+                'relation' => 'where',
+                'dense' => true,
+                'label' => '',
+                'wrapper' => [
+                    'class' => 'col-3',
+                ],
             ],
-        ],
-    ]
-;
+        ];
     }
 
-    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by' , 'status'];
+    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status'];
 
     protected $casts = [
         'extra' => 'array',
