@@ -67,10 +67,10 @@
 
 <script setup lang="ts">
 // Import blog image assets bundled by Vite
-import blog1 from "@/assets/img/blog_1.png";
-import blog2 from "@/assets/img/blog_2.png";
-import blog3 from "@/assets/img/blog_3.png";
-import blog4 from "@/assets/img/blog_4.png";
+import blog1 from "assets/img/blogs/Blog1.png";
+import blog2 from "assets/img/blogs/Blog2.png";
+import blog3 from "assets/img/blogs/Blog3.png";
+// import blog4 from "assets/img/blogs/Blog4.png";
 
 interface BlogItem {
   id: number;
@@ -98,11 +98,11 @@ const blogs: BlogItem[] = [
     excerpt: "गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्, जसको यात्रा प्रेरणादायी छ...",
     image: blog3,
   },
-  {
-    id: 4,
-    title: "नेपालमा डिजिटल विभाजन न्यूनीकरण",
-    excerpt: "दुर्गम क्षेत्रका विद्यालयहरूमा उच्च गतिको इन्टरनेट र डिजिटल उपकरणहरू पुर्‍याउँदै...",
-    image: blog4,
-  }
+  // {
+  //   id: 4,
+  //   title: "नेपालमा डिजिटल विभाजन न्यूनीकरण",
+  //   excerpt: "दुर्गम क्षेत्रका विद्यालयहरूमा उच्च गतिको इन्टरनेट र डिजिटल उपकरणहरू पुर्‍याउँदै...",
+  //   image: blog4,
+  // }
 ];
 </script>

@@ -48,9 +48,9 @@ import { ref, computed, watch } from "vue";
 import UiPagination from "~/components/common/UiPagination.vue";
 import BlogCard from "~/components/blogs/BlogCard.vue";
 
-import blog1 from "~/assets/img/blogs/blog1.png";
-import blog2 from "~/assets/img/blogs/blog2.png";
-import blog3 from "~/assets/img/blogs/blog3.png";
+import blog1 from "assets/img/blogs/Blog1.png";
+import blog2 from "assets/img/blogs/Blog2.png";
+import blog3 from "assets/img/blogs/Blog3.png";
 import blog4 from "~/assets/img/blogs/blog3.png";
 
 const currentPage = ref(1);

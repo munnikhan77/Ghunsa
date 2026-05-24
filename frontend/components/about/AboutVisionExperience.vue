@@ -40,7 +40,7 @@
           {{ data.sectionTitle }}
         </h2>
 
-        <p class="text-sm sm:text-[15px] lg:text-[16px] text-[#4B5563] leading-relaxed mb-6 font-normal">
+        <p class="text-sm sm:text-[15px] lg:text-[16px] text-[#4B5563] leading-relaxed mb-6 font-normal whitespace-pre-line">
           {{ data.quoteText }}
         </p>
 
