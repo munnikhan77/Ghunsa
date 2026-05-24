@@ -1,9 +1,9 @@
 <template>
-  <div class="bg-[#FAFAFA] min-h-screen py-12 lg:py-20">
+  <div class="bg-[#FAFAFA] min-h-screen pt-12 lg:pt-20">
     <!-- Header -->
     <div class="text-center">
       <h1 class="D2  text-black mb-3">Our Latest Blogs</h1>
-      <p class="P2 text-gray-500">
+      <p class="P2 text-neutral-500">
         A Long description will be written here
       </p>
     </div>
@@ -55,56 +55,33 @@ import blog4 from "~/assets/img/blogs/blog3.png";
 const currentPage = ref(1);
 const itemsPerPage = 8; 
 
-const posts = [
+const basePosts = [
   {
-    id: 1,
     imageSrc: blog1,
     heading: 'Empowering Dreams: A Visit to Ghunsa School',
     shortDescription: 'Witnessing the transformative power of education in the heart of the community...'
   },
   {
-    id: 2,
     imageSrc: blog2,
     heading: 'Green Initiatives for a Sustainable Future',
     shortDescription: 'How we are integrating environmental awareness into everyday life...'
   },
   {
-    id: 3,
     imageSrc: blog3,
     heading: 'The Impact of Quality Teachers',
     shortDescription: 'A look at our latest teacher training program results and progress...'
   },
   {
-    id: 4,
     imageSrc: blog4,
-    heading: 'Bridging the Digital Divide in Nepal',
-    shortDescription: 'Providing high-speed internet and digital tools to remote areas...'
-  },
-  {
-    id: 5,
-    imageSrc: blog1,
-    heading: 'Empowering Dreams: A Visit to Ghunsa School',
-    shortDescription: 'Witnessing the transformative power of education in the heart of the community...'
-  },
-  {
-    id: 6,
-    imageSrc: blog1,
-    heading: 'Green Initiatives for a Sustainable Future',
-    shortDescription: 'How we are integrating environmental awareness into everyday life...'
-  },
-  {
-    id: 7,
-    imageSrc: blog1,
-    heading: 'The Impact of Quality Teachers',
-    shortDescription: 'A look at our latest teacher training program results and progress...'
-  },
-  {
-    id: 8,
-    imageSrc: blog1,
     heading: 'Bridging the Digital Divide in Nepal',
     shortDescription: 'Providing high-speed internet and digital tools to remote areas...'
   }
 ];
+
+const posts = Array.from({ length: 80 }, (_, i) => ({
+  ...basePosts[i % basePosts.length],
+  id: i + 1,
+}));
 
 const totalPages = computed(() => Math.ceil(posts.length / itemsPerPage));
 

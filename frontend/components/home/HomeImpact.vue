@@ -10,10 +10,10 @@
     <div class="relative z-10">
       <!-- Header -->
       <div class="text-center mb-12 lg:mb-16">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+        <h2 class="D2  text-natural-900 tracking-tight mb-3">
           Our Growing Impact
         </h2>
-        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        <p class="P1 text-gray-500 max-w-2xl mx-auto leading-relaxed">
           Sharing stories, ideas, and experiences that inspire learning and growth.
         </p>
       </div>
@@ -35,12 +35,12 @@
           </div>
 
           <!-- Animated Number -->
-          <span class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#2FA4D9] tabular-nums mb-1.5 transition-all duration-300">
+          <span class="D2 text-primary-800 tabular-nums mb-1.5 transition-all duration-300">
             {{ formatNumber(animatedValues[index]) }}
           </span>
 
           <!-- Label -->
-          <span class="text-sm sm:text-base font-semibold text-gray-700 tracking-wide">
+          <span class="P1-M text-gray-800 tracking-wide">
             {{ stat.label }}
           </span>
         </div>

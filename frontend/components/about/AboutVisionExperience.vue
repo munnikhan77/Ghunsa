@@ -1,10 +1,10 @@
 <template>
   <section id="about-vision-experience" class="web-container py-16 lg:py-24 select-none">
     <div v-if="data.headerTitle" class="text-center mb-12 lg:mb-16">
-      <h2 class="text-3xl sm:text-[38px] font-extrabold text-[#111111] tracking-tight mb-3">
+      <h2 class="D2 text-natural-900 tracking-tight mb-3">
         {{ data.headerTitle }}
       </h2>
-      <p class="text-base sm:text-lg text-gray-400 font-normal max-w-2xl mx-auto leading-relaxed">
+      <p class="P1 text-gray-500  max-w-2xl mx-auto leading-relaxed">
         {{ data.headerSubtitle }}
       </p>
     </div>
@@ -36,11 +36,11 @@
           </svg>
         </div>
 
-        <h2 class="text-2xl sm:text-[34px] font-bold text-[#111111] leading-tight mb-5 tracking-tight">
+        <h2 class="D2 text-natural-900 leading-tight mb-5 tracking-tight">
           {{ data.sectionTitle }}
         </h2>
 
-        <p class="text-sm sm:text-[15px] lg:text-[16px] text-[#4B5563] leading-relaxed mb-6 font-normal">
+        <p class="P1 text-natural-500 leading-relaxed mb-6 font-normal">
           {{ data.quoteText }}
         </p>
 
@@ -48,14 +48,14 @@
           <NuxtLink
             v-if="data.founderLink"
             :to="data.founderLink"
-            class="text-lg sm:text-[19px] text-primary-500 hover:text-[#258ab8] font-bold transition-colors"
+            class="H1 text-primary-500 hover:text-[#258ab8] font-bold transition-colors"
           >
             {{ data.founderName }}
           </NuxtLink>
           <p v-else class="text-lg sm:text-[19px] text-[#2FA4D9] font-bold">
             {{ data.founderName }}
           </p>
-          <p class="text-sm sm:text-[15px] text-gray-400 font-medium mt-1">
+          <p class="P1 text-neutral-500  mt-1">
             {{ data.founderTitle }}
           </p>
         </div>

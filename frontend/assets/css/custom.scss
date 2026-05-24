@@ -14,312 +14,624 @@ body {
 .D1 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 700;
-  font-size: 40px;
-  line-height: 130%;
+  font-size: 28px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .D1 {
+    font-weight: 700;
+    font-size: 44px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .D1 {
+    font-weight: 700;
     font-size: 56px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .D2 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 700;
-  font-size: 32px;
-  line-height: 130%;
+  font-size: 24px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .D2 {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .D2 {
+    font-weight: 700;
     font-size: 40px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .D3 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 36px;
-  line-height: 130%;
+  font-size: 26px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .D3 {
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .D3 {
+    font-weight: 600;
     font-size: 48px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .D4 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 28px;
-  line-height: 130%;
+  font-size: 20px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .D4 {
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .D4 {
+    font-weight: 600;
     font-size: 32px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .H1 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 22px;
-  line-height: 130%;
+  font-size: 16px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .H1 {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .H1 {
+    font-weight: 600;
     font-size: 24px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .H2 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 18px;
-  line-height: 130%;
+  font-size: 14px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .H2 {
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .H2 {
+    font-weight: 600;
     font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .H3 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 16px;
-  line-height: 130%;
+  font-size: 13px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .H3 {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .H3 {
+    font-weight: 600;
     font-size: 18px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .H4 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 130%;
+  font-size: 12px;
+  line-height: 120%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .H4 {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 125%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .H4 {
+    font-weight: 600;
     font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0%;
   }
 }
 
 .P1 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 140%;
+  font-size: 13px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P1 {
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P1 {
+    font-weight: 400;
     font-size: 18px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P1-M {
   font-family: "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 140%;
+  font-size: 13px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P1-M {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P1-M {
+    font-weight: 500;
     font-size: 18px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P1-SB {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 16px;
-  line-height: 140%;
+  font-size: 13px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P1-SB {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P1-SB {
+    font-weight: 600;
     font-size: 18px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P2 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 400;
-  font-size: 14px;
-  line-height: 140%;
+  font-size: 12px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P2 {
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P2 {
+    font-weight: 400;
     font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P2-M {
   font-family: "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 14px;
-  line-height: 140%;
+  font-size: 12px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P2-M {
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P2-M {
+    font-weight: 500;
     font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P2-SB {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 140%;
+  font-size: 12px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P2-SB {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P2-SB {
+    font-weight: 600;
     font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P3 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 400;
-  font-size: 13px;
-  line-height: 140%;
+  font-size: 11px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P3 {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P3 {
+    font-weight: 400;
     font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P3-M {
   font-family: "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 13px;
-  line-height: 140%;
+  font-size: 11px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P3-M {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P3-M {
+    font-weight: 500;
     font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .P3-SB {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 13px;
-  line-height: 140%;
+  font-size: 11px;
+  line-height: 130%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .P3-SB {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 135%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .P3-SB {
+    font-weight: 600;
     font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0%;
   }
 }
 
 .S1 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 400;
-  font-size: 12px;
-  line-height: 120%;
+  font-size: 10px;
+  line-height: 115%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .S1 {
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 118%;
+    letter-spacing: 0%;
+  }
+}
+
+@media (min-width: 768px) {
+  .S1 {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+  }
 }
 
 .S1-M {
   font-family: "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 12px;
-  line-height: 120%;
+  font-size: 10px;
+  line-height: 115%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .S1-M {
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 118%;
+    letter-spacing: 0%;
+  }
+}
+
+@media (min-width: 768px) {
+  .S1-M {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+  }
 }
 
 .S2 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 400;
-  font-size: 10px;
-  line-height: 120%;
+  font-size: 8px;
+  line-height: 115%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .S2 {
+    font-weight: 400;
+    font-size: 9px;
+    line-height: 118%;
+    letter-spacing: 0%;
+  }
+}
+
+@media (min-width: 768px) {
+  .S2 {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 120%;
+    letter-spacing: 0%;
+  }
 }
 
 .S2-M {
   font-family: "Noto Sans", sans-serif;
   font-weight: 500;
-  font-size: 10px;
-  line-height: 120%;
+  font-size: 8px;
+  line-height: 115%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .S2-M {
+    font-weight: 500;
+    font-size: 9px;
+    line-height: 118%;
+    letter-spacing: 0%;
+  }
+}
+
+@media (min-width: 768px) {
+  .S2-M {
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 120%;
+    letter-spacing: 0%;
+  }
 }
 
 .B1 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 18px;
-  line-height: 150%;
+  font-size: 14px;
+  line-height: 140%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .B1 {
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 145%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .B1 {
+    font-weight: 600;
     font-size: 20px;
+    line-height: 150%;
+    letter-spacing: 0%;
   }
 }
 
 .B2 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 150%;
+  font-size: 12px;
+  line-height: 140%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .B2 {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 145%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .B2 {
+    font-weight: 600;
     font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0%;
   }
 }
 
 .B3 {
   font-family: "Noto Sans", sans-serif;
   font-weight: 600;
-  font-size: 13px;
-  line-height: 150%;
+  font-size: 11px;
+  line-height: 140%;
   letter-spacing: 0%;
+}
+
+@media (min-width: 640px) {
+  .B3 {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 145%;
+    letter-spacing: 0%;
+  }
 }
 
 @media (min-width: 768px) {
   .B3 {
+    font-weight: 600;
     font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0%;
   }
 }
 
