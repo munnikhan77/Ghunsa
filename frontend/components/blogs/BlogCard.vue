@@ -4,10 +4,14 @@
   >
     <div class="w-full h-[200px] overflow-hidden">
       <img :src="imageSrc" :alt="title"
-        class="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
+        class="w-full h-full object-cover object-top transition-transform hover:scale-105 duration-500" />
     </div>
 
     <div class="p-6 flex flex-col flex-1">
+      <div v-if="date" class="text-xs font-semibold text-gray-500 mb-2 tracking-wide">
+        {{ date }}
+      </div>
+
       <h3 class="H3 text-gray-900 mb-2 line-clamp-2 leading-snug">
         {{ title }}
       </h3>
@@ -19,7 +23,7 @@
       <div
         class="mt-auto flex items-center gap-1.5 B3 text-[#2FA4D9] cursor-pointer hover:text-[#258ab8] transition-colors w-fit"
       >
-        View Post
+        Read More...
 
         <svg
           class="w-4 h-4 mt-0.5"
@@ -44,5 +48,6 @@ defineProps<{
   imageSrc: string
   title: string
   description: string
+  date?: string
 }>()
 </script>
