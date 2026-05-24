@@ -1,5 +1,4 @@
 <template>
-  qwdwqd
   <div class="bg-[#FBFCFE]">
     <!-- MISSION & VALUES -->
     <AboutMissionValues :data="missionValuesData" />
@@ -36,14 +35,14 @@ import loremPixy from "~/assets/img/about/partners/lorem-pixy.svg";
 import diamondCorp from "~/assets/img/about/partners/diamond-corp.svg";
 
 const missionValuesData: MissionValuesData = {
-  title: "Our Mission & Values",
-  subtitle: "A Long description will be written here",
+  title: "What We Do",
+  subtitle: "",
   description:
-    "We treat every donation, whether it's a single coin in a collection jar or a seven-figure grant, with the same rigorous care. Detailed impact reports, quarterly independent audits, and real-time project dashboards allow supporters to trace each dollar from receipt to result.",
+    "घुन्सा फाउन्डेसन नेपालमा शिक्षा र स्वास्थ्य क्षेत्र सुधार गर्न काम गरिरहेको एक गैर नाफामूलक संस्था हो, विशेष गरी ग्रामीण तथा दुर्गम समुदायहरूमा यस संस्थाले SEE परीक्षा दिने विद्यार्थीहरूलाई लक्षित गर्दै निःशुल्क अनलाइन SEE कक्षा, शैक्षिक मार्गदर्शन तथा डिजिटल अध्ययन सामग्री उपलब्ध गराउँदै आएको छ।",
   blockquote:
-    "By publishing success metrics and setbacks side-by-side, we make room for honest dialogue, faster course-corrections, and deeper trust between our team, our partners, and the communities we serve.",
+    "यस फाउन्डेसनले स्थानीय सरकार, विद्यालय तथा समुदायहरूसँग सहकार्य गर्दै शिक्षा प्रणालीलाई सुदृढ बनाउने काम गरिरहेको छ। साथै, स्वास्थ्य सचेतना तथा आधारभूत स्वास्थ्य सहयोग कार्यक्रममार्फत सेवाबाट वञ्चित परिवारहरूसम्म आवश्यक स्वास्थ्य सेवा पुर्‍याउने प्रयास पनि गर्दै आएको छ।",
   description2:
-    "We also forge cross-border partnerships, pairing NGOs with small businesses, universities, and faith groups, because diverse expertise sparks innovation and ensures that our programs respect cultural context while scaling effectively.",
+    "यस संस्थाको मुख्य उद्देश्य सबैका लागि गुणस्तरीय शिक्षा र आधारभूत स्वास्थ्य सेवा पहुँचयोग्य बनाउनु हो।",
   imageSrc: missionImage,
   imageAlt: "Community engagement in rural Nepal",
 };
