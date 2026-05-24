@@ -82,26 +82,26 @@ interface BlogItem {
 const blogs: BlogItem[] = [
   {
     id: 1,
-    title: "Empowering Dreams: A Visit to Ghunsa School",
-    excerpt: "Witnessing the transformative power of education in the heart...",
+    title: "प्रयासबाट सफलतासम्म: CA वर्षा बरालसँगको प्रेरणादायी पोडकास्ट",
+    excerpt: "घ्युन्सा फाउन्डेसनद्वारा संचालित पोडकास्टमा हामीले CA वर्षा बराललाई स्वागत गरेका थियौँ...",
     image: blog1,
   },
   {
     id: 2,
-    title: "Green Initiatives for a Sustainable Future",
-    excerpt: "How we are integrating environmental awareness into...",
+    title: "चिकित्सा र सिर्जनात्मकताको सन्तुलन: श्रद्धा अधिकारीसँगको प्रेरणादायी पोडकास्ट",
+    excerpt: "हाम्रो हालैको पोडकास्टमा अतिथिका रूपमा सहभागी हुनु भएकी श्रद्धा अधिकारीको कथा...",
     image: blog2,
   },
   {
     id: 3,
-    title: "The Impact of Quality Teachers",
-    excerpt: "A look at our latest teacher training program results and...",
+    title: "SEE विद्यार्थी गृष्मा अधिकारीको प्रेरणादायी यात्रा",
+    excerpt: "गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्, जसको यात्रा प्रेरणादायी छ...",
     image: blog3,
   },
   {
     id: 4,
-    title: "Bridging the Digital Divide in Nepal",
-    excerpt: "Providing high-speed internet and digital tools to remote...",
+    title: "नेपालमा डिजिटल विभाजन न्यूनीकरण",
+    excerpt: "दुर्गम क्षेत्रका विद्यालयहरूमा उच्च गतिको इन्टरनेट र डिजिटल उपकरणहरू पुर्‍याउँदै...",
     image: blog4,
   }
 ];
