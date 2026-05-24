@@ -4,7 +4,7 @@
   >
     <div class="w-full h-[200px] overflow-hidden">
       <img :src="imageSrc" :alt="title"
-        class="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
+        class="w-full h-full object-cover object-top transition-transform hover:scale-105 duration-500" />
     </div>
 
     <div class="p-6 flex flex-col flex-1">

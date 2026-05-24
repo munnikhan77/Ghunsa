@@ -6,7 +6,7 @@
         <!-- Left Column: Main Blog Content -->
         <div class="flex flex-col gap-6">
           <!-- Hero Image -->
-          <img :src="post.imageSrc" alt="Hero Image" class="w-full h-auto max-h-[450px] object-cover rounded-[24px]" />
+          <img :src="post.imageSrc" alt="Hero Image" class="w-full h-auto max-h-[450px] object-contain rounded-[24px]" />
           
           <!-- Title & Meta -->
           <div class="flex flex-col gap-4 mt-2">
