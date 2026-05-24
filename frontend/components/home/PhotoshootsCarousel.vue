@@ -5,10 +5,10 @@
     @mouseleave="startAutoSlide"
   >
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+      <h2 class="D2 text-neutral-900 tracking-tight mb-3">
         Engaging Photoshoots for Impact
       </h2>
-      <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Documenting real moments that showcase our work, people, and impact.
       </p>
     </div>

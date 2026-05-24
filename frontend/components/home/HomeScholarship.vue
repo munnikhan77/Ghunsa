@@ -50,10 +50,10 @@
     <div class="web-container relative z-10 mx-auto">
       <!-- Section Header -->
       <div class="text-center mb-10 lg:mb-14">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111] tracking-tight mb-3">
+        <h2 class="D2 text-neutral-900 mb-3">
           Apply for Scholarship
         </h2>
-        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
           Supporting students through educational opportunities and financial assistance for a brighter future.
         </p>
       </div>
@@ -83,11 +83,11 @@
         </div>
 
         <!-- Right: Form/Success Card Container -->
-        <div class="bg-gray-50 rounded-[32px] p-8 sm:p-10 shadow-sm border border-white flex flex-col justify-center min-h-[500px]">
+        <div class="bg-gray-50 rounded-[32px] p-8 sm:p-10  border border-white flex flex-col justify-center min-h-[500px]">
           
           <!-- Application Form -->
           <div v-if="!submitted" class="flex flex-col h-full animate-fadeIn">
-            <h3 class="text-2xl font-bold text-[#1F2937] relative mb-1.5">
+            <h3 class="H1 text-neutral-800 relative mb-1.5">
               Scholarship Application
             </h3>
             <!-- Custom pink/violet underline accent -->
@@ -97,13 +97,13 @@
               
               <!-- Full Name Field -->
               <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-gray-700">Full Name</label>
+                <label class="P3-M text-gray-700">Full Name</label>
                 <input 
                   v-model="form.name"
                   type="text" 
                   placeholder="eg. John Doe"
                   required
-                  class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400 shadow-sm"
+                   class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
                 >
               </div>
 
@@ -115,7 +115,7 @@
                   type="tel" 
                   placeholder="98XXXXXXXX"
                   required
-                  class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all placeholder:text-gray-400 shadow-sm"
+                  class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outlw-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
                 >
               </div>
 
@@ -126,7 +126,7 @@
                   <select 
                     v-model="form.program"
                     required
-                    class="w-full bg-white border border-gray-200 rounded-[14px] pl-4 pr-10 py-3.5 text-sm text-gray-800 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] focus:border-[#2FA4D9] transition-all shadow-sm appearance-none cursor-pointer"
+                    class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
                   >
                     <option value="" disabled selected class="text-gray-400">Choose scholarship program</option>
                     <option 
@@ -161,7 +161,7 @@
     !form.name.trim() ||
     !form.phone.trim() ||
     !form.program
-      ? 'bg-[2C91C7] text-gray-500 cursor-not-allowed'
+      ? 'bg-[#2C91C766] text-gray-500 cursor-not-allowed'
       : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer'
   "
 >
@@ -170,7 +170,7 @@
     class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
   />
 
-  <span v-else>Submit Application</span>
+  <span v-else class="text-gray-50">Submit Application</span>
 </button>
             </form>
           </div>
