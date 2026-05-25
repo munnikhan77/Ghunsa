@@ -7,10 +7,25 @@ use Illuminate\Database\Eloquent\Model;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class  Events extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
+
+      protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($events) {
+        $events->slug = Str::slug($events->title);
+    });
+
+    static::updating(function ($events) {
+        $events->slug = Str::slug($events->title);
+    });
+}
+
 
     public static function getColumns(): array
     {

@@ -17,12 +17,12 @@ class  Project extends Model
     {
         parent::boot();
 
-        static::creating(function ($blog) {
-            $blog->slug = Str::slug($blog->title);
+        static::creating(function ($project) {
+            $project->slug = Str::slug($project->title);
         });
 
-        static::updating(function ($blog) {
-            $blog->slug = Str::slug($blog->title);
+        static::updating(function ($project) {
+            $project->slug = Str::slug($project->title);
         });
     }
 

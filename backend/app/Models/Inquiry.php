@@ -119,7 +119,7 @@ class  Inquiry extends Model
     public static function getTableMetas(): array
     {
        return [
-             'add_button' => true,
+             'add_button' => false,
              'refresh_button' => true,
              'export_button' => true,
              'filter_button' => true,
