@@ -177,17 +177,17 @@ class  Events extends Model
     public static function getFilters(): array
     {
        return [
-[
-        'name' => '',
-        'column' => '',
-        'type' => 'text',
-        'relation' => 'where',
-        'dense' => true,
-        'label' => '',
-        'wrapper' => [
-            'class' => 'col-3',
-            ],
-        ],
+// [
+//         'name' => '',
+//         'column' => '',
+//         'type' => 'text',
+//         'relation' => 'where',
+//         'dense' => true,
+//         'label' => '',
+//         'wrapper' => [
+//             'class' => 'col-3',
+//             ],
+//         ],
     ]
 ;
     }
