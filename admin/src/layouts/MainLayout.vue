@@ -119,6 +119,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/events',
     show: true,
   },
+     {
+    title: 'Success Stories',
+    hugeIcon: 'NewsIcon',
+    routeName: 'SuccessStoriesList',
+    routePath: '/admin/success-stories',
+    show: true,
+  },
     {
     title: 'Inquiry',
     hugeIcon: 'NewsIcon',

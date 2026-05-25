@@ -7,7 +7,6 @@
       :route-path="routePath"
       :title="findModuleAliasName('events')"
       :customSlots="['description']"
-      :showTableFilter="false"
     >
       <template #description="{ row }">
         <div v-html="row.description" class="tw-line-clamp-2"></div>
