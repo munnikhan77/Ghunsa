@@ -34,3 +34,11 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('successStories', SuccessStoryController::class);
 
 });
+
+Route::prefix('site')->group(function () {
+    Route::get('blogs', [BlogController::class, 'siteList']);
+    Route::get('blogs/{id}', [BlogController::class, 'siteDetail']);
+    Route::get('events',[EventsController::class,'siteList']);
+    Route::get('events/{id}',[EventsController::class,'siteDetail']);
+
+});

@@ -8,6 +8,9 @@ use App\Http\Resources\BlogListResource;
 use App\Http\Resources\BlogDetailResource;
 use App\Http\Requests\BlogCreateRequest;
 use App\Http\Requests\BlogUpdateRequest;
+use App\Http\Resources\Website\WebsiteBlogDetailResource;
+use App\Http\Resources\Website\WebsiteBlogListResource;
+use Illuminate\Http\Request;
 
 class BlogController extends CrudController
 {
@@ -20,5 +23,30 @@ class BlogController extends CrudController
             BlogCreateRequest::class,
             BlogUpdateRequest::class
         );
+    }
+
+     public function siteList(Request $request)
+    {
+        $page = $request->query('page', 1);
+        $rowsPerPage = $request->query('rowsPerPage', 9);
+        
+
+        $query = Blog::initializer()
+            ->where('status', 1)
+            ->orderBy('created_at', 'desc');
+
+   
+
+        $blogs = $query->paginate($rowsPerPage, ['*'], 'page', $page);
+
+        return WebsiteBlogListResource::collection($blogs);
+    }
+
+    public function siteDetail($id)
+    {
+        $blog = Blog::initializer()
+            ->where('slug', $id)->first();
+
+        return new WebsiteBlogDetailResource($blog);
     }
 }
