@@ -6,6 +6,7 @@
       :api-url="apiUrlPath"
       :route-path="routePath"
       :title="findModuleAliasName('Inquiry')"
+      :showTableFilter="false"
     />
   </div>
 </template>

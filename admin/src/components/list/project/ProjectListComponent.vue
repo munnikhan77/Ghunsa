@@ -6,6 +6,7 @@
       :api-url="apiUrlPath"
       :route-path="routepath"
       :title="findModuleAliasName('projects')"
+      :showTableFilter="false"
     >
       <template> </template>
     </UiTable>
