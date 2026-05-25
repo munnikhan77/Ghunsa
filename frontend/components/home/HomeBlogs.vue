@@ -2,16 +2,21 @@
   <section class="web-container py-12 lg:py-20 select-none">
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="D2 font-extrabold text-natural-900 tracking-tight mb-3">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-natural-900 tracking-tight mb-3">
         Our Latest Blogs
       </h2>
-      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
         Sharing stories, ideas, and experiences that inspire learning and growth.
       </p>
     </div>
 
     <!-- Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div
+      :class="[
+        'grid grid-cols-1 sm:grid-cols-2 gap-6',
+        blogs.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
+      ]"
+    >
       <NuxtLink 
         v-for="blog in blogs" 
         :key="blog.id"
@@ -31,10 +36,10 @@
         <!-- Card Body -->
         <div class="p-6 flex flex-col flex-grow justify-between">
           <div>
-            <h3 class="P1-SB text-natural-800 leading-snug mb-2 group-hover:text-[#2379A7] transition-colors line-clamp-2">
+            <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-2 group-hover:text-[#2FA4D9] transition-colors line-clamp-2">
               {{ blog.title }}
             </h3>
-            <p class="P3 text-gray-500 leading-relaxed mb-4 line-clamp-2">
+            <p class="text-sm text-gray-500 leading-relaxed mb-4 line-clamp-2">
               {{ blog.excerpt }}
             </p>
           </div>
