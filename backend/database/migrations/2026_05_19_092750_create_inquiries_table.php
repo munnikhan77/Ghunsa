@@ -18,9 +18,9 @@ return new class extends Migration
 
             // Custom fields
 
-            $table->string('full_name')->unique();
+            $table->string('full_name');
             $table->string('email')->unique();
-            $table->string('phone_number')->unique();
+            $table->string('phone_number');
             $table->tinyInteger('status')->default(1);
             $table->longText('description')->nullable();
             

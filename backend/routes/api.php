@@ -7,6 +7,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventsController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ScheduleVisitController;
 use App\Http\Controllers\SuccessStoryController;
 use Illuminate\Support\Facades\Route;
 use YajTech\Crud\Helper\CrudRoute;
@@ -28,10 +29,11 @@ Route::prefix('auth')->group(function () {
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('blogs', BlogController::class);
     CrudRoute::generateRoutes('projects', ProjectController::class);
-    CrudRoute::generateRoutes('blogcategories', BlogCategoryController::class);
+    CrudRoute::generateRoutes('blog-categories', BlogCategoryController::class);
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
     CrudRoute::generateRoutes('events', EventsController::class);
-    CrudRoute::generateRoutes('successStories', SuccessStoryController::class);
+    CrudRoute::generateRoutes('success-stories', SuccessStoryController::class);
+    CrudRoute::generateRoutes('schedule-visits', ScheduleVisitController::class);
 
 });
 
@@ -44,5 +46,6 @@ Route::prefix('site')->group(function () {
 
 
     Route::post('inquiries', [InquiryController::class, 'siteCreate']);
+    Route::post('schedule-visits', [ScheduleVisitController::class, 'siteCreate']);
 
 });

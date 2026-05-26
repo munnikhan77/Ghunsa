@@ -7,10 +7,25 @@ use Illuminate\Database\Eloquent\Model;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class  BlogCategory extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
+
+     protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($blog) {
+        $blog->slug = Str::slug($blog->title);
+    });
+
+    static::updating(function ($blog) {
+        $blog->slug = Str::slug($blog->title);
+    });
+}
+
 
     public static function getColumns(): array
     {
