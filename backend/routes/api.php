@@ -41,4 +41,8 @@ Route::prefix('site')->group(function () {
     Route::get('events',[EventsController::class,'siteList']);
     Route::get('events/{id}',[EventsController::class,'siteDetail']);
 
+
+
+    Route::post('inquiries', [InquiryController::class, 'siteCreate']);
+
 });

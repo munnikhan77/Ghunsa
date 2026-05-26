@@ -8,6 +8,8 @@ use App\Http\Resources\InquiryListResource;
 use App\Http\Resources\InquiryDetailResource;
 use App\Http\Requests\InquiryCreateRequest;
 use App\Http\Requests\InquiryUpdateRequest;
+use App\Http\Requests\Website\InquirySiteRequest;
+use YajTech\Crud\Helper\ApiResponse;
 
 class InquiryController extends CrudController
 {
@@ -20,5 +22,14 @@ class InquiryController extends CrudController
             InquiryCreateRequest::class,
             InquiryUpdateRequest::class
         );
+    }
+
+    public function siteCreate(InquirySiteRequest $request)
+    {
+        // dd($request->validated());
+        Inquiry::create($request->validated());
+
+        return ApiResponse::success("Inquiry created successfully");
+        
     }
 }
