@@ -13,8 +13,8 @@
 
       <template v-else>
         <!-- Hero Section -->
-        <div class="relative w-full h-[350px] sm:h-[450px] lg:h-[520px] rounded-[24px] lg:rounded-[32px] overflow-hidden shadow-sm">
-          <img :src="event.heroImage" :alt="event.title" class="w-full h-full object-cover" />
+        <div class="relative w-full h-[350px] sm:h-[450px] lg:h-[520px] overflow-hidden">
+          <img :src="event.heroImage" :alt="event.title" class="w-full h-full object-contain" />
 
           <div class="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 bg-white/85 backdrop-blur-md p-6 sm:p-8 rounded-[20px] max-w-[90%] sm:max-w-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
             <h1 class="text-xl sm:text-2xl lg:text-[28px] font-bold text-gray-900 leading-tight mb-5">

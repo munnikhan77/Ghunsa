@@ -77,6 +77,15 @@ const events = [
     buttonLabel: 'थप जान्नुहोस्',
     isFilled: false,
   },
+    {
+    id: 2,
+    imageSrc: event2,
+    title: 'घुन्सा फाउन्डेसनद्वारा विद्यार्थीहरूका लागि Career Counselling सम्पन्न',
+    date: '२०८२',
+    buttonLabel: 'थप जान्नुहोस्',
+    isFilled: true,
+  },
+  
 ];
 
 const totalPages = computed(() => Math.ceil(events.length / itemsPerPage));

@@ -74,25 +74,6 @@ const projects = [
     description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
     buttonLabel: 'थप जान्नुहोस्'
   },
-  {
-    id: 2,
-    imageSrc: project2,
-    title: 'SEE Project - 2081',
-    description: 'Ambition Guru सँगको सहकार्यमा १,९३,१२८ विद्यार्थीहरू सहभागी। NTC सँगको साझेदारीमा विपन्न विद्यार्थीहरूलाई निःशुल्क डेटा।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },  {
-    id: 3,
-    imageSrc: project3,
-    title: 'SEE Project - 2082',
-    description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },  {
-    id: 3,
-    imageSrc: project3,
-    title: 'SEE Project - 2082',
-    description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },
 ];
 
 const totalPages = computed(() => Math.ceil(projects.length / itemsPerPage));
