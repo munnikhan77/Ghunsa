@@ -47,23 +47,35 @@ import EventCard from "~/components/events/EventCard.vue";
 import blog1 from "~/assets/img/blogs/blog1.png";
 
 const currentPage = ref(1);
-const itemsPerPage = 8; 
+const itemsPerPage = 8;
 
-const basePosts = [
-  { id: 1, imageSrc: blog1, title: 'Free SEE Online Orientation', date: 'March 5, 2026', buttonLabel: 'Donate Now', isFilled: false },
-  { id: 2, imageSrc: blog1, title: 'Rural Health Camp', date: 'March 5, 2026', buttonLabel: 'Join Now', isFilled: true },
-  { id: 3, imageSrc: blog1, title: 'Digital Learning Workshop', date: 'March 5, 2026', buttonLabel: 'Ride for the cause', isFilled: false },
-  { id: 4, imageSrc: blog1, title: 'School Support Initiative', date: 'March 5, 2026', buttonLabel: 'Make an impact', isFilled: false },
-  { id: 5, imageSrc: blog1, title: 'Community Health Camp', date: 'March 5, 2026', buttonLabel: 'Donate Now', isFilled: false },
-  { id: 6, imageSrc: blog1, title: 'Student Career Guidance S...', date: 'March 5, 2026', buttonLabel: 'Join Now', isFilled: false },
-  { id: 7, imageSrc: blog1, title: 'Teacher Capacity Building...', date: 'March 5, 2026', buttonLabel: 'Ride for the cause', isFilled: false },
-  { id: 8, imageSrc: blog1, title: 'Education for All Campaign', date: 'March 5, 2026', buttonLabel: 'Make an impact', isFilled: false }
+const events = [
+  {
+    id: 1,
+    imageSrc: blog1,
+    title: 'घुन्सा फाउन्डेसनद्वारा SEE दिएका विद्यार्थीहरूका लागि स्वास्थ्य शिविर सम्पन्न',
+    date: '२०८२',
+    buttonLabel: 'थप जान्नुहोस्',
+    isFilled: false,
+  },
+  {
+    id: 2,
+    imageSrc: blog1,
+    title: 'घुन्सा फाउन्डेसनद्वारा विद्यार्थीहरूका लागि Career Counselling सम्पन्न',
+    date: '२०८२',
+    buttonLabel: 'थप जान्नुहोस्',
+    isFilled: true,
+  },
+  {
+    id: 3,
+    imageSrc: blog1,
+    title: 'SEE 2082 ब्याचका भाइबहिनीहरूसँगको विशेष भेटघाट कार्यक्रम सफलतापूर्वक सम्पन्न!',
+    date: '२०८२',
+    buttonLabel: 'थप जान्नुहोस्',
+    isFilled: false,
+  },
 ];
 
-const events = Array.from({ length: 80 }, (_, i) => ({
-  ...basePosts[i % basePosts.length],
-  id: i + 1,
-}));
 const totalPages = computed(() => Math.ceil(events.length / itemsPerPage));
 
 // Client-side pagination logic

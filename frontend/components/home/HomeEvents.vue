@@ -80,31 +80,24 @@ interface EventItem {
 const events: EventItem[] = [
   {
     id: 1,
-    title: "Community Health Camp",
-    date: "March 5, 2026",
-    buttonText: "Donate Now",
-    description: "Ghunsa Foundation is organizing a Community Health Camp in remote villages. We will provide free general medical checkups, distribute essential health and hygiene kits, and host educational sessions on sanitation and children's health."
+    title: "स्वास्थ्य शिविर सम्पन्न",
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा उत्तीर्ण विद्यार्थीहरूका लागि एक विशेष स्वास्थ्य जागरण शिविरको आयोजना गर्यो। यस कार्यक्रमको मुख्य उद्देश्य विद्यार्थीहरूमा प्राथमिक स्वास्थ्य सेवाप्रति चेतना जगाउनु र स्वस्थ जीवनशैली अपनाउन प्रोत्साहित गर्नु थियो।"
   },
   {
     id: 2,
-    title: "Student Career Guidance",
-    date: "March 5, 2026",
-    buttonText: "Join Now",
-    description: "Empowering young minds to navigate their academic and career journeys. This workshop brings corporate leaders and educators to share insights on modern opportunities, scholarship paths, and leadership skill mappings."
+    title: "Career Counselling सम्पन्न",
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा दिएका विद्यार्थीहरूको भविष्य निर्माणमा सहयोग पुर्याउने उद्देश्यले विशेष क्यारियर परामर्श सत्रको आयोजना गर्यो। यस सत्रमा विद्यार्थीहरूलाई आफ्नो रुचि र लक्ष्यका आधारमा सही विषय छनोट गर्न कसरी निर्णय लिने भन्ने बारेमा व्यावहारिक मार्गदर्शन प्रदान गरियो।"
   },
   {
     id: 3,
-    title: "Teacher Capacity Building",
-    date: "March 5, 2026",
-    buttonText: "Ride for the cause",
-    description: "A comprehensive teacher training workshop. Focused on introducing interactive multimedia lessons, understanding student psychology, and implementing modern STEM activities in rural community schools."
-  },
-  {
-    id: 4,
-    title: "Education for All Campaign",
-    date: "March 5, 2026",
-    buttonText: "Make an impact",
-    description: "A major outreach campaign aimed at providing high-quality books, learning tablets, uniforms, and stationary packages to school children living in the most underprivileged and marginalized regions."
+    title: "SEE 2082 ब्याचसँगको भेटघाट",
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"
   }
 ];
 </script>
