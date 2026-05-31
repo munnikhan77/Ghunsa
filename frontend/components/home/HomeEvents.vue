@@ -10,7 +10,10 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div  :class="[
+        'grid grid-cols-1 sm:grid-cols-2 gap-6',
+        events.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
+      ]">
       <NuxtLink 
         v-for="event in events" 
         :key="event.id"
@@ -24,25 +27,23 @@
             :alt="event.title"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <!-- Dark Overlay Gradient -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
         </div>
 
         <!-- Top Right Date Badge -->
-        <div class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-white/95">
+        <div class="absolute top-4 right-4 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-[#454F5D]">
           {{ event.date }}
         </div>
 
-        <!-- Bottom Content -->
-        <div class="absolute bottom-6 left-5 right-5 flex flex-col items-center text-center">
+        <!-- Faded Bottom Gradient + Content (matches EventCard) -->
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0A2233] via-[#0A2233]/70 to-transparent flex flex-col justify-end items-center text-center pb-6 px-5">
           <!-- Title -->
-          <h3 class="text-lg font-bold text-white mb-4 line-clamp-1 group-hover:text-[#2FA4D9] transition-colors">
+          <h3 class="text-lg font-bold text-white mb-4 line-clamp-2 leading-snug group-hover:text-[#4FC3F7] transition-colors">
             {{ event.title }}
           </h3>
 
           <!-- Styled CTA Button -->
           <span 
-            class="w-full py-2.5 px-4 rounded-full border border-white/20 bg-white/5 group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-white transition-all duration-300 shadow-sm group-hover:shadow-md inline-block text-center"
+            class="w-[85%] py-2.5 px-4 rounded-full border border-[#4FC3F7]/40 bg-transparent group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-[#4FC3F7] group-hover:text-white transition-all duration-300 inline-block text-center"
           >
             {{ event.buttonText }}
           </span>

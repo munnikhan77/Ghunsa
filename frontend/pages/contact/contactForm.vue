@@ -1,7 +1,7 @@
 <template>
   <div class="bg-gray-50 rounded-[32px] p-6 sm:p-10 h-fit">
-    <div class="H1 text-natural-800 tracking-wide">{{ heading }}</div>
-    <div class="w-12 h-1 rounded bg-secondary-500 mt-3 mb-8" />
+    <div class="H1 text-natural-800 tracking-wide uppercase">{{ heading }}</div>
+    <div class="w-[100px] h-1 rounded bg-secondary-500 mt-3 mb-8" />
 
     <form @submit.prevent="handleSubmit" class="flex flex-col gap-5">
       <div v-for="field in fields" :key="field.name" class="flex flex-col gap-2">
