@@ -14,6 +14,7 @@ class BlogDetailResource extends JsonResource
             ...parent::toArray($request),
             'edit_button' => true,
             'delete_button' => true,
+            'categories' => BlogCategoryListResource::collection($this->categories),
             // 'upload' => new MediaResource($this->firstMedia('upload_centralblog')),
             'created_at' => Carbon::parse($this->created_at)->toFormattedDayDateString(),
             // 'created_by' => UserSimpleResource::make(User::find($this->created_by)),

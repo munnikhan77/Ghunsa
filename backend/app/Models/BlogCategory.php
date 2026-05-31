@@ -150,4 +150,15 @@ class  BlogCategory extends Model
     protected $casts = [
         'extra' => 'array'
     ];
+
+    public function blogs()
+{
+    return $this->belongsToMany(
+        Blog::class,
+        'blog_category_pivot',
+        'category_id',
+        'blog_id'
+    );
+}
+
 }

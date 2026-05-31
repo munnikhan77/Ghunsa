@@ -15,17 +15,17 @@ class  Blog extends Model
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
 
     protected static function boot()
-{
-    parent::boot();
+    {
+        parent::boot();
 
-    static::creating(function ($blog) {
-        $blog->slug = Str::slug($blog->title);
-    });
+        static::creating(function ($blog) {
+            $blog->slug = Str::slug($blog->title);
+        });
 
-    static::updating(function ($blog) {
-        $blog->slug = Str::slug($blog->title);
-    });
-}
+        static::updating(function ($blog) {
+            $blog->slug = Str::slug($blog->title);
+        });
+    }
 
     public static function getColumns(): array
     {
@@ -118,7 +118,7 @@ class  Blog extends Model
                 ],
                 'show_label' => true,
             ],
-             [
+            [
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Image',
@@ -139,7 +139,7 @@ class  Blog extends Model
                 ],
                 'rules' => ['nullable', 'string'],
             ],
-             [
+            [
                 'name' => 'seo_description',
                 'label' => 'SEO Description',
                 'type' => 'textarea',
@@ -160,6 +160,24 @@ class  Blog extends Model
                     'nullable'
                 ]
             ],
+            [
+                'name' => 'categories',
+                'label' => 'Categories',
+                'type' => 'select_from_url',
+                'wrapper' => [
+                    'class' => 'col-6',
+                ],
+                'visible' => 'both',
+                'attribute' => 'title',
+                'rules' => [
+                    'required' => true,
+                ],
+                'multiple' => true,
+                 'dense' => true,
+                  'useChips' => true,
+                'url' => 'admin/blog-categories',
+                'columns' => ['id', 'title'],
+            ]
 
         ];
     }
@@ -191,7 +209,7 @@ class  Blog extends Model
         ];
     }
 
-     public function user(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
@@ -201,10 +219,30 @@ class  Blog extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by' , 'status'];
+    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status'];
 
     protected $casts = [
         'extra' => 'array',
         'seo_keywords' => 'array',
     ];
+
+    public function categories()
+    {
+        return $this->belongsToMany(
+            BlogCategory::class,
+            'blog_category_pivot',
+            'blog_id',
+            'category_id'
+        );
+    }
+
+    public function afterCreateProcess()
+    {
+        $this->categories()->sync(request('categories', []));
+    }
+
+    public function afterUpdateProcess()
+    {
+        $this->categories()->sync(request('categories', []));
+    }
 }
