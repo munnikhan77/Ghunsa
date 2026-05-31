@@ -14,7 +14,7 @@
       <template v-else>
         <!-- Hero Section -->
         <div class="relative w-full h-[350px] sm:h-[450px] lg:h-[520px] rounded-[24px] lg:rounded-[32px] overflow-hidden shadow-sm">
-          <img :src="blog1" :alt="event.title" class="w-full h-full object-cover" />
+          <img :src="event.heroImage" :alt="event.title" class="w-full h-full object-cover" />
 
           <div class="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 bg-white/85 backdrop-blur-md p-6 sm:p-8 rounded-[20px] max-w-[90%] sm:max-w-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
             <h1 class="text-xl sm:text-2xl lg:text-[28px] font-bold text-gray-900 leading-tight mb-5">
@@ -60,12 +60,18 @@
         <div class="mt-14 sm:mt-16 max-w-[1000px] pb-20">
           <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">प्रभावका पलहरू</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            <img :src="project1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="project2" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="project3" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="project4" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-2 hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="project5" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="project6" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
+            <img
+              v-for="(img, i) in event.gallery"
+              :key="i"
+              :src="img"
+              alt="Event moment"
+              class="w-full object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300"
+              :class="[
+                i === 3 ? 'sm:col-span-2 h-[220px] sm:h-[320px]' :
+                i === 4 || i === 5 ? 'h-[220px] sm:h-[320px]' :
+                'h-[220px] sm:h-[260px]'
+              ]"
+            />
           </div>
         </div>
       </template>
@@ -75,12 +81,18 @@
 </template>
 
 <script setup lang="ts">
-import project1 from "~/assets/img/projects/project1.png";
-import project2 from "~/assets/img/projects/project2.png";
-import project3 from "~/assets/img/projects/image3.png";
-import project4 from "~/assets/img/projects/image4.png";
-import project5 from "~/assets/img/projects/image5.png";
-import project6 from "~/assets/img/projects/image6.png";
+import { computed } from 'vue';
+import { useRoute } from '#imports';
+
+import event1 from "~/assets/img/events/event1.png";
+import event2 from "~/assets/img/events/event2.png";
+import event3 from "~/assets/img/events/event3.png";
+import event4 from "~/assets/img/events/event4.png";
+import event5 from "~/assets/img/events/event5.png";
+import event6 from "~/assets/img/events/event6.png";
+import event7 from "~/assets/img/events/event7.png";
+import event9 from "~/assets/img/events/event9.png";
+import image8 from "~/assets/img/events/image8.png";
 
 const route = useRoute();
 const id = Number(route.params.id);
@@ -89,6 +101,8 @@ interface EventDetail {
   id: number;
   title: string;
   date: string;
+  heroImage: string;
+  gallery: string[];
   paragraphs: string[];
   quote: string;
   impact: string;
@@ -99,6 +113,8 @@ const allEvents: EventDetail[] = [
     id: 1,
     title: "घुन्सा फाउन्डेसनद्वारा SEE दिएका विद्यार्थीहरूका लागि स्वास्थ्य शिविर सम्पन्न",
     date: "२०८२",
+    heroImage: event1,
+    gallery: [event1, event2, event3, event4, event5, event6],
     paragraphs: [
       "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा उत्तीर्ण विद्यार्थीहरूका लागि एक विशेष स्वास्थ्य जागरण शिविरको आयोजना गर्यो। यस कार्यक्रमको मुख्य उद्देश्य विद्यार्थीहरूमा प्राथमिक स्वास्थ्य सेवाप्रति चेतना जगाउनु र स्वस्थ जीवनशैली अपनाउन प्रोत्साहित गर्नु थियो।",
       "शिविरको क्रममा हाम्रो अनुभवी स्वास्थ्यकर्मी टोलीले विद्यार्थीहरूको आँखाको स्वास्थ्य परीक्षण गर्यो र थप चिकित्सा सहयोगको आवश्यकता भएका विद्यार्थीहरूको पहिचान गरियो। साथै, उचित सरसफाइ र स्वस्थ बानीहरूद्वारा आँखाको हेरचाह कसरी गर्ने भन्ने बारेमा व्यावहारिक मार्गदर्शन प्रदान गरियो।",
@@ -112,6 +128,8 @@ const allEvents: EventDetail[] = [
     id: 2,
     title: "घुन्सा फाउन्डेसनद्वारा विद्यार्थीहरूका लागि Career Counselling सम्पन्न",
     date: "२०८२",
+    heroImage: event2,
+    gallery: [event5, event6, event7, event1, image8, event9],
     paragraphs: [
       "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा दिएका विद्यार्थीहरूको भविष्य निर्माणमा सहयोग पुर्याउने उद्देश्यले विशेष क्यारियर परामर्श सत्रको आयोजना गर्यो। यस सत्रमा विद्यार्थीहरूलाई आफ्नो रुचि र लक्ष्यका आधारमा सही विषय छनोट गर्न कसरी निर्णय लिने भन्ने बारेमा व्यावहारिक मार्गदर्शन प्रदान गरियो।",
       "कार्यक्रममा विभिन्न पेशाका अनुभवी विशेषज्ञहरूलाई आमन्त्रित गरिएको थियो — जसमा नर्स, अभिनेता, चिकित्सक, चार्टर्ड एकाउन्टेन्ट, कानुनविद् लगायत थुप्रै क्षेत्रका अग्रज व्यक्तित्वहरू सम्मिलित थिए। उहाँहरूले कक्षा १० पछि के पढ्न सकिन्छ, कुन-कुन क्यारियर मार्गहरू उपलब्ध छन्, र छात्रवृत्तिका लागि कसरी आवेदन दिन सकिन्छ भन्ने विषयमा आफ्नै अनुभवका आधारमा विद्यार्थीहरूलाई जानकारी दिनुभयो।",
@@ -124,6 +142,8 @@ const allEvents: EventDetail[] = [
     id: 3,
     title: "SEE 2082 ब्याचका भाइबहिनीहरूसँगको विशेष भेटघाट कार्यक्रम सफलतापूर्वक सम्पन्न!",
     date: "२०८२",
+    heroImage: event3,
+    gallery: [event3, event9, image8, event2, event6, event4],
     paragraphs: [
       "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो। परीक्षाको तयारीदेखि लिएर त्यस दौरान सामना गरेका चुनौती र खुसीका पलहरूसम्म सबै कुरा खुलेर बताउनुभयो।",
       "कार्यक्रमको सबैभन्दा हृदयस्पर्शी क्षण त्यो थियो जब घुन्सा फाउन्डेसनकी संस्थापक याङ्जोम शेर्पाले विद्यार्थीहरूसँग आफ्नै मनका कुराहरू साझा गर्नुभयो। उहाँले विद्यार्थीहरूलाई निःशुल्क अनलाइन कक्षाहरू उपलब्ध गराएर उनीहरूको शैक्षिक यात्रामा पुर्याइएको सहयोगबारे सुन्दा हामी सबैलाई अत्यन्त हौसला र गर्व महसुस भयो।",
@@ -135,4 +155,3 @@ const allEvents: EventDetail[] = [
 
 const event = computed(() => allEvents.find((e) => e.id === id) ?? null);
 </script>
-
