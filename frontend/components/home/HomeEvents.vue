@@ -23,7 +23,7 @@
         <!-- Background Image with Zoom Hover -->
         <div class="absolute inset-0 w-full h-full overflow-hidden">
           <img 
-            :src="eventSeminarImage" 
+            :src="event.image" 
             :alt="event.title"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -68,7 +68,9 @@
 </template>
 
 <script setup lang="ts">
-import eventSeminarImage from "@/assets/img/event_seminar.png";
+import event1 from '@/assets/img/events/event1.png';
+import event2 from '@/assets/img/events/event2.png';
+import event3 from '@/assets/img/events/event3.png';
 
 interface EventItem {
   id: number;
@@ -76,6 +78,7 @@ interface EventItem {
   date: string;
   buttonText: string;
   description: string;
+  image : string;
 }
 
 const events: EventItem[] = [
@@ -83,11 +86,13 @@ const events: EventItem[] = [
     id: 1,
     title: "स्वास्थ्य शिविर सम्पन्न",
     date: "२०८२",
+    image: event1,
     buttonText: "थप जान्नुहोस्",
     description: "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा उत्तीर्ण विद्यार्थीहरूका लागि एक विशेष स्वास्थ्य जागरण शिविरको आयोजना गर्यो। यस कार्यक्रमको मुख्य उद्देश्य विद्यार्थीहरूमा प्राथमिक स्वास्थ्य सेवाप्रति चेतना जगाउनु र स्वस्थ जीवनशैली अपनाउन प्रोत्साहित गर्नु थियो।"
   },
   {
     id: 2,
+    image: event2,
     title: "Career Counselling सम्पन्न",
     date: "२०८२",
     buttonText: "थप जान्नुहोस्",
@@ -96,6 +101,7 @@ const events: EventItem[] = [
   {
     id: 3,
     title: "SEE 2082 ब्याचसँगको भेटघाट",
+    image: event3,
     date: "२०८२",
     buttonText: "थप जान्नुहोस्",
     description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"

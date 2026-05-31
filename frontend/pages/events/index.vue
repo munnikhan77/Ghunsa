@@ -48,11 +48,14 @@ import blog1 from "~/assets/img/blogs/blog1.png";
 
 const currentPage = ref(1);
 const itemsPerPage = 8;
+import event1 from '@/assets/img/events/event1.png';
+import event2 from '@/assets/img/events/event2.png';
+import event3 from '@/assets/img/events/event3.png';
 
 const events = [
   {
     id: 1,
-    imageSrc: blog1,
+    imageSrc: event1,
     title: 'घुन्सा फाउन्डेसनद्वारा SEE दिएका विद्यार्थीहरूका लागि स्वास्थ्य शिविर सम्पन्न',
     date: '२०८२',
     buttonLabel: 'थप जान्नुहोस्',
@@ -60,7 +63,7 @@ const events = [
   },
   {
     id: 2,
-    imageSrc: blog1,
+    imageSrc: event2,
     title: 'घुन्सा फाउन्डेसनद्वारा विद्यार्थीहरूका लागि Career Counselling सम्पन्न',
     date: '२०८२',
     buttonLabel: 'थप जान्नुहोस्',
@@ -68,7 +71,7 @@ const events = [
   },
   {
     id: 3,
-    imageSrc: blog1,
+    imageSrc: event3,
     title: 'SEE 2082 ब्याचका भाइबहिनीहरूसँगको विशेष भेटघाट कार्यक्रम सफलतापूर्वक सम्पन्न!',
     date: '२०८२',
     buttonLabel: 'थप जान्नुहोस्',

@@ -45,9 +45,9 @@ import { ref, computed, watch } from "vue";
 import UiPagination from "~/components/common/UiPagination.vue";
 import ProjectCard from "~/components/projects/ProjectCard.vue";
 
-import blog1 from "~/assets/img/blogs/blog1.png";
-import blog2 from "~/assets/img/blogs/blog2.png";
-import blog3 from "~/assets/img/blogs/blog3.png";
+import project1 from "~/assets/img/projects/project1.png";
+import project2 from "~/assets/img/projects/project2.png";
+import project3 from "~/assets/img/projects/image3.png";
 
 const currentPage = ref(1);
 const itemsPerPage = 8;
@@ -55,21 +55,40 @@ const itemsPerPage = 8;
 const projects = [
   {
     id: 1,
-    imageSrc: blog1,
+    imageSrc: project1,
     title: 'SEE Project - 2080',
     description: 'घुन्सा फाउन्डेसनको SEE लक्षित पहिलो शैक्षिक अभियान — Ambition Guru सँगको सहकार्यमा नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क अनलाइन कक्षा।',
     buttonLabel: 'थप जान्नुहोस्'
   },
   {
     id: 2,
-    imageSrc: blog2,
+    imageSrc: project2,
     title: 'SEE Project - 2081',
     description: 'Ambition Guru सँगको सहकार्यमा १,९३,१२८ विद्यार्थीहरू सहभागी। NTC सँगको साझेदारीमा विपन्न विद्यार्थीहरूलाई निःशुल्क डेटा।',
     buttonLabel: 'थप जान्नुहोस्'
   },
   {
     id: 3,
-    imageSrc: blog3,
+    imageSrc: project3,
+    title: 'SEE Project - 2082',
+    description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
+    buttonLabel: 'थप जान्नुहोस्'
+  },
+  {
+    id: 2,
+    imageSrc: project2,
+    title: 'SEE Project - 2081',
+    description: 'Ambition Guru सँगको सहकार्यमा १,९३,१२८ विद्यार्थीहरू सहभागी। NTC सँगको साझेदारीमा विपन्न विद्यार्थीहरूलाई निःशुल्क डेटा।',
+    buttonLabel: 'थप जान्नुहोस्'
+  },  {
+    id: 3,
+    imageSrc: project3,
+    title: 'SEE Project - 2082',
+    description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
+    buttonLabel: 'थप जान्नुहोस्'
+  },  {
+    id: 3,
+    imageSrc: project3,
     title: 'SEE Project - 2082',
     description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
     buttonLabel: 'थप जान्नुहोस्'

@@ -60,11 +60,12 @@
         <div class="mt-14 sm:mt-16 max-w-[1000px] pb-20">
           <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">प्रभावका पलहरू</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            <img :src="blog1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="blog1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="blog1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="blog1" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-2 hover:scale-[1.02] transition-transform duration-300" />
-            <img :src="blog1" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project2" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project3" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project4" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-2 hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project5" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
+            <img :src="project6" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
           </div>
         </div>
       </template>
@@ -74,7 +75,12 @@
 </template>
 
 <script setup lang="ts">
-import blog1 from "~/assets/img/blogs/blog1.png";
+import project1 from "~/assets/img/projects/project1.png";
+import project2 from "~/assets/img/projects/project2.png";
+import project3 from "~/assets/img/projects/image3.png";
+import project4 from "~/assets/img/projects/image4.png";
+import project5 from "~/assets/img/projects/image5.png";
+import project6 from "~/assets/img/projects/image6.png";
 
 const route = useRoute();
 const id = Number(route.params.id);

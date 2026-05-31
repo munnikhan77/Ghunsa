@@ -78,6 +78,10 @@
         <div class="flex justify-center">
           <div class="relative w-full max-w-[420px]">
 
+            <!-- Ring -->
+            <div
+              class="pointer-events-none absolute inset-[-14px] hidden rounded-[28px] border-2 border-dashed border-[rgba(232,99,140,0.2)] sm:block"
+            ></div>
 
             <img
               :src="data.imageSrc"
@@ -86,7 +90,18 @@
               class="relative block h-[300px] w-full rounded-3xl object-cover shadow-[0_20px_60px_rgba(0,0,0,0.12),0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_72px_rgba(0,0,0,0.15),0_12px_32px_rgba(0,0,0,0.1)] sm:h-[440px]"
             />
 
-  
+            <!-- Stat Card -->
+            <div
+              class="absolute bottom-3 left-3 z-[2] flex flex-col gap-[2px] rounded-2xl border border-[rgba(232,99,140,0.1)] bg-white px-5 py-[14px] shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:-bottom-5 sm:-left-6"
+            >
+              <span class="text-2xl font-extrabold leading-none text-[#e8638c]">
+                २०+
+              </span>
+
+              <span class="whitespace-nowrap text-[0.72rem] font-medium text-gray-500">
+                जिल्लाहरूमा कार्यक्रम
+              </span>
+            </div>
 
           </div>
         </div>

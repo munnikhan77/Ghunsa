@@ -49,14 +49,14 @@
       </div>
     </div>
 
-    <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
+    <!-- <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
       <NuxtLink
         to="/donate"
         class="px-10 py-3.5 bg-primary-500 hover:bg-[#258ab8] text-white text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
       >
         Donate Now
       </NuxtLink>
-    </div>
+    </div> -->
 
     <div
       class="absolute top-0 bottom-0 z-30 w-[1.5px] bg-white pointer-events-none"

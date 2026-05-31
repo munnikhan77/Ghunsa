@@ -12,7 +12,7 @@
       </div>
 
       <div class=" items-center">
-        <div class="relative flex items-center justify-center bg-sky-50/25 border border-white rounded-[32px] p-4 sm:p-8 shadow-sm">
+        <div class="relative flex items-center justify-center bg-sky-50/25   p-4 sm:p-8 ">
           
           <div 
             class="w-full max-w-[1000px] aspect-[637/322] relative"
@@ -380,12 +380,15 @@ const formatNumber = (num: number): string => {
 }
 
 .province-path.dimmed {
-  opacity: 1;
+  opacity: 0.6;
+  filter: saturate(0.5) brightness(1.4);
 }
 
 .province-path.hovered {
   opacity: 1;
+  filter: saturate(1.3) brightness(1.02);
   stroke: #ffffff;
+  stroke-width: 2px;
 }
 
 .shadow-text {
