@@ -1,80 +1,90 @@
 <template>
   <section
-    class="web-container py-12 lg:py-20 select-none"
+    class="w-full relative bg-white py-12 lg:py-20 select-none overflow-hidden"
     @mouseenter="stopAutoSlide"
     @mouseleave="startAutoSlide"
   >
-    <div class="text-center mb-10 lg:mb-14">
-      <h2 class="D2 text-neutral-900 tracking-tight mb-3">
-        Engaging Photoshoots for Impact
-      </h2>
-      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Documenting real moments that showcase our work, people, and impact.
-      </p>
-    </div>
-
     <div
-      class="relative w-full aspect-[16/9] md:aspect-[21/10] max-h-[600px] rounded-[24px] overflow-hidden shadow-xl bg-gray-100"
-      @touchstart="handleTouchStart"
-      @touchend="handleTouchEnd"
-    >
-      <!-- Slides -->
-      <div class="relative w-full h-full">
-        <transition-group name="fade">
-          <div
-            v-for="(slide, index) in slides"
-            :key="slide.id"
-            v-show="currentIndex === index"
-            class="absolute inset-0 w-full h-full"
-          >
-            <img
-              :src="slide.image"
-              :alt="slide.alt"
-              class="w-full h-full object-cover"
-            />
-          </div>
-        </transition-group>
+      class="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#bbdef3] to-transparent blur-3xl pointer-events-none"
+    ></div>
+
+    <div class="web-container relative">
+      <!-- Header -->
+      <div class="text-center mb-10 lg:mb-14">
+        <h2 class="D2 text-neutral-900 tracking-tight mb-3">
+          Engaging Photoshoots for Impact
+        </h2>
+        <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+          Documenting real moments that showcase our work, people, and impact.
+        </p>
       </div>
 
-      <!-- Left Arrow -->
-      <button
-        @click="prevSlide(); restartAutoSlide()"
-        class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
-        aria-label="Previous Slide"
+      <!-- Slider -->
+      <div
+        class="relative w-full aspect-[16/9] md:aspect-[21/10] max-h-[600px] rounded-[24px] overflow-hidden shadow-xl bg-gray-100"
+        @touchstart="handleTouchStart"
+        @touchend="handleTouchEnd"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
+        <!-- Slides -->
+        <div class="relative w-full h-full">
+          <transition-group name="fade">
+            <div
+              v-for="(slide, index) in slides"
+              :key="slide.id"
+              v-show="currentIndex === index"
+              class="absolute inset-0 w-full h-full"
+            >
+              <img
+                :src="slide.image"
+                :alt="slide.alt"
+                class="w-full h-full object-cover"
+              />
 
-      <button
-        @click="nextSlide(); restartAutoSlide()"
-        class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
-        aria-label="Next Slide"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
+              <!-- overlays -->
+              <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black/20 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black/20 to-transparent pointer-events-none"></div>
+            </div>
+          </transition-group>
+        </div>
 
-      <!-- Progress Bar -->
-      <div class="absolute bottom-0 left-0 h-[3px] bg-[#2FA4D9] transition-all duration-100 z-10" :style="{ width: progressWidth + '%' }"></div>
-
-      <!-- Pagination Dots -->
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+        <!-- Left Arrow -->
         <button
-          v-for="(slide, index) in slides"
-          :key="slide.id"
-          @click="goToSlide(index); restartAutoSlide()"
-          class="h-2 rounded-full transition-all duration-300"
-          :class="currentIndex === index ? 'w-8 bg-[#2FA4D9]' : 'w-2 bg-white/60 hover:bg-white/90'"
-          :aria-label="`Go to slide ${index + 1}`"
-        ></button>
+          @click="prevSlide(); restartAutoSlide()"
+          class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Right Arrow -->
+        <button
+          @click="nextSlide(); restartAutoSlide()"
+          class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Progress -->
+        <div class="absolute bottom-0 left-0 h-[3px] bg-[#2FA4D9] transition-all duration-100 z-10" :style="{ width: progressWidth + '%' }"></div>
+
+        <!-- Dots -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+          <button
+            v-for="(slide, index) in slides"
+            :key="slide.id"
+            @click="goToSlide(index); restartAutoSlide()"
+            class="h-2 rounded-full transition-all duration-300"
+            :class="currentIndex === index ? 'w-8 bg-[#2FA4D9]' : 'w-2 bg-white/60 hover:bg-white/90'"
+          ></button>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 

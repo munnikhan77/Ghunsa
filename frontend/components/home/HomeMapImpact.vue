@@ -5,7 +5,7 @@
     </div>
 
     <div class="relative z-10 mx-auto px-4">
-      <div class="text-center mb-12 lg:mb-16">
+      <div class="text-center ">
         <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed ">
          Explore how our impact is distributed across Nepal. Hover over each province to view detailed figures and insights.
         </p>

@@ -23,7 +23,7 @@
           </h1>
 
           <!-- Decorative rule -->
-          <div class="w-14 h-1 rounded-full bg-gradient-to-r from-[#2FA4D9] to-[#BA3572]"></div>
+          <div class="w-14 h-1 rounded-full bg-secondary-500"></div>
 
           <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] leading-[1.85]">
             {{ project.intro }}

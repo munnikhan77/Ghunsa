@@ -28,7 +28,7 @@
           <div  
             v-for="item in contactDetails"
             :key="item.label"
-            class="flex flex-col gap-3 sm:w-1/3  py-4 rounded-b-[20px] shadow-sm"
+           class="flex flex-col gap-3 sm:w-1/3 py-4 px-2 rounded-2xl shadow-[0_6px_10px_-6px_rgba(0,0,0,0.10)]"
           >
              <img :src="item.icon" :alt="item.label" class="w-10 h-10  object-contain" />
             <div>

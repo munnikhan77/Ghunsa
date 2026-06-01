@@ -1,7 +1,16 @@
 <template>
-  <section class="web-container py-12 lg:py-20 select-none">
+  <section class="web-container relative py-12 lg:py-20 select-none bg-white overflow-hidden">
+
+    <div
+      class="absolute top-0 left-0 w-[450px] h-[450px] bg-gradient-to-br from-[#bbdef3] to-transparent blur-3xl pointer-events-none"
+    ></div>
+
+    <div
+      class="absolute bottom-0 right-0 w-[450px] h-[450px] bg-gradient-to-tl from-[#bbdef3] to-transparent blur-3xl pointer-events-none"
+    ></div>
+
     <!-- Header -->
-    <div class="text-center mb-10 lg:mb-14">
+    <div class="text-center mb-10 lg:mb-14 relative">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-natural-900 tracking-tight mb-3">
         Our Latest Blogs
       </h2>
@@ -13,7 +22,7 @@
     <!-- Cards Grid -->
     <div
       :class="[
-        'grid grid-cols-1 sm:grid-cols-2 gap-6',
+        'grid grid-cols-1 sm:grid-cols-2 gap-6 relative',
         blogs.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
       ]"
     >
@@ -23,7 +32,7 @@
         :to="`/blogs/${blog.id}`"
         class="bg-white rounded-[24px] overflow-hidden shadow-md hover:shadow-xl border border-gray-100 hover:border-gray-200 transition-all duration-500 group cursor-pointer flex flex-col hover:scale-[1.02]"
       >
-        <!-- Card Image with Zoom -->
+        <!-- Image -->
         <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
           <img 
             :src="blog.image" 
@@ -33,7 +42,7 @@
           />
         </div>
 
-        <!-- Card Body -->
+        <!-- Content -->
         <div class="p-6 flex flex-col flex-grow justify-between">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-2 group-hover:text-[#2FA4D9] transition-colors line-clamp-2">
@@ -44,7 +53,7 @@
             </p>
           </div>
 
-          <!-- View Post Button -->
+          <!-- Button -->
           <div class="flex items-center gap-1.5 text-[#2FA4D9] font-bold text-sm">
             <span>View Post</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -55,8 +64,8 @@
       </NuxtLink>
     </div>
 
-    <!-- Bottom View All Button -->
-    <div class="flex justify-center mt-12">
+    <!-- Bottom Button -->
+    <div class="flex justify-center mt-12 relative">
       <NuxtLink 
         to="/blogs" 
         class="flex items-center gap-2 px-7 py-3 border border-[#2FA4D9] hover:bg-[#2FA4D9] text-[#2FA4D9] hover:text-white font-bold rounded-full transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md group"
@@ -67,9 +76,9 @@
         </svg>
       </NuxtLink>
     </div>
+
   </section>
 </template>
-
 <script setup lang="ts">
 // Import blog image assets bundled by Vite
 import blog1 from "assets/img/blogs/Blog1.png";
