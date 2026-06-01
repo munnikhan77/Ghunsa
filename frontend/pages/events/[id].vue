@@ -50,6 +50,26 @@
           </blockquote>
         </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mt-12 max-w-[880px]">
+        <EventStatCard 
+          title="१२०+ विद्यार्थीहरू"
+          description="दिगो सिकाइ वातावरण सिर्जना गर्न प्रगतिशील शिक्षण विधि र डिजिटल प्रविधि मार्फत ८ स्थानीय शिक्षकहरूलाई तालिम प्रदान।"
+        >
+          <template #icon>
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          </template>
+        </EventStatCard>
+
+        <EventStatCard 
+          title="शिक्षकहरूको सहयोग"
+          description="दिगो सिकाइ वातावरण सिर्जना गर्न प्रगतिशील शिक्षण विधि र डिजिटल प्रविधि मार्फत ८ स्थानीय शिक्षकहरूलाई तालिम प्रदान।"
+        >
+          <template #icon>
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </template>
+        </EventStatCard>
+      </div>
+
         <!-- Local Impact -->
         <div class="mt-14 sm:mt-16 text-[#5C6A7C] text-[15px] sm:text-[16px] leading-relaxed max-w-[880px]">
           <h2 class="text-[22px] sm:text-[24px] font-bold text-gray-900 uppercase tracking-wide mb-5">स्थानीय प्रभाव</h2>
@@ -93,6 +113,7 @@ import event6 from "~/assets/img/events/event6.png";
 import event7 from "~/assets/img/events/event7.png";
 import event9 from "~/assets/img/events/event9.png";
 import image8 from "~/assets/img/events/image8.png";
+import EventStatCard from '~/components/events/EventStatCard.vue';
 
 const route = useRoute();
 const id = Number(route.params.id);
