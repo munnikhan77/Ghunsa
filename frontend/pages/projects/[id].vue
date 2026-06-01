@@ -1,28 +1,28 @@
 <template>
   <div class="bg-[#FAFAFA] min-h-screen">
     <div class="pt-10 lg:pt-16 pb-16 lg:pb-24 web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px] flex flex-col gap-16 lg:gap-24">
-      
-      <div class="w-full h-[300px] sm:h-[400px] lg:h-[480px]  overflow-hidden">
+
+      <div class="w-full h-[300px] sm:h-[400px] lg:h-[480px] overflow-hidden">
         <img :src="project.image" alt="Project Banner" class="w-full h-full object-contain" />
       </div>
 
-      <!-- Title + Quick Stats -->
+      <!-- Title + Stats -->
       <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 mt-2">
 
-        <!-- Left: Title & Intro -->
+        <!-- Left Content -->
         <div class="flex-1 flex flex-col gap-5">
-          <!-- Project badge -->
           <div class="inline-flex items-center gap-2 self-start">
-            <span class="bg-[#E8F6FD] text-[#2FA4D9] text-[12px] font-bold px-3 py-1 rounded-full tracking-wide uppercase">घुन्सा फाउन्डेसन</span>
+            <span class="bg-[#E8F6FD] text-[#2FA4D9] text-[12px] font-bold px-3 py-1 rounded-full uppercase">
+              घुन्सा फाउन्डेसन
+            </span>
             <span class="w-1.5 h-1.5 rounded-full bg-[#2FA4D9] opacity-50"></span>
             <span class="text-gray-400 text-[12px] font-medium">परियोजना</span>
           </div>
 
-          <h1 class="text-[32px] sm:text-[38px] lg:text-[46px] font-extrabold text-gray-900 leading-[1.15] tracking-tight">
+          <h1 class="text-[32px] sm:text-[38px] lg:text-[46px] font-extrabold text-gray-900 leading-[1.15]">
             {{ project.title }}
           </h1>
 
-          <!-- Decorative rule -->
           <div class="w-14 h-1 rounded-full bg-secondary-500"></div>
 
           <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] leading-[1.85]">
@@ -30,37 +30,36 @@
           </p>
         </div>
 
-        <!-- Right: Stats Card -->
+        <!-- Right Stats -->
         <div class="lg:w-[340px] shrink-0 self-start">
           <div class="bg-white rounded-[24px] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.07)] border border-gray-100">
 
-            <!-- Card Header -->
-            <div class=" px-6 py-5 flex items-center gap-3">
-              <div>
-                <p class="text-black text-[11px] font-medium uppercase tracking-wider">परियोजनाको प्रभाव</p>
-                <p class="text-black text-[15px] font-bold leading-tight">Quick Stats</p>
-              </div>
+            <div class="px-6 py-5">
+              <p class="text-black text-[11px] uppercase tracking-wider">परियोजनाको प्रभाव</p>
+              <p class="text-black text-[15px] font-bold">Quick Stats</p>
             </div>
 
-            <!-- Stats List -->
             <div class="px-6 py-4 flex flex-col divide-y divide-gray-50">
               <div
                 v-for="(stat, i) in project.stats"
                 :key="i"
-                class="flex items-center justify-between py-3.5 group"
+                class="flex items-center justify-between py-3.5"
               >
                 <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-full bg-[#E8F6FD] text-[#2FA4D9] text-[10px] font-bold flex items-center justify-center shrink-0">{{ i + 1 }}</span>
+                  <span class="w-6 h-6 rounded-full bg-[#E8F6FD] text-[#2FA4D9] text-[10px] font-bold flex items-center justify-center">
+                    {{ i + 1 }}
+                  </span>
                   <span class="text-gray-500 text-[13px] font-medium">{{ stat.label }}</span>
                 </div>
-                <span class="text-[#2FA4D9] font-extrabold text-[14px] group-hover:scale-110 transition-transform">{{ stat.value }}</span>
+                <span class="text-[#2FA4D9] font-extrabold text-[14px]">
+                  {{ stat.value }}
+                </span>
               </div>
             </div>
 
-            <!-- Quote -->
             <div class="mx-4 mb-4 bg-gradient-to-br from-[#FCECF3] to-[#fdf3f8] rounded-[16px] p-4 flex gap-3 items-start">
               <span class="text-[#BA3572] text-[28px] font-serif leading-none mt-[-4px]">"</span>
-              <p class="text-[#BA3572] text-[12.5px] font-medium leading-relaxed italic">
+              <p class="text-[#BA3572] text-[12.5px] font-medium italic">
                 {{ project.quote }}
               </p>
             </div>
@@ -69,58 +68,77 @@
         </div>
       </div>
 
+      <!-- Objectives -->
       <div class="flex flex-col items-center">
         <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Core Objectives</h2>
-        <p class="text-gray-500 text-sm sm:text-base mb-12">{{ project.objectivesSubtitle }}</p>
-        
+        <p class="text-gray-500 text-sm sm:text-base mb-12">
+          {{ project.objectivesSubtitle }}
+        </p>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-          <EventStatCard 
+          <EventStatCard
             v-for="(obj, i) in project.objectives"
             :key="i"
             :title="obj.title"
             :description="obj.description"
           >
             <template #icon>
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" v-html="obj.iconPath" />
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                v-html="obj.iconPath"
+              />
             </template>
           </EventStatCard>
         </div>
       </div>
 
+    </div>
 
+    <!-- MOMENTS -->
     <div class="w-full bg-white">
       <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px]">
-        <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">Moments of Impact</h2>
+        <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">
+          Moments of Impact
+        </h2>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <img :src="project1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-          <img :src="project2" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-          <img :src="project3" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px] sm:rounded-[24px] hover:scale-[1.02] transition-transform duration-300" />
-          
-          <img :src="project1" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-2 hover:scale-[1.02] transition-transform duration-300" />
-          <img :src="project2" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:rounded-[24px] sm:col-span-1 hover:scale-[1.02] transition-transform duration-300" />
+          <img :src="project1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
+          <img :src="project2" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
+          <img :src="project3" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
+
+          <img :src="project1" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:col-span-2" />
+          <img :src="project2" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px]" />
         </div>
       </div>
     </div>
 
-    <div class="w-full bg-gradient-to-b from-white to-[#00628C66] py-20 px-4">
+    <!-- NEXT SECTION -->
+    <div class="w-full bg-gradient-to-b from-white to-[#29719166] py-20 px-4">
       <div class="max-w-[760px] mx-auto text-center flex flex-col items-center">
-        <h2 class="text-[26px] sm:text-[32px] font-bold text-gray-900 mb-6">{{ project.nextTitle }}</h2>
-        <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] leading-relaxed mb-10">
+        <h2 class="text-[26px] sm:text-[32px] font-bold text-gray-900 mb-6">
+          {{ project.nextTitle }}
+        </h2>
+
+        <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] mb-10">
           {{ project.nextDescription }}
         </p>
-        
+
         <div class="flex flex-wrap justify-center gap-4">
           <div
             v-for="(tag, i) in project.nextTags"
             :key="i"
-            class="bg-[#BA3572] hover:bg-[#a62b63] transition-colors cursor-default text-white text-[13px] font-semibold px-5 py-2.5 rounded-full shadow-sm"
-          >{{ tag }}</div>
+            class="bg-[#BA3572] text-white text-[13px] font-semibold px-5 py-2.5 rounded-full"
+          >
+            {{ tag }}
+          </div>
         </div>
       </div>
     </div>
 
   </div>
-</div>
 </template>
 
 <script setup lang="ts">
