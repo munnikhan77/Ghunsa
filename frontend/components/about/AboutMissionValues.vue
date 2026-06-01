@@ -53,10 +53,10 @@
           <!-- Blockquote -->
           <div
             v-if="data.blockquote"
-            class="relative rounded-xl border border-[rgba(232,99,140,0.15)] bg-gradient-to-br from-[#fff5f8] to-[#fff9fb] px-6 py-5 pl-7"
+            class="relative  px-6 py-5 pl-7"
           >
             <div
-              class="absolute bottom-3 left-0 top-3 w-1"
+              class="absolute bottom-3 left-0 top-3 w-1 rounded-r bg-gradient-to-b from-[#e8638c] to-[#f4a5be]"
             ></div>
 
             <blockquote

@@ -9,7 +9,7 @@
       </p>
     </div>
 
-    <div class="relative w-full overflow-hidden py-4 mask-marquee">
+    <div class="relative w-full overflow-hidden py-4 pb-8 mask-marquee">
       <div
         ref="trackRef"
         class="marquee-track flex items-center gap-[40px]"

@@ -24,11 +24,11 @@
         </div>
 
         <!-- Contact Details Row -->
-        <div class="flex flex-col sm:flex-row justify-between gap-8 sm:gap-4 px-2">
+        <div class="flex flex-col sm:flex-row justify-between gap-8 sm:gap-4 px-2 ">
           <div  
             v-for="item in contactDetails"
             :key="item.label"
-            class="flex flex-col gap-3 sm:w-1/3"
+            class="flex flex-col gap-3 sm:w-1/3  py-4 rounded-b-[20px] shadow-sm"
           >
              <img :src="item.icon" :alt="item.label" class="w-10 h-10  object-contain" />
             <div>
