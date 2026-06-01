@@ -1,5 +1,9 @@
 <template>
   <section class="web-container py-12 lg:py-20">
+        <div
+      class="absolute top-0 left-0 w-[500px] h-[500px]   blur-3xl pointer-events-none"
+    ></div>
+
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
       <h2 class="D2 text-neutral-900 tracking-tight mb-3">
@@ -30,7 +34,8 @@
             Application Information
           </h3>
           <!-- Underline accent -->
-          <div class="w-16 h-1 bg-secondary-500 rounded mb-8"></div>
+          <div class="w-16 h-1 bg-secondary-500 rounded mb-4"></div>
+      
 
           <form @submit.prevent="handleSubmit" class="flex flex-col gap-5 flex-grow">
             <!-- Row 1: Name and Phone -->
@@ -42,7 +47,7 @@
                   type="text" 
                   placeholder="eg. John Doe"
                   required
-                  class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
@@ -67,7 +72,7 @@
                 type="text" 
                 placeholder="eg. Manager"
                 required
-                class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                 class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
               />
             </div>
 
@@ -80,7 +85,7 @@
                   type="text" 
                   placeholder="eg. Kathmandu"
                   required
-                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
@@ -90,7 +95,7 @@
                   type="text" 
                   placeholder="eg. Kathmandu Municipality"
                   required
-                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
             </div>
@@ -99,13 +104,24 @@
             <div class="flex flex-col gap-1.5 relative">
               <label class="text-sm font-semibold text-gray-700">Visit Date</label>
               <div class="relative w-full">
-                <input 
+                <input
                   v-model="form.date"
-                  type="datetime-local" 
+                  type="datetime-local"
                   required
-                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
+            </div>
+
+            <!-- Row 5: Description -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-semibold text-gray-700">Description <span class="text-gray-400 font-normal">(optional)</span></label>
+              <textarea
+                v-model="form.description"
+                placeholder="Message..."
+                rows="3"
+                class="w-full bg-white border-none rounded-[20px] px-5 py-6 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all resize-none"
+              />
             </div>
 
             <!-- Submit Button -->
@@ -157,7 +173,8 @@ const form = reactive({
   organization: '',
   district: '',
   municipality: '',
-  date: ''
+  date: '',
+  description: ''
 });
 
 const submitting = ref(false);
@@ -182,6 +199,7 @@ const resetForm = () => {
   form.district = '';
   form.municipality = '';
   form.date = '';
+  form.description = '';
   submitted.value = false;
 };
 </script>

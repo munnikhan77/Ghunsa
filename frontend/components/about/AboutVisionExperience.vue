@@ -1,17 +1,27 @@
 <template>
-  <section id="about-vision-experience" class="web-container py-16 lg:py-24 select-none">
-    <div v-if="data.headerTitle" class="text-center mb-12 lg:mb-16">
+  <section
+    id="about-vision-experience"
+    class="web-container relative bg-white py-16 lg:py-24 select-none overflow-hidden"
+  >
+    <div
+      class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-tl from-[#bbdef3] to-transparent blur-3xl pointer-events-none"
+    ></div>
+
+    <!-- Header -->
+    <div v-if="data.headerTitle" class="text-center mb-12 lg:mb-16 relative">
       <h2 class="D2 text-natural-900 tracking-tight mb-3">
         {{ data.headerTitle }}
       </h2>
-      <p class="P1 text-gray-500  max-w-2xl mx-auto leading-relaxed">
+      <p class="P1 text-gray-500 max-w-2xl mx-auto leading-relaxed">
         {{ data.headerSubtitle }}
       </p>
     </div>
 
+    <!-- Main Card -->
     <div
-      class="grid grid-cols-1 lg:grid-cols-[34%_66%] gap-0 rounded-[32px] overflow-hidden bg-white border border-gray-50 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.06),0_0_40px_rgba(47,164,217,0.025)]"
+      class="relative grid grid-cols-1 lg:grid-cols-[34%_66%] gap-0 rounded-[32px] overflow-hidden bg-white border border-gray-50 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.06),0_0_40px_rgba(47,164,217,0.025)]"
     >
+      <!-- Image -->
       <div class="relative w-full h-[320px] sm:h-[400px] lg:h-[500px] min-h-[400px]">
         <img
           :src="data.imageSrc"
@@ -21,7 +31,9 @@
         />
       </div>
 
+      <!-- Content -->
       <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16 bg-white">
+        <!-- Quote icon -->
         <div class="mb-4 text-secondary-500">
           <svg
             width="36"
@@ -36,14 +48,19 @@
           </svg>
         </div>
 
+        <!-- Title -->
         <h2 class="D2 text-natural-900 leading-tight mb-5 tracking-tight">
           {{ data.sectionTitle }}
         </h2>
 
-        <p class="text-sm sm:text-[15px] lg:text-[16px] text-[#4B5563] leading-relaxed mb-6 font-normal whitespace-pre-line">
+        <!-- Quote -->
+        <p
+          class="text-sm sm:text-[15px] lg:text-[16px] text-[#4B5563] leading-relaxed mb-6 font-normal whitespace-pre-line"
+        >
           {{ data.quoteText }}
         </p>
 
+        <!-- Founder -->
         <div class="mt-2">
           <NuxtLink
             v-if="data.founderLink"
@@ -52,10 +69,12 @@
           >
             {{ data.founderName }}
           </NuxtLink>
+
           <p v-else class="text-lg sm:text-[19px] text-[#2FA4D9] font-bold">
             {{ data.founderName }}
           </p>
-          <p class="P1 text-neutral-500  mt-1">
+
+          <p class="P1 text-neutral-500 mt-1">
             {{ data.founderTitle }}
           </p>
         </div>

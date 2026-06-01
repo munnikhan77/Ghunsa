@@ -21,7 +21,7 @@
       </p>
 
       <div
-        class="mt-auto flex items-center gap-1.5 B3 text-[#2FA4D9] cursor-pointer hover:text-[#258ab8] transition-colors w-fit"
+        class="mt-auto flex items-center gap-1.5 B3 text-primary cursor-pointer hover:text-[#258ab8] transition-colors w-fit"
       >
         Read More...
 

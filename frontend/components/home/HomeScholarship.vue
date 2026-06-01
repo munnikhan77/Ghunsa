@@ -94,29 +94,32 @@
             <div class="w-16 h-1 bg-secondary-500 rounded mb-8" />
 
             <form class="flex flex-col gap-5 flex-grow" @submit.prevent="handleSubmit">
-              
-              <!-- Full Name Field -->
-              <div class="flex flex-col gap-1.5">
-                <label class="P3-M text-gray-700">Full Name</label>
-                <input 
-                  v-model="form.name"
-                  type="text" 
-                  placeholder="eg. John Doe"
-                  required
-                   class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
-                >
-              </div>
 
-              <!-- Contact Number Field -->
-              <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-gray-700">Contact Number</label>
-                <input 
-                  v-model="form.phone"
-                  type="tel" 
-                  placeholder="98XXXXXXXX"
-                  required
-                  class="w-full bg-white border border-gray-200 rounded-[14px] px-4 py-3 text-sm text-gray-800 focus:outlw-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
-                >
+              <!-- Full Name + Contact Number (side by side) -->
+              <div class="flex flex-col sm:flex-row gap-4">
+                <!-- Full Name -->
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <label class="P3-M text-gray-700">Full Name</label>
+                  <input
+                    v-model="form.name"
+                    type="text"
+                    placeholder="eg. John Doe"
+                    required
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                  >
+                </div>
+
+                <!-- Contact Number -->
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <label class="text-sm font-semibold text-gray-700">Contact Number</label>
+                  <input
+                    v-model="form.phone"
+                    type="tel"
+                    placeholder="98XXXXXXXX"
+                    required
+                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
+                  >
+                </div>
               </div>
 
               <!-- Scholarship Program Select Dropdown -->
@@ -126,7 +129,7 @@
                   <select 
                     v-model="form.program"
                     required
-                    class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
+                    class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
                   >
                     <option value="" disabled selected class="text-gray-400">Choose scholarship program</option>
                     <option 
@@ -144,6 +147,32 @@
                     </svg>
                   </div>
                 </div>
+              </div>
+
+              <!-- Program Description (shows when a program is selected) -->
+              <transition name="fade-down">
+                <div
+                  v-if="form.program && programDescriptions[form.program]"
+                  class="bg-[#E8F6FD] border border-[#2FA4D9]/20 rounded-[16px] px-5 py-4 flex gap-3 items-start"
+                >
+                  <svg class="w-4 h-4 text-[#2FA4D9] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <p class="text-[#1A6F99] text-[13px] leading-relaxed">
+                    {{ programDescriptions[form.program] }}
+                  </p>
+                </div>
+              </transition>
+
+              <!-- Description -->
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-semibold text-gray-700">Description <span class="text-gray-400 font-normal">(optional)</span></label>
+                <textarea
+                  v-model="form.description"
+                  placeholder="Message..."
+                  rows="3"
+                  class="w-full bg-white border-none rounded-[20px] px-5 py-7 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all resize-none"
+                />
               </div>
 
               <!-- Submit Button -->
@@ -217,8 +246,17 @@ const { Toast } = useCustomToast();
 const form = reactive({
   name: '',
   phone: '',
-  program: ''
+  program: '',
+  description: ''
 });
+
+const programDescriptions: Record<string, string> = {
+  'Primary School Scholarship': 'Provides financial support and learning materials to primary school students from low-income families to ensure uninterrupted education.',
+  'Higher Secondary Support': 'Assists students transitioning to +2 level by covering tuition fees, stationery, and other educational expenses.',
+  'Girls Empowerment Program': 'A dedicated scholarship encouraging girls to pursue education by removing financial barriers and providing mentorship support.',
+  'Technical & Vocational Education Grant': 'Skill-based grants for students pursuing vocational and technical education to build practical careers.',
+  'Mountain Community Literacy Scheme': 'A special initiative focused on bringing quality education to remote mountain communities across Nepal.',
+};
 
 const submitted = ref(false);
 
@@ -250,7 +288,8 @@ const handleSubmit = async () => {
     const response = await scholarshipStore.submitApplication({
       name: form.name.trim(),
       phone: form.phone.trim(),
-      program: form.program
+      program: form.program,
+      description: form.description.trim()
     });
 
     if (response) {
@@ -267,6 +306,7 @@ const resetForm = () => {
   form.name = '';
   form.phone = '';
   form.program = '';
+  form.description = '';
   submitted.value = false;
 };
 </script>
@@ -288,6 +328,17 @@ const resetForm = () => {
 
 .animate-scaleUp {
   animation: scaleUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Fade-down transition for program description */
+.fade-down-enter-active,
+.fade-down-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.fade-down-enter-from,
+.fade-down-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 /* Dropdown styling adjustments for Safari and browser compliance */

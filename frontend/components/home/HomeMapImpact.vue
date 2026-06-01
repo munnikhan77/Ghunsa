@@ -5,14 +5,14 @@
     </div>
 
     <div class="relative z-10 mx-auto px-4">
-      <div class="text-center mb-12 lg:mb-16">
-        <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed">
+      <div class="text-center ">
+        <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed ">
          Explore how our impact is distributed across Nepal. Hover over each province to view detailed figures and insights.
         </p>
       </div>
 
       <div class=" items-center">
-        <div class="relative flex items-center justify-center bg-sky-50/25 border border-white rounded-[32px] p-4 sm:p-8 shadow-sm">
+        <div class="relative flex items-center justify-center bg-sky-50/25   p-4 sm:p-8 ">
           
           <div 
             class="w-full max-w-[1000px] aspect-[637/322] relative"
@@ -135,44 +135,49 @@
             <transition name="card-fade">
               <div 
                 v-if="activePanelProvince" 
-                class="absolute z-20 pointer-events-none bg-white/95 backdrop-blur-md rounded-2xl p-5 w-[280px] shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-gray-100 hidden lg:block transition-all duration-300"
+                class="absolute z-20 pointer-events-none bg-white rounded-lg px-4 py-3 w-[230px] shadow-[0_4px_20px_rgba(0,0,0,0.12)] border border-gray-200 hidden lg:block"
                 :style="tooltipStyle"
               >
-                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
-                  <div class="flex items-center gap-2">
+                <!-- Header: dot + name LEFT | districts count RIGHT -->
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-1.5">
                     <span 
-                      class="w-3.5 h-3.5 rounded-full inline-block border-2 border-white shadow-sm"
+                      class="w-3 h-3 rounded-full flex-shrink-0"
                       :style="{ backgroundColor: provinceColors[activePanelProvince] }"
                     />
-                    <h4 class="font-bold text-gray-800 text-sm sm:text-base leading-none">
+                    <p class="font-bold text-gray-800 text-[13px] leading-none">
                       {{ provinceData[activePanelProvince].name }}
-                    </h4>
+                    </p>
                   </div>
-                  <span class="text-[11px] text-gray-400 font-extrabold uppercase bg-gray-50 px-2 py-0.5 rounded">
+                  <span class="text-[10px] text-gray-400 font-semi-bold whitespace-nowrap ml-2">
                     {{ provinceData[activePanelProvince].districts.length }} districts
                   </span>
                 </div>
 
-                <div class="overflow-hidden">
-                  <div class="flex bg-gray-50 rounded-lg px-3 py-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                <!-- Table -->
+                <div>
+                  <!-- Column headers -->
+                  <div class="flex text-[10px] font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-100 pb-1">
                     <span class="flex-grow">District</span>
-                    <span class="w-16 text-right">Students</span>
+                    <span class="w-14 text-right">Students</span>
                   </div>
 
-                  <div class="flex flex-col gap-1.5 max-h-[180px] overflow-y-auto pr-0.5">
+                  <!-- District rows -->
+                  <div class="flex flex-col max-h-[200px] overflow-y-auto">
                     <div 
                       v-for="dist in provinceData[activePanelProvince].districts" 
                       :key="dist.name"
-                      class="flex px-3 py-0.5 text-xs border-b border-dashed border-gray-50 last:border-0"
+                      class="flex py-[5px] text-xs border-b border-gray-100 last:border-0"
                     >
-                      <span class="flex-grow font-medium text-gray-600">{{ dist.name }}</span>
-                      <span class="w-16 text-right font-bold text-gray-800 tabular-nums">{{ formatNumber(dist.students) }}</span>
+                      <span class="flex-grow text-gray-600">{{ dist.name }}</span>
+                      <span class="w-14 text-right font-semibold text-gray-800 tabular-nums">{{ formatNumber(dist.students) }}</span>
                     </div>
                   </div>
 
-                  <div class="flex border-t border-gray-100 pt-2.5 mt-2.5 px-3">
+                  <!-- Total -->
+                  <div class="flex border-t border-gray-200 pt-2 mt-1">
                     <span class="flex-grow font-bold text-xs text-gray-800">Total</span>
-                    <span class="w-16 text-right font-extrabold text-xs text-gray-900 tabular-nums">
+                    <span class="w-14 text-right font-extrabold text-xs text-gray-900 tabular-nums">
                       {{ formatNumber(provinceData[activePanelProvince].total) }}
                     </span>
                   </div>
@@ -380,12 +385,15 @@ const formatNumber = (num: number): string => {
 }
 
 .province-path.dimmed {
-  opacity: 1;
+  opacity: 0.6;
+  filter: saturate(0.5) brightness(1.4);
 }
 
 .province-path.hovered {
   opacity: 1;
+  filter: saturate(1.3) brightness(1.02) drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.35));
   stroke: #ffffff;
+  stroke-width: 2px;
 }
 
 .shadow-text {

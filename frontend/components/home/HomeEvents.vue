@@ -10,9 +10,12 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div  :class="[
+        'grid grid-cols-1 sm:grid-cols-2 gap-6',
+        events.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
+      ]">
       <NuxtLink 
-        v-for="event in events" 
+        v-for="event in events.slice(0, 4)" 
         :key="event.id"
         :to="`/events/${event.id}`"
         class="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group cursor-pointer border border-gray-100 hover:scale-[1.02] block"
@@ -20,29 +23,27 @@
         <!-- Background Image with Zoom Hover -->
         <div class="absolute inset-0 w-full h-full overflow-hidden">
           <img 
-            :src="eventSeminarImage" 
+            :src="event.image" 
             :alt="event.title"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <!-- Dark Overlay Gradient -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
         </div>
 
         <!-- Top Right Date Badge -->
-        <div class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-white/95">
+        <div class="absolute top-4 right-4 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-[#454F5D]">
           {{ event.date }}
         </div>
 
-        <!-- Bottom Content -->
-        <div class="absolute bottom-6 left-5 right-5 flex flex-col items-center text-center">
+        <!-- Faded Bottom Gradient + Content (matches EventCard) -->
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0A2233] via-[#0A2233]/70 to-transparent flex flex-col justify-end items-center text-center pb-6 px-5">
           <!-- Title -->
-          <h3 class="text-lg font-bold text-white mb-4 line-clamp-1 group-hover:text-[#2FA4D9] transition-colors">
+          <h3 class="text-lg font-bold text-white mb-4 line-clamp-2 leading-snug group-hover:text-[#4FC3F7] transition-colors">
             {{ event.title }}
           </h3>
 
           <!-- Styled CTA Button -->
           <span 
-            class="w-full py-2.5 px-4 rounded-full border border-white/20 bg-white/5 group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-white transition-all duration-300 shadow-sm group-hover:shadow-md inline-block text-center"
+            class="w-[85%] py-2.5 px-4 rounded-full border border-[#4FC3F7]/40 bg-transparent group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-[#4FC3F7] group-hover:text-white transition-all duration-300 inline-block text-center"
           >
             {{ event.buttonText }}
           </span>
@@ -67,7 +68,9 @@
 </template>
 
 <script setup lang="ts">
-import eventSeminarImage from "@/assets/img/event_seminar.png";
+import event1 from '@/assets/img/events/event1.png';
+import event2 from '@/assets/img/events/event2.png';
+import event3 from '@/assets/img/events/event3.png';
 
 interface EventItem {
   id: number;
@@ -75,36 +78,42 @@ interface EventItem {
   date: string;
   buttonText: string;
   description: string;
+  image : string;
 }
 
 const events: EventItem[] = [
   {
     id: 1,
-    title: "Community Health Camp",
-    date: "March 5, 2026",
-    buttonText: "Donate Now",
-    description: "Ghunsa Foundation is organizing a Community Health Camp in remote villages. We will provide free general medical checkups, distribute essential health and hygiene kits, and host educational sessions on sanitation and children's health."
+    title: "स्वास्थ्य शिविर सम्पन्न",
+    date: "२०८२",
+    image: event1,
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा उत्तीर्ण विद्यार्थीहरूका लागि एक विशेष स्वास्थ्य जागरण शिविरको आयोजना गर्यो। यस कार्यक्रमको मुख्य उद्देश्य विद्यार्थीहरूमा प्राथमिक स्वास्थ्य सेवाप्रति चेतना जगाउनु र स्वस्थ जीवनशैली अपनाउन प्रोत्साहित गर्नु थियो।"
   },
   {
     id: 2,
-    title: "Student Career Guidance",
-    date: "March 5, 2026",
-    buttonText: "Join Now",
-    description: "Empowering young minds to navigate their academic and career journeys. This workshop brings corporate leaders and educators to share insights on modern opportunities, scholarship paths, and leadership skill mappings."
+    image: event2,
+    title: "Career Counselling सम्पन्न",
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा दिएका विद्यार्थीहरूको भविष्य निर्माणमा सहयोग पुर्याउने उद्देश्यले विशेष क्यारियर परामर्श सत्रको आयोजना गर्यो। यस सत्रमा विद्यार्थीहरूलाई आफ्नो रुचि र लक्ष्यका आधारमा सही विषय छनोट गर्न कसरी निर्णय लिने भन्ने बारेमा व्यावहारिक मार्गदर्शन प्रदान गरियो।"
   },
   {
     id: 3,
-    title: "Teacher Capacity Building",
-    date: "March 5, 2026",
-    buttonText: "Ride for the cause",
-    description: "A comprehensive teacher training workshop. Focused on introducing interactive multimedia lessons, understanding student psychology, and implementing modern STEM activities in rural community schools."
+    title: "SEE 2082 ब्याचसँगको भेटघाट",
+    image: event3,
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"
   },
-  {
-    id: 4,
-    title: "Education for All Campaign",
-    date: "March 5, 2026",
-    buttonText: "Make an impact",
-    description: "A major outreach campaign aimed at providing high-quality books, learning tablets, uniforms, and stationary packages to school children living in the most underprivileged and marginalized regions."
-  }
+    {
+    id: 3,
+    title: "SEE 2082 ब्याचसँगको भेटघाट",
+    image: event3,
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"
+  },
+  
 ];
 </script>

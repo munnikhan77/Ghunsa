@@ -49,14 +49,14 @@
       </div>
     </div>
 
-    <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
+    <!-- <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
       <NuxtLink
         to="/donate"
         class="px-10 py-3.5 bg-primary-500 hover:bg-[#258ab8] text-white text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
       >
         Donate Now
       </NuxtLink>
-    </div>
+    </div> -->
 
     <div
       class="absolute top-0 bottom-0 z-30 w-[1.5px] bg-white pointer-events-none"
@@ -92,8 +92,8 @@ const sliderContainer = ref<HTMLElement | null>(null);
 const sliderPos = ref(0);
 const targetPos = ref(0);
 
-const handleY = ref(18);
-const targetY = ref(18);
+const handleY = ref(92);
+const targetY = ref(92);
 
 const isDragging = ref(false);
 const introComplete = ref(false);
@@ -128,9 +128,10 @@ const updateSmoothly = () => {
   }
 };
 
-const setTargetPosition = (percentageX: number, percentageY: number) => {
+const setTargetPosition = (percentageX: number, _percentageY?: number) => {
   targetPos.value = Math.max(0.5, Math.min(100, percentageX));
-  targetY.value = Math.max(5, Math.min(95, percentageY));
+  // Y is always fixed at the bottom
+  targetY.value = 92;
 
   if (!animationFrameId) {
     animationFrameId = requestAnimationFrame(updateSmoothly);
@@ -152,9 +153,8 @@ const updateDragPosition = (e: MouseEvent | TouchEvent) => {
   const offsetY = clientY - rect.top;
 
   const percentageX = (offsetX / rect.width) * 100;
-  const percentageY = (offsetY / rect.height) * 100;
 
-  setTargetPosition(percentageX, percentageY);
+  setTargetPosition(percentageX);
 };
 
 const startDragging = (e: MouseEvent | TouchEvent) => {
@@ -208,7 +208,7 @@ onMounted(() => {
   window.addEventListener("keydown", handleKeyDown);
 
   introTimerId = setTimeout(() => {
-    setTargetPosition(50, 50);
+    setTargetPosition(50);
 
     introTimerId = setTimeout(() => {
       introComplete.value = true;
