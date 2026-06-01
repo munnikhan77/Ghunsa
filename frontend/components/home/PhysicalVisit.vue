@@ -1,7 +1,7 @@
 <template>
   <section class="web-container py-12 lg:py-20">
         <div
-      class="absolute top-0 left-0 w-[500px] h-[500px] bg-gradient-to-br from-[#bbdef3] to-transparent blur-3xl pointer-events-none"
+      class="absolute top-0 left-0 w-[500px] h-[500px]   blur-3xl pointer-events-none"
     ></div>
 
     <!-- Header -->
