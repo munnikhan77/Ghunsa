@@ -6,7 +6,7 @@
 
     <div class="relative z-10 mx-auto px-4">
       <div class="text-center mb-12 lg:mb-16">
-        <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed">
+        <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed ">
          Explore how our impact is distributed across Nepal. Hover over each province to view detailed figures and insights.
         </p>
       </div>
@@ -144,13 +144,18 @@
                       class="w-3.5 h-3.5 rounded-full inline-block border-2 border-white shadow-sm"
                       :style="{ backgroundColor: provinceColors[activePanelProvince] }"
                     />
-                    <h4 class="font-bold text-gray-800 text-sm sm:text-base leading-none">
-                      {{ provinceData[activePanelProvince].name }}
-                    </h4>
+                  
                   </div>
-                  <span class="text-[11px] text-gray-400 font-extrabold uppercase bg-gray-50 px-2 py-0.5 rounded">
+                  <div class="flex">
+
+                    <p class="font-bold text-gray-800 text-sm sm:text-base leading-none">
+                      {{ provinceData[activePanelProvince].name }}
+                    </p>
+                  <span class="text-[10px] text-gray-400 font-extrabold uppercase  px-2 py-0.5 rounded">
                     {{ provinceData[activePanelProvince].districts.length }} districts
                   </span>
+                  </div>
+
                 </div>
 
                 <div class="overflow-hidden">

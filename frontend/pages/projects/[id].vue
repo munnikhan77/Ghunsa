@@ -2,8 +2,8 @@
   <div class="bg-[#FAFAFA] min-h-screen">
     <div class="pt-10 lg:pt-16 pb-16 lg:pb-24 web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px] flex flex-col gap-16 lg:gap-24">
       
-      <div class="w-full h-[300px] sm:h-[400px] lg:h-[480px] rounded-[24px] lg:rounded-[32px] overflow-hidden shadow-sm">
-        <img :src="project.image" alt="Project Banner" class="w-full h-full object-cover" />
+      <div class="w-full h-[300px] sm:h-[400px] lg:h-[480px]  overflow-hidden">
+        <img :src="project.image" alt="Project Banner" class="w-full h-full object-contain" />
       </div>
 
       <!-- Title + Quick Stats -->
@@ -93,7 +93,7 @@
       </div>
 
 
-    <div class="w-full bg-white py-16 lg:py-24">
+    <div class="w-full bg-white">
       <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px]">
         <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">Moments of Impact</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">

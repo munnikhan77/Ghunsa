@@ -15,7 +15,7 @@
         events.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
       ]">
       <NuxtLink 
-        v-for="event in events" 
+        v-for="event in events.slice(0, 4)" 
         :key="event.id"
         :to="`/events/${event.id}`"
         class="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group cursor-pointer border border-gray-100 hover:scale-[1.02] block"
@@ -105,6 +105,15 @@ const events: EventItem[] = [
     date: "२०८२",
     buttonText: "थप जान्नुहोस्",
     description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"
-  }
+  },
+    {
+    id: 3,
+    title: "SEE 2082 ब्याचसँगको भेटघाट",
+    image: event3,
+    date: "२०८२",
+    buttonText: "थप जान्नुहोस्",
+    description: "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।"
+  },
+  
 ];
 </script>

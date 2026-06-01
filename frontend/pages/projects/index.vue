@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FAFAFA] min-h-screen pt-12 lg:pt-20">
+  <div class="bg-[#FAFAFA]  pt-12 lg:pt-20">
     <!-- Header -->
     <div class="text-center">
       <h1 class="D2 text-neutral-800 mb-3">Our Projects</h1>
@@ -10,7 +10,7 @@
     <div class="web-container mx-auto">
       <div
         v-if="displayedProjects.length"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         id="projects-list"
       >
         <NuxtLink
@@ -74,6 +74,7 @@ const projects = [
     description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
     buttonLabel: 'थप जान्नुहोस्'
   },
+
 ];
 
 const totalPages = computed(() => Math.ceil(projects.length / itemsPerPage));
