@@ -57,6 +57,14 @@
         Donate Now
       </NuxtLink>
     </div> -->
+     <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
+      <NuxtLink
+        to="/about"
+        class="px-10 py-3.5 bg-primary-500 hover:bg-[#258ab8] text-white text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
+      >
+       Know more
+      </NuxtLink>
+    </div>
 
     <div
       class="absolute top-0 bottom-0 z-30 w-[1.5px] bg-white pointer-events-none"
@@ -84,8 +92,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-import heroBefore from "assets/img/home/hero_before.png";
-import heroAfter from "assets/img/home/hero-after.png";
+import heroBefore from "assets/img/home/before.png";
+import heroAfter from "assets/img/home/before.png";
 
 const sliderContainer = ref<HTMLElement | null>(null);
 

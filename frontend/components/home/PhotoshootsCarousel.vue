@@ -1,6 +1,6 @@
 <template>
   <section
-    class="w-full relative bg-white py-12 lg:py-20 select-none overflow-hidden"
+    class="w-full relative bg-white  select-none overflow-hidden"
     @mouseenter="stopAutoSlide"
     @mouseleave="startAutoSlide"
   >
@@ -113,7 +113,7 @@ const goToSlide = (index: number) => {
   currentIndex.value = index
 }
 
-const AUTO_SLIDE_DELAY = 3000
+const AUTO_SLIDE_DELAY = 2000
 const PROGRESS_TICK = 50
 
 let autoSlide: ReturnType<typeof setInterval> | null = null

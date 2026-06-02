@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FAFAFA] min-h-screen py-10 lg:py-16">
+  <div class="bg-[#FAFAFA] min-h-screen ">
     <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px]">
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 lg:gap-12 items-start">
         
@@ -49,8 +49,8 @@
           </div>
 
           <!-- Contact Form -->
-          <ContactForm heading="Send A Message" submitLabel="Send Message" :fields="formFields"
-            @submit="onFormSubmit" />
+          <!-- <ContactForm heading="Send A Message" submitLabel="Send Message" :fields="formFields"
+            @submit="onFormSubmit" /> -->
           
         </div>
 

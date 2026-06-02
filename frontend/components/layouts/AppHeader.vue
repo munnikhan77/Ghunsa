@@ -22,7 +22,7 @@
         </div>
       </NuxtLink>
 
-      <div class="hidden md:flex flex-1 max-w-[450px] mx-6 relative">
+      <!-- <div class="hidden md:flex flex-1 max-w-[450px] mx-6 relative">
         <span class="absolute inset-y-0 left-0 flex items-center pl-4">
           <svg
             class="w-5 h-5 text-gray-400"
@@ -43,11 +43,11 @@
           placeholder="Search here"
           class="P2 w-full bg-white  rounded-full py-2.5 pl-11 pr-4 focus:outline-none"
         />
-      </div>
+      </div> -->
 
       <div class="flex items-center gap-4 sm:gap-6 flex-shrink-0">
         <!--  -->
-        <div
+        <!-- <div
           class="hidden sm:flex items-center gap-1.5 text-gray-500 cursor-pointer P2-SB"
         >
           <svg
@@ -64,7 +64,7 @@
             />
           </svg>
           <span>English</span>
-        </div>
+        </div> -->
 
         <!-- <NuxtLink to="/donate">
           <button
@@ -73,6 +73,13 @@
             Donate
           </button>
         </NuxtLink> -->
+          <NuxtLink to="/contact">
+          <button
+            class="bg-primary-500 hover:bg-[#258ab8] text-white px-6 sm:px-8 py-2.5 rounded-full P2-SB transition-all"
+          >
+            Contact us
+          </button>
+        </NuxtLink>
 
         <button
           class="md:hidden text-gray-600"
@@ -173,7 +180,7 @@ const navLinks = [
   { label: "Events", to: "/events" },
   { label: "Blogs", to: "/blogs" },
   { label: "Projects", to: "/projects" },
-  { label: "Contact Us", to: "/contact" },
+  // { label: "Contact Us", to: "/contact" },
 ];
 
 import facebookIcon from '~/assets/svgs/modulesIcon/facebook.svg'

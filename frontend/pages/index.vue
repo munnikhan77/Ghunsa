@@ -13,13 +13,13 @@
     
     <SuccessStories />
     
-    <HomeScholarship />
+    <!-- <HomeScholarship /> -->
 
     <HomeEvents />
 
     <PhotoshootsCarousel />
 
-    <AboutGlobalPartnersSection />
+    <!-- <AboutGlobalPartnersSection /> -->
     
     <PhysicalVisit />
   </div>

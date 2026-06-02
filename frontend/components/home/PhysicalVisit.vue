@@ -26,7 +26,7 @@
       </div>
 
       <!-- Right: Form Card -->
-      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10 shadow-sm border border-white flex flex-col justify-center min-h-[500px]">
+      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10   flex flex-col justify-center min-h-[500px]">
         
         <!-- Form View -->
         <div v-if="!submitted" class="flex flex-col h-full">
