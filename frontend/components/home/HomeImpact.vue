@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionRef" class="impact-section py-16 lg:py-24 select-none relative overflow-hidden">
+  <section ref="sectionRef" class="impact-section py-16 lg:py-34  select-none relative overflow-hidden">
     <!-- Background Image -->
     <img
       :src="bgImage"
@@ -50,9 +50,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import bgImage from '@/assets/img/home/image1.png';
-import englishMediumImage from '@/assets/img/image2.png';
+import englishMediumImage from '@/assets/img/englishMedium.png';
 import enrolledStudentsImage from '@/assets/img/image.png';
-import nepaliMediumImage from '@/assets/img/image1.png';
+import nepaliMediumImage from '@/assets/img/NepaliMedium.png';
 
 
 // --- Stats Data ---

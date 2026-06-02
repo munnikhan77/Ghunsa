@@ -31,6 +31,7 @@
                   :class="getProvinceClass('province07')"
                   :style="{ fill: provinceColors['province07'], strokeWidth: activePanelProvince === 'province07' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province07'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province07')"
                 />
                 <!-- Karnali -->
@@ -40,6 +41,7 @@
                   :class="getProvinceClass('province06')"
                   :style="{ fill: provinceColors['province06'], strokeWidth: activePanelProvince === 'province06' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province06'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province06')"
                 />
                 <!-- Lumbini -->
@@ -49,6 +51,7 @@
                   :class="getProvinceClass('province05')"
                   :style="{ fill: provinceColors['province05'], strokeWidth: activePanelProvince === 'province05' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province05'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province05')"
                 />
                 <!-- Gandaki -->
@@ -58,6 +61,7 @@
                   :class="getProvinceClass('province04')"
                   :style="{ fill: provinceColors['province04'], strokeWidth: activePanelProvince === 'province04' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province04'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province04')"
                 />
                 <!-- Bagmati -->
@@ -67,6 +71,7 @@
                   :class="getProvinceClass('province03')"
                   :style="{ fill: provinceColors['province03'], strokeWidth: activePanelProvince === 'province03' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province03'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province03')"
                 />
                 <!-- Madhesh -->
@@ -76,6 +81,7 @@
                   :class="getProvinceClass('province02')"
                   :style="{ fill: provinceColors['province02'], strokeWidth: activePanelProvince === 'province02' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province02'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province02')"
                 />
                 <!-- Koshi -->
@@ -85,6 +91,7 @@
                   :class="getProvinceClass('province01')"
                   :style="{ fill: provinceColors['province01'], strokeWidth: activePanelProvince === 'province01' ? '2.5px' : '1px' }"
                   @mouseenter="hoveredProvince = 'province01'"
+                  @mouseleave="hoveredProvince = null"
                   @click="toggleProvince('province01')"
                 />
               </g>
@@ -130,8 +137,8 @@
 
             <transition name="card-fade">
               <div 
-                v-if="activePanelProvince" 
-                class="absolute z-20 pointer-events-none bg-white rounded-lg px-4 py-3 w-[230px] shadow-[0_4px_20px_rgba(0,0,0,0.12)] border border-gray-200 hidden lg:block"
+                v-if="hoveredProvince" 
+                class="absolute z-[999] pointer-events-none bg-white rounded-lg px-4 py-3 w-[230px] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-gray-200 hidden lg:block"
                 :style="tooltipStyle"
               >
                 <!-- Header: dot + name LEFT | districts count RIGHT -->
@@ -203,8 +210,22 @@ const mouseY = ref(0);
 const handleMouseMove = (e: MouseEvent) => {
   if (!mapContainerRef.value) return;
   const rect = mapContainerRef.value.getBoundingClientRect();
-  mouseX.value = e.clientX - rect.left;
-  mouseY.value = e.clientY - rect.top;
+  
+  let x = e.clientX - rect.left + 15;
+  let y = e.clientY - rect.top + 15;
+
+  if (typeof window !== 'undefined') {
+    // Tooltip boundary protection to prevent overflow relative to viewport
+    if (e.clientX + 250 > window.innerWidth) {
+      x = e.clientX - rect.left - 245; // move to left of cursor
+    }
+    if (e.clientY + 280 > window.innerHeight) {
+      y = e.clientY - rect.top - 265; // move above cursor
+    }
+  }
+
+  mouseX.value = x;
+  mouseY.value = y;
 };
 
 const handleMouseLeaveMap = () => {
@@ -327,26 +348,15 @@ const provinceData: Record<string, { name: string; shortName: string; total: num
   }
 };
 
-const tooltipPositions: Record<string, { left: string; top: string; }> = {
-  province07: { left: '10.9%', top: '25.8%' },
-  province06: { left: '28.3%', top: '29.7%' },
-  province05: { left: '30.8%', top: '55.1%' },
-  province04: { left: '49.1%', top: '51.6%' },
-  province03: { left: '63.9%', top: '69.0%' },
-  province02: { left: '52%', top: '36%' },
-  province01: { left: '70%', top: '50%' },
-};
-
 const activePanelProvince = computed<string | null>(() => {
   return hoveredProvince.value || selectedProvince.value;
 });
 
 const tooltipStyle = computed(() => {
   if (!activePanelProvince.value) return {};
-  const pos = tooltipPositions[activePanelProvince.value];
   return {
-    left: pos.left,
-    top: pos.top
+    left: `${mouseX.value}px`,
+    top: `${mouseY.value}px`
   };
 });
 

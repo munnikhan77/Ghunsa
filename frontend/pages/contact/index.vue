@@ -111,7 +111,7 @@ import call from 'assets/svgs/phone.png'
 const contactDetails = [
   {
     label: 'Location',
-    value: 'Kathmandu, Nepal',
+    value: 'Putalisadak, Kathmandu',
     icon: location,
   },
   {
