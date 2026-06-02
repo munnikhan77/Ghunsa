@@ -1,21 +1,17 @@
 <template>
- <section class="relative bg-gradient-to-b from-[#FBFCFE] to-white select-none">
-  <div class="absolute inset-0 overflow-hidden opacity-5 pointer-events-none mix-blend-overlay">
-      <div class="w-full h-full bg-[url('~/assets/img/home/HomeBg.png')] bg-cover bg-center" />
-    </div>
-
+  <section class="relative w-full  bg-[url('~/assets/img/home/mapBg.png')] bg-[length:100%_100%] bg-center bg-no-repeat select-none">
     <div class="relative z-10 mx-auto px-4">
-      <div class="text-center ">
+      <div class="text-center mb-8">
         <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed ">
          Explore how our impact is distributed across Nepal. Hover over each province to view detailed figures and insights.
         </p>
       </div>
 
       <div class=" items-center">
-        <div class="relative flex items-center justify-center bg-sky-50/25   p-4 sm:p-8 ">
+        <div class="relative flex items-center justify-center p-4 sm:p-8 ">
           
           <div 
-            class="w-full max-w-[1000px] aspect-[637/322] relative"
+            class="w-full max-w-[1500px] aspect-[637/322] relative"
             ref="mapContainerRef"
             @mousemove="handleMouseMove"
             @mouseleave="handleMouseLeaveMap"

@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import bgImage from '@/assets/img/home/HomeBg.png';
+import bgImage from '@/assets/img/home/image1.png';
 import englishMediumImage from '@/assets/img/image2.png';
 import enrolledStudentsImage from '@/assets/img/image.png';
 import nepaliMediumImage from '@/assets/img/image1.png';
