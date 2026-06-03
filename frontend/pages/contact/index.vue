@@ -100,8 +100,7 @@ const page = {
 }
 
 const map = {
-  embedUrl:
-    'https://maps.google.com/maps?q=Ghunsa,Taplejung,Nepal&t=k&z=13&ie=UTF8&iwloc=&output=embed',
+  embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
 }
 
 import location from 'assets/svgs/location.png'
@@ -116,17 +115,17 @@ const contactDetails = [
   },
   {
     label: 'Email Address',
-    value: 'abcxyz@gmail.com',
+    value: 'foundationghunsa@gmail.com ',
     icon: email,
   },
   {
     label: 'Phone number',
-    value: '+977-XXXXXXXXXX',
+    value: '980-2333483',
     icon: call,
   },
 ]
 
-// ── Contact form config ──────────────────────────────────────────────────────
+
 const formFields = [
   { name: 'fullName',  label: 'Full Name',     type: 'text',     placeholder: 'eg. John Doe' },
   { name: 'email',     label: 'Email Address', type: 'email',    placeholder: 'eg. someone@email.com' },

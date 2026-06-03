@@ -92,8 +92,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-import heroBefore from "assets/img/home/before.png";
-import heroAfter from "assets/img/home/before.png";
+import heroBefore from "assets/img/home/heroBefore.png";
+import heroAfter from "assets/img/home/HeroAfter.png";
 
 const sliderContainer = ref<HTMLElement | null>(null);
 

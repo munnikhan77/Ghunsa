@@ -20,12 +20,16 @@
     </div>
 
     <!-- Cards Grid -->
-    <div
-      :class="[
-        'grid grid-cols-1 sm:grid-cols-2 gap-6 relative',
-        blogs.length === 3 ? 'lg:grid-cols-3 max-w-6xl mx-auto' : 'lg:grid-cols-4',
-      ]"
-    >
+    <div :class="[
+      'grid gap-6 relative',
+      blogs.length === 1
+        ? 'grid-cols-1 max-w-sm mx-auto'
+        : blogs.length === 2
+          ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto'
+          : blogs.length === 3
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto'
+            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    ]">
       <NuxtLink 
         v-for="blog in blogs" 
         :key="blog.id"

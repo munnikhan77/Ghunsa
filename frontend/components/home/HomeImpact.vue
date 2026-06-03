@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionRef" class="impact-section py-16 lg:py-34  select-none relative overflow-hidden">
+  <section ref="sectionRef" class="impact-section py-16 lg:py-36  select-none relative overflow-hidden">
     <!-- Background Image -->
     <img
       :src="bgImage"
@@ -65,19 +65,19 @@ interface ImpactStat {
 
 const stats: ImpactStat[] = [
   {
-    value: 92443,
+    value: 72276,
     label: 'English Medium',
     image: englishMediumImage,
     bgClass: 'bg-gradient-to-br from-blue-50 to-slate-100 border-2 border-blue-100',
   },
   {
-    value: 142568,
+    value: 150017,
     label: 'Enrolled Students',
     image: enrolledStudentsImage,
     bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-100 border-2 border-sky-100',
   },
   {
-    value: 50185,
+    value: 77741,
     label: 'Nepali Medium',
     image: nepaliMediumImage,
     bgClass: 'bg-gradient-to-br from-red-50 to-rose-100 border-2 border-red-100',

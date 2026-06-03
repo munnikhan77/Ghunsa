@@ -166,7 +166,7 @@
                   </div>
 
                   <!-- District rows -->
-                  <div class="flex flex-col max-h-[200px] overflow-y-auto">
+                  <div class="flex flex-col">
                     <div 
                       v-for="dist in provinceData[activePanelProvince].districts" 
                       :key="dist.name"
@@ -219,8 +219,19 @@ const handleMouseMove = (e: MouseEvent) => {
     if (e.clientX + 250 > window.innerWidth) {
       x = e.clientX - rect.left - 245; // move to left of cursor
     }
-    if (e.clientY + 280 > window.innerHeight) {
-      y = e.clientY - rect.top - 265; // move above cursor
+    
+    // Estimate height: header/footer ~100px + rows ~26px each
+    const numDistricts = activePanelProvince.value ? provinceData[activePanelProvince.value].districts.length : 0;
+    const estimatedHeight = 100 + (numDistricts * 26);
+    
+    if (e.clientY + estimatedHeight + 20 > window.innerHeight) {
+      if (e.clientY - estimatedHeight - 20 < 0) {
+        // If it doesn't fit above or below, clamp to the bottom of the viewport
+        y = window.innerHeight - estimatedHeight - 20 - rect.top;
+      } else {
+        // Move above cursor
+        y = e.clientY - rect.top - estimatedHeight - 10; 
+      }
     }
   }
 
@@ -256,94 +267,126 @@ const provinceData: Record<string, { name: string; shortName: string; total: num
   province01: {
     name: 'Koshi Province',
     shortName: 'Koshi',
-    total: 5725,
+    total: 21303,
     districts: [
-      { name: 'Morang', students: 3125 },
-      { name: 'Jhapa', students: 1262 },
-      { name: 'Sunsari', students: 891 },
-      { name: 'Bhojpur', students: 379 },
-      { name: 'Birtamode', students: 160 },
-      { name: 'Biratnagar', students: 160 },
-      { name: 'Ilam', students: 160 }
+      { name: 'Jhapa', students: 5855 },
+      { name: 'Morang', students: 3182 },
+      { name: 'Sunsari', students: 2893 },
+      { name: 'Udayapur', students: 1754 },
+      { name: 'Sankhuwasabha', students: 1365 },
+      { name: 'Panchthar', students: 1241 },
+      { name: 'Ilam', students: 1036 },
+      { name: 'Taplejung', students: 1021 },
+      { name: 'Bhojpur', students: 602 },
+      { name: 'Okhaldhunga', students: 570 },
+      { name: 'Dhankuta', students: 515 },
+      { name: 'Tehrathum', students: 488 },
+      { name: 'Khotang', students: 458 },
+      { name: 'Solukhumbu', students: 323 }
     ]
   },
   province02: {
     name: 'Madhesh Province',
     shortName: 'Madhesh',
-    total: 7780,
+    total: 15210,
     districts: [
-      { name: 'Dhanusha', students: 2450 },
-      { name: 'Parsa', students: 1820 },
-      { name: 'Bara', students: 1150 },
-      { name: 'Sarlahi', students: 920 },
-      { name: 'Siraha', students: 640 },
-      { name: 'Rautahat', students: 480 },
-      { name: 'Saptari', students: 320 }
+      { name: 'Bara', students: 2669 },
+      { name: 'Parsa', students: 2497 },
+      { name: 'Dhanusha', students: 2401 },
+      { name: 'Sarlahi', students: 1812 },
+      { name: 'Siraha', students: 1677 },
+      { name: 'Rautahat', students: 1440 },
+      { name: 'Mahottari', students: 1391 },
+      { name: 'Saptari', students: 1323 }
     ]
   },
   province03: {
     name: 'Bagmati Province',
     shortName: 'Bagmati',
-    total: 15270,
+    total: 33526,
     districts: [
-      { name: 'Kathmandu', students: 5850 },
-      { name: 'Lalitpur', students: 3420 },
-      { name: 'Bhaktapur', students: 2180 },
-      { name: 'Chitwan', students: 1640 },
-      { name: 'Kavre', students: 950 },
-      { name: 'Makwanpur', students: 720 },
-      { name: 'Nuwakot', students: 510 }
+      { name: 'Kathmandu', students: 9870 },
+      { name: 'Lalitpur', students: 4202 },
+      { name: 'Sindhuli', students: 3998 },
+      { name: 'Chitwan', students: 3231 },
+      { name: 'Makawanpur', students: 2602 },
+      { name: 'Bhaktapur', students: 2179 },
+      { name: 'Nuwakot', students: 1820 },
+      { name: 'Kavrepalanchok', students: 1509 },
+      { name: 'Ramechhap', students: 1248 },
+      { name: 'Dhading', students: 781 },
+      { name: 'Sindhupalchok', students: 771 },
+      { name: 'Dolakha', students: 750 },
+      { name: 'Rasuwa', students: 565 }
     ]
   },
   province04: {
     name: 'Gandaki Province',
     shortName: 'Gandaki',
-    total: 5725,
+    total: 12128,
     districts: [
-      { name: 'Kaski', students: 3125 },
-      { name: 'Lamjung', students: 1262 },
-      { name: 'Gorkha', students: 891 },
-      { name: 'Jhapa', students: 379 },
-      { name: 'Ilam', students: 160 }
+      { name: 'Kaski', students: 4705 },
+      { name: 'Tanahun', students: 1363 },
+      { name: 'Syangja', students: 1344 },
+      { name: 'Nawalparasi (East of Bardaghat Susta)', students: 1112 },
+      { name: 'Gorkha', students: 1045 },
+      { name: 'Parbat', students: 864 },
+      { name: 'Baglung', students: 818 },
+      { name: 'Lamjung', students: 517 },
+      { name: 'Myagdi', students: 330 },
+      { name: 'Manang', students: 15 },
+      { name: 'Mustang', students: 15 }
     ]
   },
   province05: {
     name: 'Lumbini Province',
     shortName: 'Lumbini',
-    total: 9730,
+    total: 23028,
     districts: [
-      { name: 'Rupandehi', students: 3850 },
-      { name: 'Kapilvastu', students: 2120 },
-      { name: 'Banke', students: 1540 },
-      { name: 'Palpa', students: 980 },
-      { name: 'Dang', students: 810 },
-      { name: 'Bardiya', students: 430 }
+      { name: 'Rupandehi', students: 9190 },
+      { name: 'Dang', students: 2132 },
+      { name: 'Banke', students: 1927 },
+      { name: 'Kapilvastu', students: 1874 },
+      { name: 'Rolpa', students: 1403 },
+      { name: 'Nawalparasi (West of Bardaghat Susta)', students: 1347 },
+      { name: 'Gulmi', students: 1088 },
+      { name: 'Bardiya', students: 920 },
+      { name: 'Palpa', students: 822 },
+      { name: 'Arghakhanchi', students: 789 },
+      { name: 'Rukum (East Part)', students: 378 }
     ]
   },
   province06: {
     name: 'Karnali Province',
     shortName: 'Karnali',
-    total: 4190,
+    total: 10502,
     districts: [
-      { name: 'Surkhet', students: 1920 },
-      { name: 'Jumla', students: 850 },
-      { name: 'Dailekh', students: 640 },
-      { name: 'Dolpa', students: 310 },
-      { name: 'Kalikot', students: 280 },
-      { name: 'Mugu', students: 190 }
+      { name: 'Surkhet', students: 3312 },
+      { name: 'Jumla', students: 1808 },
+      { name: 'Dailekh', students: 1622 },
+      { name: 'Rukum (West Part)', students: 856 },
+      { name: 'Salyan', students: 855 },
+      { name: 'Humla', students: 665 },
+      { name: 'Kalikot', students: 650 },
+      { name: 'Jajarkot', students: 346 },
+      { name: 'Mugu', students: 222 },
+      { name: 'Dolpa', students: 166 }
     ]
   },
   province07: {
     name: 'Sudurpaschim Province',
     shortName: 'Sudurpaschim',
-    total: 6960,
+    total: 15108,
     districts: [
-      { name: 'Kailali', students: 2850 },
-      { name: 'Kanchanpur', students: 1980 },
-      { name: 'Doti', students: 840 },
-      { name: 'Achham', students: 560 },
-      { name: 'Baitadi', students: 410 },
-      { name: 'Dadeldhura', students: 320 }
+      { name: 'Kailali', students: 5591 },
+      { name: 'Kanchanpur', students: 4382 },
+      { name: 'Darchula', students: 1189 },
+      { name: 'Baitadi', students: 1079 },
+      { name: 'Bajhang', students: 684 },
+      { name: 'Achham', students: 637 },
+      { name: 'Doti', students: 587 },
+      { name: 'Bajura', students: 495 },
+      { name: 'Dadeldhura', students: 464 }
     ]
   }
 };
