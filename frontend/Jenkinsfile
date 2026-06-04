@@ -1,0 +1,72 @@
+pipeline {
+    agent any
+    environment {
+        PROD_HOST = '172.16.16.192'
+        PROD_PORT = 41447
+
+        REMOTE_USER = 'root'
+        REMOTE_PROJECT_PATH = '/var/www/html/ghunsa-foundation-nuxt'
+
+        SSH_CREDENTIALS_ID = 'jenkins-ssh-private-key'
+
+        NODE_VERSION = '22'
+        APP_NAME = 'ghunsa-foundation-nuxt'
+    }
+
+    stages {
+        stage('Deploy') {
+            steps {
+                script {
+                    echo 'Pulling...' + env.BRANCH_NAME
+                    echo 'Pulling...' + env.GIT_BRANCH
+
+                    def branch = env.BRANCH_NAME
+
+                    def targetHost = env.PROD_HOST
+                    def sshPort = env.PROD_PORT
+
+                    sshagent(credentials: [env.SSH_CREDENTIALS_ID]) {
+                        sh """
+                            ssh -o StrictHostKeyChecking=no -p ${sshPort} ${REMOTE_USER}@${targetHost} '
+                            echo "🔄 Pulling latest code from ${branch} branch..."
+                            cd ${REMOTE_PROJECT_PATH}
+                            git fetch --all
+                            git reset --hard origin/${branch}
+                            git pull origin ${branch}
+
+                            echo "⚙️ Switching Node version..."
+                            export NVM_DIR="\$HOME/.nvm"
+                            [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh"
+                            nvm use ${NODE_VERSION}
+                            node -v
+                            npm -v
+
+                            echo "📦 Installing dependencies..."
+                            yarn install
+
+                            echo "🏗️ Building Nest project..."
+                            yarn build
+
+                            echo "🚀 Restarting app with PM2..."
+                            pm2 restart ${APP_NAME} || pm2 start ./dist/main.js --name "${APP_NAME}"
+                            pm2 restart all
+                            pm2 save
+                            '
+                            """
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ Nuxt frontend deployed successfully to (${env.BRANCH_NAME} environment)"
+        }
+        failure {
+            echo "❌ Deployment failed to ${env.BRANCH_NAME}"
+        }
+    }
+}
+
+
