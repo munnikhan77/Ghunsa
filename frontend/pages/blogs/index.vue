@@ -13,14 +13,22 @@
       <div
         v-if="displayedPosts.length"
         :key="`page-${currentPage}`"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-4"
         id="featured-posts"
+        :class="[
+          'gap-6 xl:gap-4',
+          displayedPosts.length <= 3 
+            ? 'flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch' 
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+        ]"
       >
         <NuxtLink
           v-for="post in displayedPosts"
           :key="`${currentPage}-${post.id}`"
           :to="`/blogs/${post.id}`"
-          class="block h-full outline-none"
+          :class="[
+            'block h-full outline-none',
+            displayedPosts.length <= 3 ? 'w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-12px)] flex-shrink-0' : ''
+          ]"
         >
           <BlogCard
             :imageSrc="post.imageSrc"
@@ -75,6 +83,7 @@ const basePosts = [
     heading: 'SEE विद्यार्थी गृष्मा अधिकारीको प्रेरणादायी यात्रा',
     shortDescription: 'गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्। उनका बुबा-आमाले सोह्रखुट्टेमा विगत ९ वर्षदेखि चिया पसल संचालन गर्दै आउनुभएको छ। परिवारको सानो व्यवसायले घर चलिरहेको छ, र यस्ता जिम्मेवारीहरूका बीच पनि गृष्माले आफ्नो पढाइलाई निरन्तरता दिँदै आएकी छिन्। उनीकी एक सानी बहिनी पनि छिन्। SEE तयारीको क्रममा उनले एम्बिसन गुरुबाट तयारी कक्षाहरू...'
   },
+  
 ];
 
 const posts = basePosts.map((post, i) => ({ ...post, id: i + 1 }));

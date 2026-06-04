@@ -10,14 +10,22 @@
     <div class="web-container mx-auto">
       <div
         v-if="displayedProjects.length"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         id="projects-list"
+        :class="[
+          'gap-6',
+          displayedProjects.length <= 3 
+            ? 'flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch' 
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+        ]"
       >
         <NuxtLink
           v-for="project in displayedProjects"
           :key="`${currentPage}-${project.id}`"
           :to="`/projects/${project.id}`"
-          class="block h-full outline-none"
+          :class="[
+            'block h-full outline-none',
+            displayedProjects.length <= 3 ? 'w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] flex-shrink-0' : ''
+          ]"
         >
           <ProjectCard
             :imageSrc="project.imageSrc"
