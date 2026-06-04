@@ -48,6 +48,10 @@
 
         <!-- Content -->
         <div class="p-6 flex flex-col flex-grow justify-between">
+        <div v-if="blog.date" class="text-xs font-semibold text-gray-500 mb-2 tracking-wide">
+        {{ blog.date }}
+      </div>
+
           <div>
             <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-2 group-hover:text-[#2FA4D9] transition-colors line-clamp-2">
               {{ blog.title }}
@@ -95,6 +99,7 @@ interface BlogItem {
   title: string;
   excerpt: string;
   image: string;
+  date?: string;
 }
 
 const blogs: BlogItem[] = [
@@ -103,18 +108,21 @@ const blogs: BlogItem[] = [
     title: "प्रयासबाट सफलतासम्म: CA वर्षा बरालसँगको प्रेरणादायी पोडकास्ट",
     excerpt: "घ्युन्सा फाउन्डेसनद्वारा संचालित पोडकास्टमा हामीले CA वर्षा बराललाई स्वागत गरेका थियौँ...",
     image: blog1,
+    date: 'May 24, 2026',
   },
   {
     id: 2,
     title: "चिकित्सा र सिर्जनात्मकताको सन्तुलन: श्रद्धा अधिकारीसँगको प्रेरणादायी पोडकास्ट",
     excerpt: "हाम्रो हालैको पोडकास्टमा अतिथिका रूपमा सहभागी हुनु भएकी श्रद्धा अधिकारीको कथा...",
     image: blog2,
+    date: 'May 18, 2026',
   },
   {
     id: 3,
     title: "SEE विद्यार्थी गृष्मा अधिकारीको प्रेरणादायी यात्रा",
     excerpt: "गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्, जसको यात्रा प्रेरणादायी छ...",
     image: blog3,
+    date: 'May 4, 2026',
   },
   // {
   //   id: 4,

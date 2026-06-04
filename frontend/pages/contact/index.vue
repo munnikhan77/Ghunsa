@@ -11,7 +11,7 @@
       <!-- Left Column: Map and Contact Details -->
       <div class="flex flex-col gap-8 sm:gap-10">
 
-        <div class="w-full h-[300px] sm:h-[400px] lg:h-[450px] rounded-[32px] overflow-hidden shadow-sm bg-gray-100">
+        <div class="w-full h-[300px] sm:h-[400px] lg:h-[492px] rounded-[32px] overflow-hidden shadow-sm bg-gray-100">
           <iframe
             :src="map.embedUrl"
             width="100%"

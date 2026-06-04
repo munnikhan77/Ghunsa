@@ -83,7 +83,7 @@
             <h4 class="font-bold text-gray-900 mb-5 text-[15px]">Recent Posts</h4>
             <div class="flex flex-col gap-5">
               <NuxtLink v-for="rp in recentPosts" :key="rp.id" :to="`/blogs/${rp.id}`" class="flex items-start gap-3 cursor-pointer group">
-                <img :src="rp.image" class="w-20 h-[56px] object-cover rounded-md" />
+                <img :src="rp.image" class="w-20 h-[56px] object-cover  rounded-md" />
                 <div class="flex flex-col gap-1">
                   <h5 class="text-[12px] font-bold text-gray-900 leading-snug group-hover:text-[#2FA4D9] transition-colors line-clamp-2">
                     {{ rp.title }}

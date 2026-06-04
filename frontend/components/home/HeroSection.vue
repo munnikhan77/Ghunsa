@@ -7,7 +7,7 @@
       <img
         :src="heroBefore"
         alt="Before"
-        class="w-full h-full object-cover grayscale brightness-[0.7] select-none pointer-events-none"
+        class="w-full h-full object-cover  grayscale brightness-[0.7] select-none pointer-events-none"
       />
     </div>
 
@@ -92,8 +92,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-import heroBefore from "assets/img/home/heroBefore.png";
-import heroAfter from "assets/img/home/HeroAfter.png";
+import heroBefore from "assets/img/home/HeroBeforee.png";
+import heroAfter from "assets/img/home/HeroAfterr.png";
 
 const sliderContainer = ref<HTMLElement | null>(null);
 

@@ -23,7 +23,7 @@
       <div
         class="mt-auto flex items-center gap-1.5 B3 text-primary cursor-pointer hover:text-[#258ab8] transition-colors w-fit"
       >
-        Read More...
+        View Post
 
         <svg
           class="w-4 h-4 mt-0.5"
