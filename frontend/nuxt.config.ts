@@ -66,14 +66,14 @@ export default defineNuxtConfig({
         {
           hid: "og:image",
           property: "og:image",
-          content: "https://ghunsa.sociair.xyz/thumbnail.png",
+          content: "https://ghunsa.org/thumbnail.png",
           // content: "http://127.0.0.1:3000/thumbnail.png",
         },
 
         {
           hid: "og:url",
           property: "og:url",
-          content: "https://ghunsa.sociair.xyz/",
+          content: "https://ghunsa.org/",
         },
 
         {
@@ -99,7 +99,7 @@ export default defineNuxtConfig({
         {
           hid: "twitter:image",
           name: "twitter:image",
-          content: "https://ghunsa.sociair.xyz/thumbnail.png",
+          content: "https://ghunsa.org/thumbnail.png",
         },
       ],
 
