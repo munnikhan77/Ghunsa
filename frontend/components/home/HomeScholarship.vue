@@ -48,7 +48,6 @@
     </div>
 
     <div class="web-container relative z-10 mx-auto">
-      <!-- Section Header -->
       <div class="text-center mb-10 lg:mb-14">
         <h2 class="D2 text-neutral-900 mb-3">
           Apply for Scholarship
@@ -58,20 +57,16 @@
         </p>
       </div>
 
-      <!-- Main Layout Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
         
-        <!-- Left: Image Banner with overlay details -->
         <div class="relative rounded-[32px] overflow-hidden shadow-lg border border-gray-100 min-h-[320px] lg:min-h-full group">
           <img 
             :src="scholarshipBanner" 
             alt="Apply for Ghunsa Scholarship Program"
             class="w-full h-full object-cover pointer-events-none transition-transform duration-700 group-hover:scale-105"
           >
-          <!-- Dark overlay gradient -->
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-95" />
           
-          <!-- Bottom content badge -->
           <div class="absolute bottom-8 left-8 right-8">
             <span class="inline-block bg-[#2FA4D9] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 shadow-md">
               Education First
@@ -82,22 +77,17 @@
           </div>
         </div>
 
-        <!-- Right: Form/Success Card Container -->
         <div class="bg-gray-50 rounded-[32px] p-8 sm:p-10  border border-white flex flex-col justify-center min-h-[500px]">
           
-          <!-- Application Form -->
           <div v-if="!submitted" class="flex flex-col h-full animate-fadeIn">
             <h3 class="H1 text-neutral-800 relative mb-1.5">
               Scholarship Application
             </h3>
-            <!-- Custom pink/violet underline accent -->
             <div class="w-16 h-1 bg-secondary-500 rounded mb-8" />
 
             <form class="flex flex-col gap-5 flex-grow" @submit.prevent="handleSubmit">
 
-              <!-- Full Name + Contact Number (side by side) -->
               <div class="flex flex-col sm:flex-row gap-4">
-                <!-- Full Name -->
                 <div class="flex flex-col gap-1.5 flex-1">
                   <label class="P3-M text-gray-700">Full Name</label>
                   <input
@@ -109,7 +99,6 @@
                   >
                 </div>
 
-                <!-- Contact Number -->
                 <div class="flex flex-col gap-1.5 flex-1">
                   <label class="text-sm font-semibold text-gray-700">Contact Number</label>
                   <input
@@ -122,7 +111,6 @@
                 </div>
               </div>
 
-              <!-- Scholarship Program Select Dropdown -->
               <div class="flex flex-col gap-1.5">
                 <label class="text-sm font-semibold text-gray-700">Select a program</label>
                 <div class="relative w-full">
@@ -149,7 +137,6 @@
                 </div>
               </div>
 
-              <!-- Program Description (shows when a program is selected) -->
               <transition name="fade-down">
                 <div
                   v-if="form.program && programDescriptions[form.program]"
@@ -164,7 +151,6 @@
                 </div>
               </transition>
 
-              <!-- Description -->
               <div class="flex flex-col gap-1.5">
                 <label class="text-sm font-semibold text-gray-700">Description <span class="text-gray-400 font-normal">(optional)</span></label>
                 <textarea
@@ -175,7 +161,6 @@
                 />
               </div>
 
-              <!-- Submit Button -->
              <button
   type="submit"
   :disabled="
@@ -204,9 +189,7 @@
             </form>
           </div>
 
-          <!-- Dynamic Success Screen -->
           <div v-else class="flex flex-col items-center justify-center text-center py-10 h-full animate-fadeIn">
-            <!-- Animated Success Icon Wrapper -->
             <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-500 mb-6 shadow-sm border-2 border-white animate-scaleUp">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -218,7 +201,6 @@
               Thank you, <strong class="text-gray-800">{{ form.name }}</strong>. The application for <span class="text-gray-800 font-semibold">{{ form.program }}</span> has been successfully received. We will get in touch soon.
             </p>
             
-            <!-- Reset Button -->
             <button 
               class="px-8 py-3 bg-[#2FA4D9] hover:bg-[#258ab8] text-white font-bold rounded-full transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 text-sm sm:text-base"
               @click="resetForm"

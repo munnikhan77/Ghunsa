@@ -12,7 +12,7 @@
       </div>
 
       <!-- Stories Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div :class="['grid gap-4', stories.length === 1 ? 'grid-cols-1 max-w-sm mx-auto' : stories.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto' : stories.length === 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4']">
         <div
           v-for="story in stories"
           :key="story.id"
@@ -168,7 +168,7 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'Journey to Achievement',
     thumbnail: thumb1,
     duration: '4:12',
-    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+    youtubeId: '0tsyCc5862Q', 
   },
   {
     id: 2,
@@ -178,7 +178,7 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'The Future of Education',
     thumbnail: thumb2,
     duration: '2:19',
-    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+    youtubeId: 'bZpNfp7CIlQ', 
   },
   {
     id: 3,
@@ -188,7 +188,7 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'The Path to Success',
     thumbnail: thumb3,
     duration: '1:20',
-    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+    youtubeId: 'IPaOxXp4eBA', 
   },
   {
     id: 4,
@@ -198,7 +198,7 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'Real Stories, Real Impact',
     thumbnail: thumb4,
     duration: '3:06',
-    youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
+    youtubeId: 'nPrqMmzRf8c', 
   },
 ];
 

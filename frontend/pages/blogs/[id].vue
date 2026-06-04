@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FAFAFA] min-h-screen py-10 lg:py-16">
+  <div class="bg-[#FAFAFA] min-h-screen ">
     <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px]">
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 lg:gap-12 items-start">
         
@@ -49,8 +49,8 @@
           </div>
 
           <!-- Contact Form -->
-          <ContactForm heading="Send A Message" submitLabel="Send Message" :fields="formFields"
-            @submit="onFormSubmit" />
+          <!-- <ContactForm heading="Send A Message" submitLabel="Send Message" :fields="formFields"
+            @submit="onFormSubmit" /> -->
           
         </div>
 
@@ -83,7 +83,7 @@
             <h4 class="font-bold text-gray-900 mb-5 text-[15px]">Recent Posts</h4>
             <div class="flex flex-col gap-5">
               <NuxtLink v-for="rp in recentPosts" :key="rp.id" :to="`/blogs/${rp.id}`" class="flex items-start gap-3 cursor-pointer group">
-                <img :src="rp.image" class="w-20 h-[56px] object-cover rounded-md" />
+                <img :src="rp.image" class="w-20 h-[56px] object-cover  rounded-md" />
                 <div class="flex flex-col gap-1">
                   <h5 class="text-[12px] font-bold text-gray-900 leading-snug group-hover:text-[#2FA4D9] transition-colors line-clamp-2">
                     {{ rp.title }}

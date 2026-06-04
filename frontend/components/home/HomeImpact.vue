@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionRef" class="impact-section py-16 lg:py-24 select-none relative overflow-hidden">
+  <section ref="sectionRef" class="impact-section py-16 lg:py-36  select-none relative overflow-hidden">
     <!-- Background Image -->
     <img
       :src="bgImage"
@@ -9,7 +9,7 @@
 
     <div class="relative z-10">
       <!-- Header -->
-      <div class="text-center mb-12 lg:mb-16">
+      <div class="text-center mb-8 lg:mb-10">
         <h2 class="D2  text-natural-900 tracking-tight mb-3">
           Our Growing Impact
         </h2>
@@ -18,13 +18,30 @@
         </p>
       </div>
 
+      <!-- Year Tabs -->
+      <div class="flex justify-center mb-12 lg:mb-16">
+        <div class="inline-flex bg-white rounded-full p-1.5 border border-[#D5ECF8]">
+          <button
+            v-for="year in years"
+            :key="year"
+            @click="selectYear(year)"
+            :class="[
+              'px-8 py-2 rounded-full P2-SB transition-all duration-300',
+              selectedYear === year ? 'bg-[#2B8ECA] text-white shadow-md' : 'text-gray-500 hover:text-gray-800'
+            ]"
+          >
+            {{ year }}
+          </button>
+        </div>
+      </div>
+
       <!-- Stats Row -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-16 lg:gap-24">
         <!-- Stat Item -->
         <div 
-          v-for="(stat, index) in stats" 
+          v-for="(stat, index) in currentStats" 
           :key="stat.label"
-          class="flex flex-col items-center group "
+          class="flex flex-col items-center group min-w-[150px] sm:min-w-[220px]"
         >
          <img
               :src="stat.image"
@@ -48,11 +65,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue';
-import bgImage from '@/assets/img/home/HomeBg.png';
-import englishMediumImage from '@/assets/img/image2.png';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import bgImage from '@/assets/img/home/image1.png';
+import englishMediumImage from '@/assets/img/englishMedium.png';
 import enrolledStudentsImage from '@/assets/img/image.png';
-import nepaliMediumImage from '@/assets/img/image1.png';
+import nepaliMediumImage from '@/assets/img/NepaliMedium.png';
 
 
 // --- Stats Data ---
@@ -63,32 +80,65 @@ interface ImpactStat {
   bgClass: string;
 }
 
-const stats: ImpactStat[] = [
-  {
-    value: 92443,
-    label: 'English Medium',
-    image: englishMediumImage,
-    bgClass: 'bg-gradient-to-br from-blue-50 to-slate-100 border-2 border-blue-100',
-  },
-  {
-    value: 142568,
-    label: 'Enrolled Students',
-    image: enrolledStudentsImage,
-    bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-100 border-2 border-sky-100',
-  },
-  {
-    value: 50185,
-    label: 'Nepali Medium',
-    image: nepaliMediumImage,
-    bgClass: 'bg-gradient-to-br from-red-50 to-rose-100 border-2 border-red-100',
-  },
-];
+const years = ['2080', '2081', '2082', '2083'];
+const selectedYear = ref('2080');
+
+// Structure data by year so it can be updated per year later
+const statsData: Record<string, ImpactStat[]> = {
+  '2080': [
+    {
+      value: 72276,
+      label: 'English Medium',
+      image: englishMediumImage,
+      bgClass: 'bg-gradient-to-br from-blue-50 to-slate-100 border-2 border-blue-100',
+    },
+    {
+      value: 150017,
+      label: 'Enrolled Students',
+      image: enrolledStudentsImage,
+      bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-100 border-2 border-sky-100',
+    },
+    {
+      value: 77741,
+      label: 'Nepali Medium',
+      image: nepaliMediumImage,
+      bgClass: 'bg-gradient-to-br from-red-50 to-rose-100 border-2 border-red-100',
+    },
+  ],
+  '2081': [
+    { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
+    { value: 150017, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
+    { value: 77741, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
+  ],
+  '2082': [
+    { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
+    { value: 150017, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
+    { value: 77741, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
+  ],
+  '2083': [
+    { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
+    { value: 150017, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
+    { value: 77741, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
+  ],
+};
+
+const currentStats = computed(() => statsData[selectedYear.value]);
 
 // --- Animated Count-Up Logic ---
-const animatedValues = ref<number[]>(stats.map(() => 0));
+const animatedValues = ref<number[]>([0, 0, 0]);
 const sectionRef = ref<HTMLElement | null>(null);
 let observer: IntersectionObserver | null = null;
 let hasAnimated = false;
+
+function selectYear(year: string) {
+  if (selectedYear.value !== year) {
+    selectedYear.value = year;
+    hasAnimated = false; // Reset animation
+    // Reset values to 0 before animating
+    animatedValues.value = [0, 0, 0];
+    animateCountUp();
+  }
+}
 
 function formatNumber(num: number): string {
   // Indian numbering: 1,42,568 format
@@ -116,6 +166,7 @@ function animateCountUp() {
 
   const duration = 2000; // ms
   const startTime = performance.now();
+  const stats = currentStats.value;
 
   function tick(now: number) {
     const elapsed = now - startTime;

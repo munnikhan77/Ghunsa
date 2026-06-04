@@ -1,5 +1,5 @@
 <template>
-  <section id="about-witness-change" class="witness-section py-16 lg:py-24">
+  <section id="about-witness-change" class="witness-section">
     <div class="web-container">
 
       <!-- Section Header -->

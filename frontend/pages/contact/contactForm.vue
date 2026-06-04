@@ -14,7 +14,7 @@
             v-model="formData[field.name]"
             :placeholder="field.placeholder"
             :rows="field.rows"
-            class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all  resize-none"
+            class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all resize-none"
           />
           <input
             v-else
@@ -27,7 +27,11 @@
 
         <button
           type="submit"
-          class="w-full bg-primary hover:bg-[#258ab8] text-white font-semibold rounded-full py-3.5 mt-3 transition-all shadow-sm hover:shadow-md"
+          :disabled="!isFormValid"
+          class="w-full text-white font-semibold rounded-full py-3.5 mt-3 transition-all shadow-sm"
+          :class="isFormValid
+            ? 'bg-primary hover:bg-[#258ab8] hover:shadow-md cursor-pointer'
+            : 'bg-[#2C91C766] cursor-not-allowed opacity-60'"
         >
           {{ submitLabel }}
         </button>
@@ -73,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, watch, ref } from 'vue'
+import { reactive, ref, computed } from 'vue'
 
 interface Field {
   name: string
@@ -100,12 +104,16 @@ const emit = defineEmits<{
 
 const isSubmitted = ref(false)
 
-// Build reactive formData keys from fields
 const formData = reactive<Record<string, string>>(
   Object.fromEntries(props.fields.map((f) => [f.name, '']))
 )
 
+const isFormValid = computed(() =>
+  props.fields.every((f) => formData[f.name].trim() !== '')
+)
+
 function handleSubmit() {
+  if (!isFormValid.value) return
   emit('submit', { ...formData })
   isSubmitted.value = true
 }

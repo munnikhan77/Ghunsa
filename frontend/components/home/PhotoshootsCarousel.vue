@@ -1,6 +1,6 @@
 <template>
   <section
-    class="w-full relative bg-white py-12 lg:py-20 select-none overflow-hidden"
+    class="w-full relative bg-white select-none overflow-hidden"
     @mouseenter="stopAutoSlide"
     @mouseleave="startAutoSlide"
   >
@@ -27,31 +27,25 @@
       >
         <!-- Slides -->
         <div class="relative w-full h-full">
-          <transition-group name="fade">
-            <div
-              v-for="(slide, index) in slides"
-              :key="slide.id"
-              v-show="currentIndex === index"
-              class="absolute inset-0 w-full h-full"
-            >
+          <transition name="fade">
+            <div :key="currentIndex" class="absolute inset-0 w-full h-full">
               <img
-                :src="slide.image"
-                :alt="slide.alt"
+                :src="slides[currentIndex].image"
+                :alt="slides[currentIndex].alt"
                 class="w-full h-full object-cover"
               />
-
-              <!-- overlays -->
+              <!-- Overlays -->
               <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
               <div class="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black/20 to-transparent pointer-events-none"></div>
               <div class="absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black/20 to-transparent pointer-events-none"></div>
             </div>
-          </transition-group>
+          </transition>
         </div>
 
         <!-- Left Arrow -->
         <button
           @click="prevSlide(); restartAutoSlide()"
-          class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+          class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90 z-10"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -61,15 +55,18 @@
         <!-- Right Arrow -->
         <button
           @click="nextSlide(); restartAutoSlide()"
-          class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90"
+          class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90 z-10"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </button>
 
-        <!-- Progress -->
-        <div class="absolute bottom-0 left-0 h-[3px] bg-[#2FA4D9] transition-all duration-100 z-10" :style="{ width: progressWidth + '%' }"></div>
+        <!-- Progress Bar -->
+        <div
+          class="absolute bottom-0 left-0 h-[3px] bg-[#2FA4D9] z-10"
+          :style="{ width: progressWidth + '%', transition: 'width 50ms linear' }"
+        ></div>
 
         <!-- Dots -->
         <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
@@ -85,6 +82,7 @@
     </div>
   </section>
 </template>
+
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
@@ -113,7 +111,7 @@ const goToSlide = (index: number) => {
   currentIndex.value = index
 }
 
-const AUTO_SLIDE_DELAY = 3000
+const AUTO_SLIDE_DELAY = 4000
 const PROGRESS_TICK = 50
 
 let autoSlide: ReturnType<typeof setInterval> | null = null
@@ -189,6 +187,10 @@ const handleTouchEnd = (e: TouchEvent) => {
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.8s ease-in-out;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .fade-enter-from,

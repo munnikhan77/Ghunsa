@@ -1,7 +1,7 @@
 <template>
   <section
     id="about-vision-experience"
-    class="web-container relative bg-white py-16 lg:py-24 select-none overflow-hidden"
+    class="web-container relative py-16 lg:py-24 select-none overflow-hidden"
   >
     <div
       class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-tl from-[#bbdef3] to-transparent blur-3xl pointer-events-none"

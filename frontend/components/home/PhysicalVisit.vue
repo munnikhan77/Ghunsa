@@ -26,7 +26,7 @@
       </div>
 
       <!-- Right: Form Card -->
-      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10 shadow-sm border border-white flex flex-col justify-center min-h-[500px]">
+      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10   flex flex-col justify-center min-h-[500px]">
         
         <!-- Form View -->
         <div v-if="!submitted" class="flex flex-col h-full">
@@ -78,33 +78,72 @@
 
             <!-- Row 3: District and Municipality -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-1.5 dropdown-container">
                 <label class="text-sm font-semibold text-gray-700">District</label>
-                <input 
-                  v-model="form.district"
-                  type="text" 
-                  placeholder="eg. Kathmandu"
-                  required
-                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
-                />
+                <div class="relative w-full">
+                  <div 
+                    @click="districtDropdownOpen = !districtDropdownOpen; municipalityDropdownOpen = false"
+                    :class="['w-full bg-white border-none rounded-full px-5 py-3 text-sm focus:outline-none transition-all cursor-pointer flex justify-between items-center border border-transparent', districtDropdownOpen ? 'border-[#2FA4D9] ring-1 ring-[#2FA4D9]' : 'hover:border-gray-200', form.district === '' ? 'text-gray-400' : 'text-gray-800']"
+                  >
+                    <span>{{ form.district || 'Select District' }}</span>
+                    <svg class="w-4 h-4 text-gray-400 transition-transform" :class="districtDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                  </div>
+                  
+                  <Transition name="fade">
+                    <ul 
+                      v-if="districtDropdownOpen"
+                      class="absolute z-50 w-full mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl max-h-60 overflow-y-auto py-2 top-full left-0 dropdown-scroll"
+                    >
+                      <li 
+                        v-for="district in Object.keys(districtsData)" 
+                        :key="district"
+                        @click="selectDistrict(district)"
+                        class="px-5 py-2.5 text-sm text-gray-800 hover:bg-gray-50 cursor-pointer transition-colors"
+                        :class="form.district === district ? 'bg-blue-50 text-[#2FA4D9] font-medium' : ''"
+                      >
+                        {{ district }}
+                      </li>
+                    </ul>
+                  </Transition>
+                </div>
               </div>
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-1.5 dropdown-container">
                 <label class="text-sm font-semibold text-gray-700">Municipality</label>
-                <input 
-                  v-model="form.municipality"
-                  type="text" 
-                  placeholder="eg. Kathmandu Municipality"
-                  required
-                   class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
-                />
+                <div class="relative w-full">
+                  <div 
+                    @click="if(form.district) { municipalityDropdownOpen = !municipalityDropdownOpen; districtDropdownOpen = false }"
+                    :class="['w-full bg-white border-none rounded-full px-5 py-3 text-sm focus:outline-none transition-all flex justify-between items-center border border-transparent', !form.district ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-gray-200', municipalityDropdownOpen ? 'border-[#2FA4D9] ring-1 ring-[#2FA4D9]' : '', form.municipality === '' ? 'text-gray-400' : 'text-gray-800']"
+                  >
+                    <span class="truncate pr-4">{{ form.municipality || 'Select Municipality' }}</span>
+                    <svg class="w-4 h-4 text-gray-400 shrink-0 transition-transform" :class="municipalityDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                  </div>
+
+                  <Transition name="fade">
+                    <ul 
+                      v-if="municipalityDropdownOpen"
+                      class="absolute z-50 w-full mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl max-h-60 overflow-y-auto py-2 top-full left-0 dropdown-scroll"
+                    >
+                      <li 
+                        v-for="municipality in availableMunicipalities" 
+                        :key="municipality"
+                        @click="selectMunicipality(municipality)"
+                        class="px-5 py-2.5 text-sm text-gray-800 hover:bg-gray-50 cursor-pointer transition-colors"
+                        :class="form.municipality === municipality ? 'bg-blue-50 text-[#2FA4D9] font-medium' : ''"
+                      >
+                        {{ municipality }}
+                      </li>
+                    </ul>
+                  </Transition>
+                </div>
               </div>
             </div>
 
             <!-- Row 4: Visit Date -->
             <div class="flex flex-col gap-1.5 relative">
               <label class="text-sm font-semibold text-gray-700">Visit Date</label>
-              <div class="relative w-full">
+              <div class="relative w-full cursor-pointer" @click="openDatePicker">
                 <input
+                  ref="dateInputRef"
                   v-model="form.date"
                   type="datetime-local"
                   required
@@ -164,7 +203,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
+import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue';
 import visitIllustration from "@/assets/img/visit_illustration.png";
 
 const form = reactive({
@@ -175,6 +214,146 @@ const form = reactive({
   municipality: '',
   date: '',
   description: ''
+});
+
+const dateInputRef = ref<HTMLInputElement | null>(null)
+
+const openDatePicker = () => {
+  dateInputRef.value?.showPicker()
+}
+
+const districtsData: Record<string, string[]> = {
+
+  // === PROVINCE 1 (Koshi Province) ===
+  'Taplejung': ['Phungling Municipality', 'Sidingba Rural Municipality', 'Meringden Rural Municipality', 'Mikwakhola Rural Municipality', 'Phaktanglung Rural Municipality', 'Maiwakhola Rural Municipality', 'Sirijangha Rural Municipality', 'Pathivara Yangwarak Rural Municipality'],
+  'Panchthar': ['Phidim Municipality', 'Hilihang Rural Municipality', 'Tumbewa Rural Municipality', 'Miklajung Rural Municipality', 'Kummayak Rural Municipality', 'Phalelung Rural Municipality', 'Yangwarak Rural Municipality'],
+  'Ilam': ['Ilam Municipality', 'Deumai Municipality', 'Mai Municipality', 'Suryodaya Municipality', 'Chulachuli Rural Municipality', 'Rong Rural Municipality', 'Sandakpur Rural Municipality', 'Maijogmai Rural Municipality', 'Mangsebung Rural Municipality'],
+  'Jhapa': ['Mechinagar Municipality', 'Bhadrapur Municipality', 'Birtamod Municipality', 'Damak Municipality', 'Kankai Municipality', 'Shivasatakshi Municipality', 'Arjundhara Municipality', 'Gauradaha Municipality', 'Haldibari Municipality', 'Kamal Rural Municipality', 'Budhabare Rural Municipality', 'Jhapa Rural Municipality'],
+  'Morang': ['Biratnagar Metropolitan City', 'Urlabari Municipality', 'Pathari Shanischare Municipality', 'Sundarharaicha Municipality', 'Belbari Municipality', 'Letang Municipality', 'Rangeli Municipality', 'Ratuwamai Municipality', 'Budhiganga Rural Municipality', 'Gramthan Rural Municipality', 'Katahari Rural Municipality', 'Kerabari Rural Municipality', 'Miklajung Rural Municipality'],
+  'Sunsari': ['Inaruwa Municipality', 'Dharan Sub-Metropolitan City', 'Itahari Sub-Metropolitan City', 'Duhabi Municipality', 'Barahkshetra Municipality', 'Ramdhuni Municipality', 'Harinagar Rural Municipality', 'Koshi Rural Municipality', 'Bhokraha Narsingh Rural Municipality', 'Gadhi Rural Municipality'],
+  'Dhankuta': ['Dhankuta Municipality', 'Pakhribas Municipality', 'Mahalaxmi Municipality', 'Sangurigadhi Rural Municipality', 'Chhathar Jorpati Rural Municipality', 'Shahidbhumi Rural Municipality'],
+  'Terhathum': ['Myanglung Municipality', 'Laligurans Municipality', 'Phedap Rural Municipality', 'Chhathar Rural Municipality', 'Aathrai Tribeni Rural Municipality'],
+  'Sankhuwasabha': ['Khandbari Municipality', 'Chainpur Municipality', 'Dharmadevi Municipality', 'Madi Municipality', 'Panchkhapan Municipality', 'Bhotkhola Rural Municipality', 'Chichila Rural Municipality', 'Makalu Rural Municipality', 'Sabhapokhari Rural Municipality'],
+  'Bhojpur': ['Bhojpur Municipality', 'Shadananda Municipality', 'Arun Rural Municipality', 'Hatuwagadhi Rural Municipality', 'Pauwadungma Rural Municipality', 'Ramprasad Rai Rural Municipality', 'Salpasilichho Rural Municipality', 'Tyamke Yuwa Rural Municipality'],
+  'Solukhumbu': ['Solu Dudhkunda Municipality', 'Namche Rural Municipality', 'Sotang Rural Municipality', 'Thulung Dudhkoshi Rural Municipality', 'Mapya Dudhkoshi Rural Municipality', 'Necha Salyan Rural Municipality', 'Likhu Pike Rural Municipality', 'Mahakulung Rural Municipality', 'Khumbupasanglahmu Rural Municipality'],
+  'Okhaldhunga': ['Okhaldhunga Municipality', 'Siddhicharan Municipality', 'Champadevi Rural Municipality', 'Chisankhugadhi Rural Municipality', 'Khijidemba Rural Municipality', 'Molung Rural Municipality', 'Sunkoshi Rural Municipality'],
+  'Khotang': ['Diktel Rupakot Majhuwagadhi Municipality', 'Halesi Tuwachung Municipality', 'Khotehang Rural Municipality', 'Ainselukhark Rural Municipality', 'Barahpokhari Rural Municipality', 'Diprung Chuichumba Rural Municipality', 'Jantedhunga Rural Municipality', 'Kepilasgadhi Rural Municipality', 'Rawabesi Rural Municipality', 'Sakela Rural Municipality'],
+  'Udayapur': ['Triyuga Municipality', 'Katari Municipality', 'Chaudandigadhi Municipality', 'Belaka Municipality', 'Udayapurgadhi Rural Municipality', 'Tapli Rural Municipality', 'Rautamai Rural Municipality'],
+
+  // === PROVINCE 2 (Madhesh Province) ===
+  'Saptari': ['Rajbiraj Municipality', 'Kanchanrup Municipality', 'Dakneshwori Municipality', 'Shambhunath Municipality', 'Hanumannagar Kankalini Municipality', 'Surunga Municipality', 'Balan-Bihul Rural Municipality', 'Bishnupur Rural Municipality', 'Chhinnamasta Rural Municipality', 'Mahadeva Rural Municipality', 'Rupani Rural Municipality', 'Tilathi Koiladi Rural Municipality', 'Tirhut Rural Municipality'],
+  'Siraha': ['Siraha Municipality', 'Lahan Municipality', 'Dhangadhimai Municipality', 'Golbazar Municipality', 'Mirchaiya Municipality', 'Karjanha Municipality', 'Sukhipur Municipality', 'Arnama Rural Municipality', 'Aurahi Rural Municipality', 'Bariyarpatti Rural Municipality', 'Bhagawanpur Rural Municipality', 'Bishnupur Rural Municipality', 'Kalyanpur Rural Municipality', 'Lakshmipur Patari Rural Municipality', 'Mahuwa Rural Municipality', 'Naraha Rural Municipality', 'Nawarajpur Rural Municipality', 'Sakhuwa Prasauni Rural Municipality'],
+  'Dhanusa': ['Janakpur Sub-Metropolitan City', 'Dhanusadham Municipality', 'Mithila Municipality', 'Sahidnagar Municipality', 'Chhireshwornath Municipality', 'Ganeshman Charnath Municipality', 'Hansapur Municipality', 'Kamala Municipality', 'Mithila Bihari Municipality', 'Nagarain Municipality', 'Bideha Rural Municipality', 'Dhanauji Rural Municipality', 'Janaknandini Rural Municipality', 'Lakshminiya Rural Municipality', 'Mukhiyapatti Musharniya Rural Municipality', 'Shankarpur Rural Municipality', 'Vishnu Rural Municipality'],
+  'Mahottari': ['Jaleshwar Municipality', 'Bardibas Municipality', 'Gaushala Municipality', 'Loharpatti Municipality', 'Manara Shiswa Municipality', 'Matihani Municipality', 'Ramgopalpur Municipality', 'Aurahi Rural Municipality', 'Balwa Rural Municipality', 'Bhangaha Rural Municipality', 'Ekdanra Rural Municipality', 'Mahottari Rural Municipality', 'Pipra Rural Municipality', 'Samsi Rural Municipality', 'Sonama Rural Municipality'],
+  'Sarlahi': ['Malangawa Municipality', 'Barahathawa Municipality', 'Haripur Municipality', 'Hariwan Municipality', 'Ishworpur Municipality', 'Kaudena Rural Municipality', 'Basbariya Rural Municipality', 'Balara Rural Municipality', 'Brahmapuri Rural Municipality', 'Chakraghatta Rural Municipality', 'Chandranagar Rural Municipality', 'Dhankaul Rural Municipality', 'Godaita Rural Municipality', 'Haripurwa Rural Municipality', 'Lalbandi Municipality', 'Parsa Rural Municipality', 'Ramnagar Rural Municipality', 'Bishnu Rural Municipality'],
+  'Rautahat': ['Gaur Municipality', 'Baudhimai Municipality', 'Brindaban Municipality', 'Chandrapur Municipality', 'Dewahi Gonahi Municipality', 'Garuda Municipality', 'Gadhimai Municipality', 'Gujara Municipality', 'Ishanath Municipality', 'Katahariya Municipality', 'Madhav Narayan Municipality', 'Maulapur Municipality', 'Paroha Municipality', 'Phatuwa Bijayapur Municipality', 'Rajdevi Municipality', 'Rajpur Municipality', 'Durga Bhagwati Rural Municipality', 'Yamunamai Rural Municipality'],
+  'Bara': ['Kalaiya Sub-Metropolitan City', 'Jitpur Simara Sub-Metropolitan City', 'Nijgadh Municipality', 'Prasauni Municipality', 'Devtal Municipality', 'Karaiyamai Municipality', 'Pheta Rural Municipality', 'Adarsha Kotwal Rural Municipality', 'Baragadhi Rural Municipality', 'Bawani Rural Municipality', 'Bishrampur Rural Municipality', 'Chakrabarti Rural Municipality', 'Chhireshwor Rural Municipality', 'Kolhabi Rural Municipality', 'Mahagadhimai Municipality', 'Parwanipur Rural Municipality', 'Pacharauta Rural Municipality', 'Simraungadh Rural Municipality', 'Suwarna Rural Municipality'],
+  'Parsa': ['Birgunj Metropolitan City', 'Bahudarmai Municipality', 'Parsagadhi Municipality', 'Pokhariya Municipality', 'Bindabasini Rural Municipality', 'Chhireshwor Nirmal Rural Municipality', 'Dhobini Rural Municipality', 'Jagarnathpur Rural Municipality', 'Jirabhawani Rural Municipality', 'Kalikamai Rural Municipality', 'Pakahamainpur Rural Municipality', 'Paterwasugauli Rural Municipality', 'Pipladi Rural Municipality', 'Sakhuwa Prasauni Rural Municipality', 'Saugyam Rural Municipality', 'Thori Rural Municipality'],
+
+  // === BAGMATI PROVINCE ===
+  'Kathmandu': ['Kathmandu Metropolitan City', 'Kirtipur Municipality', 'Gokarneshwor Municipality', 'Chandragiri Municipality', 'Tokha Municipality', 'Tarakeshwar Municipality', 'Budhanilkantha Municipality', 'Kageshwori Manohara Municipality', 'Nagarjun Municipality', 'Shankharapur Municipality'],
+  'Lalitpur': ['Lalitpur Metropolitan City', 'Godawari Municipality', 'Mahalaxmi Municipality', 'Bagmati Rural Municipality', 'Konjyosom Rural Municipality'],
+  'Bhaktapur': ['Bhaktapur Municipality', 'Suryabinayak Municipality', 'Madhyapur Thimi Municipality', 'Changunarayan Municipality'],
+  'Sindhupalchok': ['Chautara Sangachokgadhi Municipality', 'Melamchi Municipality', 'Bahrabise Municipality', 'Barhabise Municipality', 'Bhotekoshi Rural Municipality', 'Helambu Rural Municipality', 'Indrawati Rural Municipality', 'Jugal Rural Municipality', 'Lisankhu Pakhar Rural Municipality', 'Panchpokhari Thangpal Rural Municipality', 'Sunkoshi Rural Municipality', 'Tripurasundari Rural Municipality'],
+  'Kavrepalanchok': ['Dhulikhel Municipality', 'Banepa Municipality', 'Panauti Municipality', 'Nala Rural Municipality', 'Bethanchok Rural Municipality', 'Bhumlu Rural Municipality', 'Chaurideurali Rural Municipality', 'Khanikhola Rural Municipality', 'Mahabharat Rural Municipality', 'Mandandeupur Rural Municipality', 'Namobuddha Municipality', 'Panchkhal Municipality', 'Roshi Rural Municipality', 'Temal Rural Municipality'],
+  'Rasuwa': ['Uttargaya Rural Municipality', 'Aamachhodingmo Rural Municipality', 'Kalika Rural Municipality', 'Gosaikunda Rural Municipality', 'Naukunda Rural Municipality'],
+  'Nuwakot': ['Bidur Municipality', 'Belkotgadhi Municipality', 'Dupcheshwar Rural Municipality', 'Kakani Rural Municipality', 'Kispang Rural Municipality', 'Likhu Rural Municipality', 'Myagang Rural Municipality', 'Panchakanya Rural Municipality', 'Shivapuri Rural Municipality', 'Suryagadhi Rural Municipality', 'Tadi Rural Municipality', 'Tarkeshwar Rural Municipality'],
+  'Dhading': ['Nilkantha Municipality', 'Dhunibesi Municipality', 'Gajuri Rural Municipality', 'Gangajamuna Rural Municipality', 'Galchi Rural Municipality', 'Jwalamukhi Rural Municipality', 'Khaniyabash Rural Municipality', 'Netrawati Dabjong Rural Municipality', 'Rubi Valley Rural Municipality', 'Siddhalek Rural Municipality', 'Thakre Rural Municipality', 'Tripura Sundari Rural Municipality'],
+  'Makwanpur': ['Hetauda Sub-Metropolitan City', 'Thaha Municipality', 'Bhimphedi Rural Municipality', 'Bagmati Rural Municipality', 'Bakaiya Rural Municipality', 'Kailash Rural Municipality', 'Manahari Rural Municipality', 'Makwanpurgadhi Rural Municipality', 'Indrasarowar Rural Municipality', 'Raksirang Rural Municipality'],
+  'Ramechhap': ['Manthali Municipality', 'Ramechhap Municipality', 'Doramba Rural Municipality', 'Gokulganga Rural Municipality', 'Khandadevi Rural Municipality', 'Khimti Rural Municipality', 'Likhu Tamakoshi Rural Municipality', 'Sunapati Rural Municipality'],
+  'Dolakha': ['Bhimeshwar Municipality', 'Jiri Municipality', 'Baiteshwar Rural Municipality', 'Bigu Rural Municipality', 'Gaurishankar Rural Municipality', 'Kalinchok Rural Municipality', 'Melung Rural Municipality', 'Sailung Rural Municipality', 'Tamakoshi Rural Municipality'],
+  'Sindhuli': ['Kamalamai Municipality', 'Dudhauli Municipality', 'Golanjor Rural Municipality', 'Hariharpurgadhi Rural Municipality', 'Marin Rural Municipality', 'Phikkal Rural Municipality', 'Sunkoshi Rural Municipality', 'Tinpatan Rural Municipality'],
+  'Chitwan': ['Bharatpur Metropolitan City', 'Ratnanagar Municipality', 'Rapti Municipality', 'Khairahani Municipality', 'Kalika Municipality', 'Madi Municipality', 'Ichchhakamana Rural Municipality'],
+
+  // === GANDAKI PROVINCE ===
+  'Kaski': ['Pokhara Metropolitan City', 'Annapurna Rural Municipality', 'Machhapuchchhre Rural Municipality', 'Madi Rural Municipality', 'Rupa Rural Municipality'],
+  'Tanahun': ['Bhanu Municipality', 'Vyas Municipality', 'Shuklagandaki Municipality', 'Byas Municipality', 'Bandipur Rural Municipality', 'Ghiring Rural Municipality', 'Myagde Rural Municipality', 'Rhishing Rural Municipality', 'Rishing Rural Municipality', 'Devghat Rural Municipality', 'Anbukhaireni Rural Municipality'],
+  'Syangja': ['Waling Municipality', 'Putalibazar Municipality', 'Chapakot Municipality', 'Arjunchaupari Rural Municipality', 'Aandhikhola Rural Municipality', 'Biruwa Rural Municipality', 'Harinas Rural Municipality', 'Kaligandaki Rural Municipality', 'Phedikhola Rural Municipality'],
+  'Lamjung': ['Besishahar Municipality', 'Madhya Nepal Municipality', 'Rainas Municipality', 'Sundarbazar Municipality', 'Dordi Rural Municipality', 'Dudhpokhari Rural Municipality', 'Kwholasothar Rural Municipality', 'Marsyangdi Rural Municipality'],
+  'Gorkha': ['Gorkha Municipality', 'Palungtar Municipality', 'Arughat Rural Municipality', 'Arpak Dudhpokhari Rural Municipality', 'Bhimsen Gorkha Rural Municipality', 'Barpak Sulikot Rural Municipality', 'Chum Nubri Rural Municipality', 'Dharche Rural Municipality', 'Gandaki Rural Municipality', 'Sulikot Rural Municipality', 'Tsum Nubri Rural Municipality'],
+  'Manang': ['Chame Rural Municipality', 'Narphu Rural Municipality', 'Narshon Rural Municipality', 'Nasong Rural Municipality'],
+  'Mustang': ['Lomanthang Rural Municipality', 'Thasang Rural Municipality', 'Dalome Rural Municipality', 'Gharapjhong Rural Municipality', 'Waragung Muktikhsetra Rural Municipality'],
+  'Myagdi': ['Beni Municipality', 'Annapurna Rural Municipality', 'Dhaulagiri Rural Municipality', 'Mangala Rural Municipality', 'Malika Rural Municipality', 'Raghuganga Rural Municipality'],
+  'Baglung': ['Baglung Municipality', 'Dhorpatan Municipality', 'Bareng Rural Municipality', 'Badhakaastala Rural Municipality', 'Galkot Municipality', 'Jaimuni Municipality', 'Kanthekhola Rural Municipality', 'Nisikhola Rural Municipality', 'Tara Hill Rural Municipality', 'Taman Khola Rural Municipality'],
+  'Parbat': ['Kushma Municipality', 'Phalewas Municipality', 'Bihadi Rural Municipality', 'Jaljala Rural Municipality', 'Modi Rural Municipality', 'Mahashila Rural Municipality', 'Painyu Rural Municipality'],
+  'Nawalpur': ['Kawasoti Municipality', 'Devchuli Municipality', 'Bulingtar Rural Municipality', 'Gaindakot Municipality', 'Hupsekot Municipality', 'Madhyabindu Municipality', 'Baudikhel Rural Municipality'],
+  'Nawalparasi (East)': ['Kawasoti Municipality', 'Devchuli Municipality', 'Bulingtar Rural Municipality', 'Gaindakot Municipality', 'Hupsekot Municipality', 'Madhyabindu Municipality'],
+
+  // === LUMBINI PROVINCE ===
+  'Rupandehi': ['Butwal Sub-Metropolitan City', 'Bhairahawa (Siddharthanagar) Municipality', 'Tilottama Municipality', 'Devdaha Municipality', 'Lumbini Sanskritik Municipality', 'Marchawari Rural Municipality', 'Maya Devi Rural Municipality', 'Omsatiya Rural Municipality', 'Rohini Rural Municipality', 'Sammarimai Rural Municipality', 'Siyari Rural Municipality', 'Suddhodhan Rural Municipality', 'Kotahimai Rural Municipality', 'Gaidahawa Rural Municipality', 'Kanchan Rural Municipality', 'Mayadevi Rural Municipality', 'Sainamaina Municipality', 'Shudhodhan Rural Municipality', 'Millard Union Rural Municipality'],
+  'Kapilvastu': ['Kapilvastu Municipality', 'Banganga Municipality', 'Buddhabhumi Municipality', 'Bijaynagar Rural Municipality', 'Krishnanagar Municipality', 'Maharajgunj Municipality', 'Mayadevi Rural Municipality', 'Shivaraj Municipality', 'Suddhodhan Rural Municipality', 'Yashodhara Rural Municipality'],
+  'Nawalparasi (West)': ['Sunwal Municipality', 'Palhi Nandan Rural Municipality', 'Pratappur Rural Municipality', 'Ramgram Municipality', 'Sarawal Rural Municipality', 'Susta Rural Municipality'],
+  'Arghakhanchi': ['Sandhikharka Municipality', 'Sitganga Municipality', 'Bhumikasthan Municipality', 'Chhatradev Rural Municipality', 'Malarani Rural Municipality', 'Panini Rural Municipality'],
+  'Gulmi': ['Resunga Municipality', 'Musikot Municipality', 'Chandrakot Rural Municipality', 'Chatrakot Rural Municipality', 'Dhurkot Rural Municipality', 'Gulmidarbar Rural Municipality', 'Isma Rural Municipality', 'Kaligandaki Rural Municipality', 'Malika Rural Municipality', 'Ruru Rural Municipality', 'Satyawati Rural Municipality'],
+  'Palpa': ['Tansen Municipality', 'Rampur Municipality', 'Bagnaskali Rural Municipality', 'Mathagadhi Rural Municipality', 'Naubahini Rural Municipality', 'Nisdi Rural Municipality', 'Purbakhola Rural Municipality', 'Rainadevi Chhahara Rural Municipality', 'Ribdikot Rural Municipality', 'Rivan Rural Municipality', 'Tinau Rural Municipality'],
+  'Dang': ['Tulsipur Sub-Metropolitan City', 'Ghorahi Sub-Metropolitan City', 'Lamahi Municipality', 'Banglachuli Rural Municipality', 'Dangisharan Rural Municipality', 'Gadhawa Rural Municipality', 'Rajpur Rural Municipality', 'Rapti Rural Municipality', 'Shantinagar Rural Municipality', 'Babai Rural Municipality'],
+  'Pyuthan': ['Pyuthan Municipality', 'Sworgadwary Municipality', 'Airawati Rural Municipality', 'Gaumukhi Rural Municipality', 'Jhimruk Rural Municipality', 'Lungri Rural Municipality', 'Mandavi Rural Municipality', 'Naubahini Rural Municipality', 'Sarumarani Rural Municipality'],
+  'Rolpa': ['Rolpa Municipality', 'Libang Municipality', 'Duikholi Rural Municipality', 'Gangadeva Rural Municipality', 'Madi Rural Municipality', 'Pariwartan Rural Municipality', 'Runtigadhi Rural Municipality', 'Sanibheri Rural Municipality', 'Sunchhahari Rural Municipality', 'Tribeni Rural Municipality'],
+  'Eastern Rukum': ['Putha Uttarganga Rural Municipality', 'Sisne Rural Municipality'],
+  'Banke': ['Nepalgunj Sub-Metropolitan City', 'Kohalpur Municipality', 'Baijnath Rural Municipality', 'Duduwa Rural Municipality', 'Janki Rural Municipality', 'Khajura Rural Municipality', 'Narainapur Rural Municipality', 'Rapti Sonari Rural Municipality'],
+  'Bardiya': ['Gulariya Municipality', 'Madhuwan Municipality', 'Rajapur Municipality', 'Thakurbaba Municipality', 'Badhaiyatal Rural Municipality', 'Bansgadhi Municipality', 'Barbardiya Municipality', 'Geruwa Rural Municipality'],
+
+  // === KARNALI PROVINCE ===
+  'Surkhet': ['Birendranagar Municipality', 'Bheriganga Municipality', 'Gurbhakot Municipality', 'Lekbeshi Municipality', 'Chaukune Rural Municipality', 'Chingad Rural Municipality', 'Barahatal Rural Municipality', 'Panchapuri Municipality', 'Simta Rural Municipality'],
+  'Dailekh': ['Narayan Municipality', 'Dullu Municipality', 'Aathabis Municipality', 'Chamunda Bindrasaini Municipality', 'Bhairabi Rural Municipality', 'Dungeshwar Rural Municipality', 'Gurans Rural Municipality', 'Mahabu Rural Municipality', 'Naumule Rural Municipality', 'Thatikandh Rural Municipality'],
+  'Jajarkot': ['Bheri Municipality', 'Chhedagad Municipality', 'Barekot Rural Municipality', 'Junichande Rural Municipality', 'Kuse Rural Municipality', 'Nalagad Municipality', 'Shiwalaya Rural Municipality', 'Tribeni Rural Municipality'],
+  'Western Rukum': ['Musikot Municipality', 'Aathbiskot Municipality', 'Banfikot Rural Municipality', 'Bhume Rural Municipality', 'Chaurjahari Municipality', 'Maikot Rural Municipality', 'Sani Triveni Rural Municipality'],
+  'Salyan': ['Bangad Kupinde Municipality', 'Sharada Municipality', 'Bagchaur Municipality', 'Darma Rural Municipality', 'Kalimati Rural Municipality', 'Kapurkot Rural Municipality', 'Kumakh Rural Municipality', 'Siddha Kumakh Rural Municipality', 'Tribune Rural Municipality'],
+  'Dolpa': ['Thuli Bheri Municipality', 'Dunai Municipality', 'Chharka Tangsong Rural Municipality', 'Dolpa Buddha Rural Municipality', 'Jagadulla Rural Municipality', 'Kaike Rural Municipality', 'Mudkechula Rural Municipality', 'Shey Phoksundo Rural Municipality', 'Tripurasundari Rural Municipality'],
+  'Mugu': ['Chhayanath Rara Municipality', 'Khatyad Rural Municipality', 'Mugum Karmarong Rural Municipality', 'Soru Rural Municipality'],
+  'Humla': ['Simkot Rural Municipality', 'Adanchuli Rural Municipality', 'Chankheli Rural Municipality', 'Kharpunath Rural Municipality', 'Namkha Rural Municipality', 'Sarkegad Rural Municipality', 'Tanjakot Rural Municipality'],
+  'Jumla': ['Chandannath Municipality', 'Guthichaur Rural Municipality', 'Hima Rural Municipality', 'Kanaka Sundari Rural Municipality', 'Patarasi Rural Municipality', 'Sinja Rural Municipality', 'Tatopani Rural Municipality', 'Tila Rural Municipality'],
+  'Kalikot': ['Khandachakra Municipality', 'Maharakot Rural Municipality', 'Palata Rural Municipality', 'Pachaljharana Rural Municipality', 'Raskot Municipality', 'Sanni Triveni Rural Municipality', 'Shubha Kalika Municipality', 'Tilagufa Municipality'],
+
+  // === SUDURPASHCHIM PROVINCE ===
+  'Kailali': ['Dhangadhi Sub-Metropolitan City', 'Tikapur Municipality', 'Godawari Municipality', 'Bhajani Municipality', 'Ghodaghodi Municipality', 'Jorayal Rural Municipality', 'Kailari Rural Municipality', 'Bardagoriya Rural Municipality', 'Chure Rural Municipality', 'Gauriganga Municipality', 'Janaki Rural Municipality', 'Lamki Chuha Municipality', 'Mohanyal Rural Municipality', 'Pachferi Rural Municipality'],
+  'Kanchanpur': ['Mahendranagar Municipality', 'Belauri Municipality', 'Bhimdatta Municipality', 'Punarbas Municipality', 'Shuklaphanta Municipality', 'Bedkot Municipality', 'Laljhadi Rural Municipality', 'Krishnapur Municipality', 'Beldandi Rural Municipality', 'Nawadurga Rural Municipality'],
+  'Dadeldhura': ['Amargadhi Municipality', 'Parashuram Municipality', 'Aalital Rural Municipality', 'Bhageshwar Rural Municipality', 'Ganyapadhura Rural Municipality', 'Navadurga Rural Municipality', 'Ajayameru Rural Municipality'],
+  'Doti': ['Dipayal Silgadhi Municipality', 'Shikhar Municipality', 'Aadarsha Rural Municipality', 'Badikedar Rural Municipality', 'Bogtan Fudsil Rural Municipality', 'Jorayal Rural Municipality', 'K.I. Singh Rural Municipality', 'Purbichauki Rural Municipality', 'Sayal Rural Municipality'],
+  'Achham': ['Mangalsen Municipality', 'Camadanda Rural Municipality', 'Dhakari Rural Municipality', 'Bannigadhi Jayagadh Rural Municipality', 'Mellekh Rural Municipality', 'Panchadeval Binayak Municipality', 'Ramaroshan Rural Municipality', 'Sanfebagar Municipality', 'Turmakhand Rural Municipality'],
+  'Bajura': ['Budhinanda Municipality', 'Badimalika Municipality', 'Himali Rural Municipality', 'Jagannath Rural Municipality', 'Khaptad Chhededaha Rural Municipality', 'Pandusain Rural Municipality', 'Swami Kartik Khapar Rural Municipality', 'Triveni Rural Municipality'],
+  'Bajhang': ['Bungal Municipality', 'Bitthadchir Rural Municipality', 'Chhanna Rural Municipality', 'Durgathali Rural Municipality', 'Jayaprithvi Municipality', 'Kedarsyu Rural Municipality', 'Khaptadchhanna Rural Municipality', 'Masta Rural Municipality', 'Saipal Rural Municipality', 'Surma Rural Municipality', 'Talkot Rural Municipality', 'Thalara Rural Municipality'],
+  'Baitadi': ['Dasharathchand Municipality', 'Patan Municipality', 'Dilasaini Rural Municipality', 'Dogdakedar Rural Municipality', 'Melauli Rural Municipality', 'Purchaudi Municipality', 'Shivanath Rural Municipality', 'Sigas Rural Municipality', 'Surnaya Rural Municipality'],
+  'Darchula': ['Shailyashikhar Municipality', 'Naugad Rural Municipality', 'Duhun Rural Municipality', 'Apihimal Rural Municipality', 'Marma Rural Municipality', 'Malikarjun Rural Municipality', 'Lekam Rural Municipality', 'Byas Rural Municipality'],
+};
+
+const availableMunicipalities = computed(() => {
+  return form.district ? districtsData[form.district] || [] : [];
+});
+
+watch(() => form.district, () => {
+  form.municipality = '';
+});
+
+// Custom dropdown logic
+const districtDropdownOpen = ref(false);
+const municipalityDropdownOpen = ref(false);
+
+const selectDistrict = (district: string) => {
+  form.district = district;
+  districtDropdownOpen.value = false;
+};
+
+const selectMunicipality = (municipality: string) => {
+  form.municipality = municipality;
+  municipalityDropdownOpen.value = false;
+};
+
+// Close dropdowns when clicking outside
+const closeDropdowns = (e: MouseEvent) => {
+  const target = e.target as HTMLElement;
+  if (!target.closest('.dropdown-container')) {
+    districtDropdownOpen.value = false;
+    municipalityDropdownOpen.value = false;
+  }
+};
+
+onMounted(() => {
+  document.addEventListener('click', closeDropdowns);
+});
+
+onUnmounted(() => {
+  document.removeEventListener('click', closeDropdowns);
 });
 
 const submitting = ref(false);
@@ -229,5 +408,31 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   color: #2FA4D9;
   cursor: pointer;
   padding: 4px;
+}
+
+/* Custom Dropdown Animations */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* Custom Scrollbar for Dropdowns */
+.dropdown-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dropdown-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+.dropdown-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
 }
 </style>
