@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-gray-50 rounded-[32px] p-6 sm:p-10 h-fit shadow-md">
+  <div class="bg-gray-50 rounded-[32px] p-6 sm:p-10 h-fit">
     <!-- Form State -->
     <div v-if="!isSubmitted">
       <div class="H1 text-natural-800 tracking-wide uppercase">{{ heading }}</div>
