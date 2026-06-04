@@ -168,7 +168,7 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'Journey to Achievement',
     thumbnail: thumb1,
     duration: '4:12',
-    youtubeId: '0tsyCc5862Q', // Replace with actual YouTube video ID
+    youtubeId: '0tsyCc5862Q', 
   },
   {
     id: 2,
@@ -178,28 +178,28 @@ const stories: SuccessStory[] = [
     videoSubtitle: 'The Future of Education',
     thumbnail: thumb2,
     duration: '2:19',
-    youtubeId: 'bZpNfp7CIlQ', // Replace with actual YouTube video ID
+    youtubeId: 'bZpNfp7CIlQ', 
   },
-  // {
-  //   id: 3,
-  //   name: 'Dawa Lama',
-  //   school: 'Pathibhara Secondary School',
-  //   videoTitle: 'Unlocking Potential',
-  //   videoSubtitle: 'The Path to Success',
-  //   thumbnail: thumb3,
-  //   duration: '1:20',
-  //   youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
-  // },
-  // {
-  //   id: 4,
-  //   name: 'Maya Sherpa',
-  //   school: 'Kalika Secondary School',
-  //   videoTitle: 'Changing Lives Through Education',
-  //   videoSubtitle: 'Real Stories, Real Impact',
-  //   thumbnail: thumb4,
-  //   duration: '3:06',
-  //   youtubeId: 'dQw4w9WgXcQ', // Replace with actual YouTube video ID
-  // },
+  {
+    id: 3,
+    name: 'Dawa Lama',
+    school: 'Pathibhara Secondary School',
+    videoTitle: 'Unlocking Potential',
+    videoSubtitle: 'The Path to Success',
+    thumbnail: thumb3,
+    duration: '1:20',
+    youtubeId: 'IPaOxXp4eBA', 
+  },
+  {
+    id: 4,
+    name: 'Maya Sherpa',
+    school: 'Kalika Secondary School',
+    videoTitle: 'Changing Lives Through Education',
+    videoSubtitle: 'Real Stories, Real Impact',
+    thumbnail: thumb4,
+    duration: '3:06',
+    youtubeId: 'nPrqMmzRf8c', 
+  },
 ];
 
 const activeStory = ref<SuccessStory | null>(null);

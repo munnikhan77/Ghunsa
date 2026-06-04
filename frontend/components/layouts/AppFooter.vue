@@ -162,10 +162,10 @@ import tiktokIcon from 'assets/svgs/tiktok.png'
 import youtubeIcon from 'assets/svgs/youtube.png'
 
 const socialLinks = [
-  { icon: facebookIcon, alt: 'Facebook', to: 'https://facebook.com' },
+  { icon: facebookIcon, alt: 'Facebook', to: 'https://www.facebook.com/ghunsaghusa' },
   { icon: instagramIcon, alt: 'Instagram', to: 'https://instagram.com' },
-  { icon: tiktokIcon, alt: 'TikTok', to: 'https://tiktok.com' },
-  { icon: youtubeIcon, alt: 'YouTube', to: 'https://youtube.com' }
+  { icon: tiktokIcon, alt: 'TikTok', to: 'https://www.tiktok.com/@ghunsa.foundation' },
+  { icon: youtubeIcon, alt: 'YouTube', to: 'https://www.youtube.com/@GhunsaFoundation' }
 ]
 
 </script>
