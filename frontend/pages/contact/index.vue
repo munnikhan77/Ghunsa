@@ -96,7 +96,7 @@ import ContactForm from './contactForm.vue'
 
 const page = {
   title: 'Get in touch',
-  subtitle: 'A Long description will be written here',
+  subtitle: 'Let us know how we can help you today.',
 }
 
 const map = {

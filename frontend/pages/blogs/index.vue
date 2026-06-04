@@ -4,7 +4,7 @@
     <div class="text-center">
       <h1 class="D2  text-black mb-3">Our Latest Blogs</h1>
       <p class="P2 text-neutral-500">
-        A Long description will be written here
+        Sharing stories, ideas, and experiences that inspire learning and growth.
       </p>
     </div>
 

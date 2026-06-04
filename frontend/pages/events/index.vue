@@ -2,7 +2,7 @@
   <div class="bg-[#FAFAFA] pt-12  lg:pt-20 ">
     <div class="text-center">
       <h1 class="D2 text-neutral-900 mb-3">Our Events</h1>
-      <p class="text-neutral-500 P1">A Long description will be written here</p>
+      <p class="text-neutral-500 P1">Through workshops and community programs, we support learning, growth, and opportunity for young minds.</p>
     </div>
 
     <div class="web-container mx-auto">
