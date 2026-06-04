@@ -8,14 +8,22 @@
     <div class="web-container mx-auto">
       <div
         v-if="displayedEvents.length"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-4"
         id="events-list"
+        :class="[
+          'gap-6 xl:gap-4',
+          displayedEvents.length <= 3 
+            ? 'flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch' 
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+        ]"
       >
         <NuxtLink
           v-for="event in displayedEvents"
           :key="`${currentPage}-${event.id}`"
           :to="`/events/${event.id}`"
-          class="block h-full outline-none"
+          :class="[
+            'block h-full outline-none',
+            displayedEvents.length <= 3 ? 'w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-12px)] flex-shrink-0' : ''
+          ]"
         >
           <EventCard
             :imageSrc="event.imageSrc"
@@ -67,7 +75,7 @@ const events = [
     title: 'घुन्सा फाउन्डेसनद्वारा विद्यार्थीहरूका लागि Career Counselling सम्पन्न',
     date: '२०८२',
     buttonLabel: 'थप जान्नुहोस्',
-    isFilled: true,
+    isFilled: false,
   },
   {
     id: 3,
