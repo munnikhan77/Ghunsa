@@ -141,7 +141,9 @@
       <div class="flex items-center gap-2 P3-M">
         <span>Designed & Developed By</span>
         <div>
-          <img src="assets/img/Footer/onWindow.png" alt="One Window"  class="w-[32px] h-[32px]"/>
+          <NuxtLink to="https://sociair.com/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/Footer/onWindow.png" alt="One Window"  class="w-[32px] h-[32px]"/>
+          </NuxtLink>
         </div>
         <span class="P3-M">One Window Pvt. Ltd.</span>
       </div>
