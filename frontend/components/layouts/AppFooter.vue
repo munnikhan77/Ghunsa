@@ -46,19 +46,19 @@
           </p>
         </div>
 
-        <!-- <div class="w-full lg:w-[460px] xl:w-[500px] flex-shrink-0">
+        <div class="w-full lg:w-[460px] xl:w-[500px] flex-shrink-0">
           <div
-            class="bg-white/10 backdrop-blur-md border border-white/20 rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl"
+            class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl"
           >
-            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
               <button
                 v-for="amount in presetAmounts"
                 :key="amount"
                 @click="selectAmount(amount)"
                 :class="[
-                  'py-2.5 px-1 rounded-full B3 transition-all duration-300 border flex items-center justify-center',
+                  'py-3 px-2 rounded-[16px] text-sm font-semibold transition-all duration-300 border flex items-center justify-center',
                   selectedAmount === amount
-                    ? 'bg-[#2C91C766] text-white shadow-md shadow-blue-500/30'
+                    ? 'bg-[#2FA4D9] text-white border-[#2FA4D9] shadow-md shadow-[#2FA4D9]/20'
                     : 'bg-transparent text-white border-white/30 hover:bg-white/10'
                 ]"
               >
@@ -66,32 +66,32 @@
               </button>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-4">
               <input
                 v-model="customAmount"
                 type="text"
                 placeholder="Rs. Custom Amount"
                 @focus="selectedAmount = null"
-                class="w-full bg-[#3B3D42]/80 border border-none rounded-full px-5 sm:px-6 py-3 sm:py-3.5 text-white placeholder-white/50 P3 focus:outline-none focus:ring-1 focus:ring-[#2196F3]"
+                class="w-full bg-[#3B3D42] border-none rounded-full px-5 sm:px-6 py-4 text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9]"
               />
             </div>
 
-            <div class="mb-5">
+            <div class="mb-6">
               <input
                 v-model="donorName"
                 type="text"
                 placeholder="Donor Name"
-                class="w-full bg-[#3B3D42]/80 border-none rounded-full px-5 sm:px-6 py-3 sm:py-3.5 text-white placeholder-white/50 P3 focus:outline-none focus:ring-1 focus:ring-[#2196F3]"
+                class="w-full bg-[#3B3D42] border-none rounded-full px-5 sm:px-6 py-4 text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-1 focus:ring-[#2FA4D9]"
               />
             </div>
 
             <button
-              class="w-full bg-primary hover:bg-[#1976D2] active:scale-[0.98] text-white B2 py-3 sm:py-3.5 rounded-full transition-all duration-200 shadow-lg hover:shadow-blue-500/40"
+              class="w-full bg-[#2FA4D9] hover:bg-[#258ab8] active:scale-[0.98] text-white font-bold text-base py-4 rounded-full transition-all duration-200 shadow-lg"
             >
               Donate Now
             </button>
           </div>
-        </div> -->
+        </div>
       </div>
 
       <div class="mt-12 sm:mt-16 lg:mt-20 w-full">
@@ -130,6 +130,20 @@
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Bottom Strip -->
+    <div class="relative z-20 w-full bg-[#2C91C7] py-4 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 flex flex-col sm:flex-row items-center justify-between text-[#FAFAFA] text-sm">
+      <div class="mb-2 sm:mb-0 P3-M">
+        © 2026 One Window Pvt. Ltd. All Rights Reserved.
+      </div>
+      <div class="flex items-center gap-2 P3-M">
+        <span>Designed & Developed By</span>
+        <div>
+          <img src="assets/img/Footer/onWindow.png" alt="One Window"  class="w-[32px] h-[32px]"/>
+        </div>
+        <span class="P3-M">One Window Pvt. Ltd.</span>
       </div>
     </div>
   </footer>

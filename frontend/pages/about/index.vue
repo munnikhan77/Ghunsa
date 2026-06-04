@@ -36,7 +36,7 @@ import diamondCorp from "~/assets/img/about/partners/diamond-corp.svg";
 
 const missionValuesData: MissionValuesData = {
   title: "Our Mission & Values",
-  subtitle: "A Long description will be written here",
+  subtitle: "Building a better future together.",
   description:
     "घुन्सा फाउन्डेसन नेपालमा शिक्षा र स्वास्थ्य क्षेत्र सुधार गर्न काम गरिरहेको एक गैर नाफामूलक संस्था हो, विशेष गरी ग्रामीण तथा दुर्गम समुदायहरूमा यस संस्थाले SEE परीक्षा दिने विद्यार्थीहरूलाई लक्षित गर्दै निःशुल्क अनलाइन SEE कक्षा, शैक्षिक मार्गदर्शन तथा डिजिटल अध्ययन सामग्री उपलब्ध गराउँदै आएको छ।",
   blockquote:
@@ -60,7 +60,7 @@ const visionExperienceData: VisionExperienceData = {
 
 const witnessChangeData: WitnessChangeData = {
   title: "Witness the change",
-  subtitle: "A Long description will be written here",
+  subtitle: "Stories of change, hope, and impact.",
   videos: [
     {
       id: "1",

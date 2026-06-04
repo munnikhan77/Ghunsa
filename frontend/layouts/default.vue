@@ -3,9 +3,7 @@
     <UiToaster />
 
     <div class="flex flex-col min-h-screen bg-white max-w-[100vw]">
-      <header>
-        <AppHeader />
-      </header>
+      <AppHeader />
 
       <main class=" flex-grow">
         <slot />
