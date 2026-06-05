@@ -44,6 +44,7 @@
 
         <!-- Left Arrow -->
         <button
+        v-if="slides.length > 1"
           @click="prevSlide(); restartAutoSlide()"
           class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90 z-10"
         >
@@ -54,6 +55,7 @@
 
         <!-- Right Arrow -->
         <button
+        v-if="slides.length > 1"
           @click="nextSlide(); restartAutoSlide()"
           class="absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#4197C399] hover:bg-white/50 backdrop-blur-md text-white transition-all shadow-lg active:scale-90 z-10"
         >
@@ -69,7 +71,7 @@
         ></div>
 
         <!-- Dots -->
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10" v-if="slides.length > 1">
           <button
             v-for="(slide, index) in slides"
             :key="slide.id"
@@ -86,14 +88,14 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-import photoshoot1 from '@/assets/img/photoshoot_1.png'
+import photoshoot1 from '@/assets/img/photoshoot1.jpg'
 import photoshoot2 from '@/assets/img/photoshoot_2.png'
 import photoshoot3 from '@/assets/img/photoshoot_3.png'
 
 const slides = [
   { id: 1, image: photoshoot1, alt: 'Photoshoot 1' },
-  { id: 2, image: photoshoot2, alt: 'Photoshoot 2' },
-  { id: 3, image: photoshoot3, alt: 'Photoshoot 3' },
+  // { id: 2, image: photoshoot2, alt: 'Photoshoot 2' },
+  // { id: 3, image: photoshoot3, alt: 'Photoshoot 3' },
 ]
 
 const currentIndex = ref(0)

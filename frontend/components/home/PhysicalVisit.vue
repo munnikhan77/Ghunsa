@@ -204,7 +204,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue';
-import visitIllustration from "@/assets/img/visit_illustration.png";
+import visitIllustration from "@/assets/img/physical_visit.jpg";
 
 const form = reactive({
   name: '',
