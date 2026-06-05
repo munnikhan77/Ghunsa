@@ -80,8 +80,8 @@ interface ImpactStat {
   bgClass: string;
 }
 
-const years = ['2080', '2081', '2082', '2083'];
-const selectedYear = ref('2080');
+const years = [ '2082', '2081', ];
+const selectedYear = ref('2082');
 
 // Structure data by year so it can be updated per year later
 const statsData: Record<string, ImpactStat[]> = {

@@ -143,7 +143,7 @@
 import { ref } from 'vue';
 
 // Import thumbnail images
-import thumb1 from '@/assets/img/success_story_1.png';
+import thumb1 from '@/assets/img/thumbnail1.jpg';
 import thumb2 from '@/assets/img/success_story_2.png';
 import thumb3 from '@/assets/img/success_story_3.png';
 import thumb4 from '@/assets/img/success_story_4.png';
@@ -162,13 +162,13 @@ interface SuccessStory {
 const stories: SuccessStory[] = [
   {
     id: 1,
-    name: 'Ravin Thapa',
-    school: 'Khumbu Secondary School',
+    name: 'Sudip Kumar Chaudhary',
+    school: 'Veena Vidya Mandir English Boarding School',
     videoTitle: 'SUCCESS STORY',
     videoSubtitle: 'Journey to Achievement',
     thumbnail: thumb1,
     duration: '4:12',
-    youtubeId: '0tsyCc5862Q', 
+    youtubeId: 's82KH3opJsU', 
   },
   {
     id: 2,
