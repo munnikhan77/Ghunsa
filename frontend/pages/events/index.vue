@@ -57,8 +57,8 @@ import blog1 from "~/assets/img/blogs/blog1.png";
 const currentPage = ref(1);
 const itemsPerPage = 8;
 import event1 from '@/assets/img/events/event1.png';
-import event2 from '@/assets/img/events/event2.png';
-import event3 from '@/assets/img/events/event3.png';
+import event2 from '@/assets/img/events/event5.png';
+import event3 from '@/assets/img/events/image8.png';
 
 const events = [
   {
