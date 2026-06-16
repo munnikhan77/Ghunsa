@@ -14,7 +14,7 @@
       <!-- Stories Grid -->
       <div :class="['grid gap-4', stories.length === 1 ? 'grid-cols-1 max-w-sm mx-auto' : stories.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto' : stories.length === 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4']">
         <div
-          v-for="story in stories"
+          v-for="story in stories.slice(0, 4)"
           :key="story.id"
           class="bg-white rounded-[20px] overflow-hidden shadow-md hover:shadow-xl border border-gray-100 hover:border-gray-200 transition-all duration-500 group cursor-pointer flex flex-col hover:scale-[1.02]"
           @click="openVideoModal(story)"
@@ -143,10 +143,13 @@
 import { ref } from 'vue';
 
 // Import thumbnail images
-import thumb1 from '@/assets/img/thumbnail1.jpg';
-import thumb2 from '@/assets/img/success_story_2.png';
-import thumb3 from '@/assets/img/success_story_3.png';
-import thumb4 from '@/assets/img/success_story_4.png';
+import thumb1 from '@/assets/img/Samridhhi Koirala.jpg';
+import thumb2 from '@/assets/img/Shristhi Dhungana.jpg';
+import thumb3 from '@/assets/img/Smriti Parajuli.jpg';
+import thumb4 from '@/assets/img/Tulsi Air.jpg';
+import thumb5 from '@/assets/img/Priti Pokhrel.jpg';
+import thumb6 from '@/assets/img/Achsah Bardewa.jpg';
+import thumb7 from '@/assets/img/Bidhya Laxmi Khuswaha.jpg';
 
 interface SuccessStory {
   id: number;
@@ -162,44 +165,74 @@ interface SuccessStory {
 const stories: SuccessStory[] = [
   {
     id: 1,
-    name: 'Sudip Kumar Chaudhary',
-    school: 'Veena Vidya Mandir English Boarding School',
+    name: 'Samriddhi Koirala',
+    school: 'Gems School',
     videoTitle: 'SUCCESS STORY',
     videoSubtitle: 'Journey to Achievement',
     thumbnail: thumb1,
     duration: '4:12',
-    youtubeId: 's82KH3opJsU', 
+    youtubeId: 'tz5hz08BoaY', 
   },
   {
     id: 2,
-    name: 'Sita Tamang',
-    school: 'Everest English School',
+    name: 'Shristhi Dhungana',
+    school: 'Ujjwal Shishu English School',
     videoTitle: 'EMPOWERING YOUNG MINDS',
     videoSubtitle: 'The Future of Education',
     thumbnail: thumb2,
     duration: '2:19',
-    youtubeId: 'bZpNfp7CIlQ', 
+    youtubeId: 'fXxZ_uF8blI', 
   },
   {
     id: 3,
-    name: 'Dawa Lama',
-    school: 'Pathibhara Secondary School',
+    name: 'Smriti Parajuli',
+    school: 'Shree Janata Secondary School',
     videoTitle: 'Unlocking Potential',
     videoSubtitle: 'The Path to Success',
     thumbnail: thumb3,
     duration: '1:20',
-    youtubeId: 'IPaOxXp4eBA', 
+    youtubeId: 'Z8zZKhwa4rk', 
   },
   {
     id: 4,
-    name: 'Maya Sherpa',
-    school: 'Kalika Secondary School',
+    name: 'Tulsi Air',
+    school: 'Tribhuwan Secondary School',
     videoTitle: 'Changing Lives Through Education',
     videoSubtitle: 'Real Stories, Real Impact',
     thumbnail: thumb4,
     duration: '3:06',
-    youtubeId: 'nPrqMmzRf8c', 
+    youtubeId: '2hocybd_nDU', 
   },
+  {
+    id: 5,
+    name: 'Priti Pokhrel',
+    school: 'Kaushika School',
+    videoTitle: 'From Dreams to Reality',
+    videoSubtitle: 'Inspiring Success Stories',
+    thumbnail: thumb5,
+    duration: '2:45',
+    youtubeId: 'nXppEElvKRE', 
+  },
+  {
+    id: 6,
+    name: 'Achsah Bardewa',
+    school: 'Kitini Secondary School',
+    videoTitle: 'Transforming Education',
+    videoSubtitle: 'Empowering the Next Generation',
+    thumbnail: thumb6,
+    duration: '3:30',
+    youtubeId: '9xZ0w22c5Ec', 
+  },
+  {
+    id: 7,
+    name: 'Bidhya Laxmi Kushwaha',
+    school: '',
+    videoTitle: 'Education for All',
+    videoSubtitle: 'Breaking Barriers, Building Futures',
+    thumbnail: thumb7,
+    duration: '4:00',
+    youtubeId: 's8JMN_cjkog',
+  }
 ];
 
 const activeStory = ref<SuccessStory | null>(null);

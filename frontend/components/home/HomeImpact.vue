@@ -106,9 +106,24 @@ const statsData: Record<string, ImpactStat[]> = {
     },
   ],
   '2081': [
-    { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
-    { value: 150017, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
-    { value: 77741, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
+    {
+      value: 74650,
+      label: 'English Medium',
+      image: englishMediumImage,
+      bgClass: 'bg-gradient-to-br from-blue-50 to-slate-100 border-2 border-blue-100',
+    },
+    {
+      value: 193128,
+      label: 'Enrolled Students',
+      image: enrolledStudentsImage,
+      bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-100 border-2 border-sky-100',
+    },
+    {
+      value: 118478,
+      label: 'Nepali Medium',
+      image: nepaliMediumImage,
+      bgClass: 'bg-gradient-to-br from-red-50 to-rose-100 border-2 border-red-100',
+    },
   ],
   '2082': [
     { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
