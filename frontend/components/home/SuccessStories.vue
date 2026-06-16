@@ -170,7 +170,7 @@ const stories: SuccessStory[] = [
     videoTitle: 'SUCCESS STORY',
     videoSubtitle: 'Journey to Achievement',
     thumbnail: thumb1,
-    duration: '4:12',
+    duration: '1:21',
     youtubeId: 'tz5hz08BoaY', 
   },
   {
@@ -180,7 +180,7 @@ const stories: SuccessStory[] = [
     videoTitle: 'EMPOWERING YOUNG MINDS',
     videoSubtitle: 'The Future of Education',
     thumbnail: thumb2,
-    duration: '2:19',
+    duration: '0:58',
     youtubeId: 'fXxZ_uF8blI', 
   },
   {
@@ -190,7 +190,7 @@ const stories: SuccessStory[] = [
     videoTitle: 'Unlocking Potential',
     videoSubtitle: 'The Path to Success',
     thumbnail: thumb3,
-    duration: '1:20',
+    duration: '0:49',
     youtubeId: 'Z8zZKhwa4rk', 
   },
   {
@@ -200,7 +200,7 @@ const stories: SuccessStory[] = [
     videoTitle: 'Changing Lives Through Education',
     videoSubtitle: 'Real Stories, Real Impact',
     thumbnail: thumb4,
-    duration: '3:06',
+    duration: '1:18',
     youtubeId: '2hocybd_nDU', 
   },
   {
