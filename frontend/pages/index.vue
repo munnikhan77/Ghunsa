@@ -17,7 +17,7 @@
 
     <HomeEvents />
 
-    <PhotoshootsCarousel />
+    <!-- <PhotoshootsCarousel /> -->
 
     <!-- <AboutGlobalPartnersSection /> -->
     
