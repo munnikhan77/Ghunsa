@@ -92,8 +92,8 @@
 
 <script setup lang="ts">
 import event1 from "@/assets/img/events/event1.png";
-import event2 from "@/assets/img/events/event2.png";
-import event3 from "@/assets/img/events/event3.png";
+import event2 from "@/assets/img/events/event5.png";
+import event3 from "@/assets/img/events/image8.png";
 
 interface EventItem {
   id: number;
