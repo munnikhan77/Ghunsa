@@ -9,9 +9,9 @@
       <h2 class="D2 text-neutral-900 tracking-tight mb-3">
         Schedule a physical visit
       </h2>
-      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+      <!-- <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through sustainable programs and community partnership, we're building a brighter future for the next generation
-      </p>
+      </p> -->
     </div>
 
     <!-- Main Content -->

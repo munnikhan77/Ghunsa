@@ -3,10 +3,10 @@
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
       <h2 class="D2 text-neutral-800 tracking-tight mb-3">Our Events</h2>
-      <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+      <!-- <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through workshops and community programs, we support learning, growth,
         and opportunity for young minds.
-      </p>
+      </p> -->
     </div>
 
     <div
