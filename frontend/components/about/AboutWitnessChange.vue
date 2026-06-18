@@ -91,7 +91,7 @@
                 <div class="playlist-info">
                   <p class="playlist-video-title">{{ video.title }}</p>
                   <span v-if="activeIndex === index" class="playing-now-label">Playing now ▶</span>
-                  <span class="video-duration">{{ video.duration || '4:12' }}</span>
+                  <span class="video-duration">{{ video.duration  }}</span>
                 </div>
               </div>
             </div>
