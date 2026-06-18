@@ -64,18 +64,20 @@ const witnessChangeData: WitnessChangeData = {
   videos: [
     {
       id: "1",
-      title: "Empowering way access in rural Nepal",
-      youtubeId: "0tsyCc5862Q",
+      title: "Journey to Achievement",
+      youtubeId: "tz5hz08BoaY",
     },
     {
       id: "2",
-      title: "Elephant Dream",
-      youtubeId: "bZpNfp7CIlQ",
+      title: "EMPOWERING YOUNG MINDS",
+      youtubeId: "fXxZ_uF8blI",
+      duration: '0:58',
     },
     {
       id: "3",
-      title: "Google I/O Keynote",
-      youtubeId: "IPaOxXp4eBA",
+      title: "The Path to Success",
+      youtubeId: "Z8zZKhwa4rk",
+      duration: '0:49',
     },
   ],
 };

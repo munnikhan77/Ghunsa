@@ -7,7 +7,7 @@
           Success Stories
         </h2>
         <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-          Hear from our students whose life were transformed
+          Listen to the experiences of students who achieved their academic goals with us.
         </p>
       </div>
 

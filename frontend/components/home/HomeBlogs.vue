@@ -90,9 +90,9 @@
 <script setup lang="ts">
 // Import blog image assets bundled by Vite
 import blog1 from "assets/img/blogs/Blog1.png";
-import blog2 from "assets/img/blogs/Blog2.png";
+import blog2 from "assets/img/blogs/blog2.jpg";
 import blog3 from "assets/img/blogs/Blog3.png";
-// import blog4 from "assets/img/blogs/Blog4.png";
+import blog4 from "assets/img/blogs/Blog4.png";
 
 interface BlogItem {
   id: number;
@@ -124,11 +124,12 @@ const blogs: BlogItem[] = [
     image: blog3,
     date: 'May 4, 2026',
   },
-  // {
-  //   id: 4,
-  //   title: "नेपालमा डिजिटल विभाजन न्यूनीकरण",
-  //   excerpt: "दुर्गम क्षेत्रका विद्यालयहरूमा उच्च गतिको इन्टरनेट र डिजिटल उपकरणहरू पुर्‍याउँदै...",
-  //   image: blog4,
-  // }
+   {
+    id:4,
+    image: blog4,
+    date: 'Apr 28, 2026',
+    title: 'तीन पुस्ताको साथमा सपनाको यात्रा: मनिता कुमारी तामाङको प्रेरणादायी अनुभव',
+    excerpt: 'लगभग ८० वर्षकी हजुरआमासँगै नातिनीलाई सम्झाउन आउनुभएको माया र जिम्मेवारी देखेर आज मन नै खुसी भयो। तीन पुस्ता, एउटै चिन्ता अनि उज्यालो भविष्यको खोजीमा आफै एक हिस्सा बन्न पाउँदा विशेष अनुभूति भयो।'
+  },
 ];
 </script>
