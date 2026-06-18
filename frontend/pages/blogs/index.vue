@@ -66,17 +66,18 @@ import blog7 from "assets/img/blogs/blog11.jpg"
 import blog8 from "assets/img/blogs/blog12.jpg"
 import blog9 from "assets/img/blogs/blog9.jpg"
 import blog10 from "assets/img/blogs/blog10.jpg"
-import blog11 from "assets/img/blogs/blog11.jpg"
-import blog12 from "assets/img/blogs/blog12.jpg"
-import blog13 from "assets/img/blogs/blog13.jpg"
-import blog14 from "assets/img/blogs/blog14.jpg"
-import blog15 from "assets/img/blogs/blog15.jpg"
-import blog16 from "assets/img/blogs/blog16.jpg"
-import blog17 from "assets/img/blogs/blog17.jpg"
-import blog18 from "assets/img/blogs/blog18.jpg"
-import blog19 from "assets/img/blogs/blog19.jpg"
-import blog20 from "assets/img/blogs/blog20.jpg"
-import blog21 from "assets/img/blogs/blog21.png"
+import blog11 from "assets/img/blogs/blogg11.jpg"
+import blog12 from "assets/img/blogs/blog121.jpg"
+import blog13 from "assets/img/blogs/imageSee.jpg"
+import blog131 from "assets/img/blogs/blogg13.jpg"
+import blog14 from "assets/img/blogs/nlog14.jpg"
+import blog15 from "assets/img/blogs/blog155.jpg"
+import blog16 from "assets/img/blogs/blogg166.jpg"
+import blog17 from "assets/img/blogs/blogg17.jpg"
+import blog18 from "assets/img/blogs/blog188.png"
+import blog19 from "assets/img/blogs/blog199.jpg"
+import blog20 from "assets/img/blogs/blogg20.jpg"
+import blog21 from "assets/img/blogs/blogg21.jpg"
 import blog22 from "assets/img/blogs/blog22.jpg"
 import blog23 from "assets/img/blogs/blog23.jpg"
 import blog24 from "assets/img/blogs/blog24.jpg"
@@ -138,13 +139,13 @@ const basePosts = [
     shortDescription: 'वैशाख ४ नेपालमा माता तीर्थ औँसी का रूपमा मनाइन्छ। यो दिन आमाहरूको लागि समर्पित छ। यस दिनलाई अझ अर्थपूर्ण बनाउँदै घुँसा फाउन्डेसनले Ambition Guru सँगको सहकार्यमा SEE दिएका विद्यार्थीहरूका लागि English course मा 62% छुट उपलब्ध गराएको छ।'
   },
   {
-    imageSrc: blog9,
+    imageSrc: blog13,
     date: 'Mar 28, 2026',
     heading: 'SEE विद्यार्थीहरूका लागि Virtual Farewell कार्यक्रम',
     shortDescription: 'SEE परीक्षा लगभग अन्त्यतिर पुगेको यस समयमा विद्यार्थीहरूको मेहनत र यात्रालाई सम्मान गर्न आज साँझ एक विशेष Virtual Farewell Program आयोजना हुँदैछ। यो कार्यक्रम विद्यार्थीहरूको लागि एक भावनात्मक र प्रेरणादायी क्षण हुनेछ।'
   },
   {
-    imageSrc: blog10,
+    imageSrc: blog24,
     date: 'Mar 14, 2026',
     heading: 'Ghunsa Foundation द्वारा शिक्षक र mentors सम्मान कार्यक्रम',
     shortDescription: 'शनिबार, चैत्र १४ गते, Ghunsa Foundation ले शिक्षक र mentors हरूको योगदानलाई सम्मान गर्ने उद्देश्यले विशेष कार्यक्रम आयोजना गर्यो। कार्यक्रमको सभापति संस्थापक Yangzom Sherpa हुनुभएको थियो।'
@@ -162,7 +163,7 @@ const basePosts = [
     shortDescription: 'Ghunsa Foundation ले सुदूरपश्चिम प्रदेश अन्तर्गत पर्ने कैलाली जिल्लाका विभिन्न विद्यालयहरूसँग सम्पर्क अभियान सञ्चालन गरेको छ। यस अभियानको मुख्य उद्देश्य SEE तयारी गरिरहेका विद्यार्थीहरूलाई उपलब्ध निःशुल्क डिजिटल शिक्षाबारे जानकारी गराउनु हो।'
   },
   {
-    imageSrc: blog13,
+    imageSrc: blog131,
     date: 'Feb 24, 2026',
     heading: 'खोटाङ र मोरङमा विद्यालय सम्पर्क अभियान: SEE विद्यार्थीहरूलाई डिजिटल शिक्षासँग जोड्ने प्रयास',
     shortDescription: 'Ghunsa Foundation ले कोशी प्रदेश अन्तर्गत पर्ने खोटाङ र मोरङ जिल्लाका विभिन्न विद्यालयहरूसँग सम्पर्क अभियान सञ्चालन गरेको छ। यस अभियानको मुख्य उद्देश्य SEE तयारी गरिरहेका विद्यार्थीहरूलाई डिजिटल शिक्षासँग जोड्नु हो।'

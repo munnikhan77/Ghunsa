@@ -126,9 +126,9 @@ const statsData: Record<string, ImpactStat[]> = {
     },
   ],
   '2082': [
-    { value: 84087, label: 'English Medium', image: englishMediumImage, bgClass: '' },
-    { value: 182550, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
-    { value: 98463, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
+    { value: 80882, label: 'English Medium', image: englishMediumImage, bgClass: '' },
+    { value: 159652, label: 'Enrolled Students', image: enrolledStudentsImage, bgClass: '' },
+    { value: 78770, label: 'Nepali Medium', image: nepaliMediumImage, bgClass: '' },
   ],
   '2083': [
     { value: 72276, label: 'English Medium', image: englishMediumImage, bgClass: '' },
