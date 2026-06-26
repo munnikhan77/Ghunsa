@@ -1,8 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
 
-const isDev = process.env.NODE_ENV === "development";
-
 export default defineNuxtConfig({
   compatibilityDate: "2025-05-15",
   devtools: { enabled: true },
@@ -106,20 +104,11 @@ export default defineNuxtConfig({
       ],
 
       script: [
-        // Live chat widget — only injected in production.
-        // Locally the Sociair server rejects the non-whitelisted origin
-        // (127.0.0.1:3000) and never fires the `profile-states` postMessage,
-        // so the widget never mounts and chat.css returns 404.
-        ...(!isDev
-          ? [
-              {
-                src: "https://chat-website.sociair.io/profile/inject.js?host=https://unnatinepal.sociair.io",
-                "data-domain": "10",
-                tagPosition: "bodyClose",
-              },
-            ]
-          : []),
-
+        // {
+        //   src: "https://rybbit.sociair.xyz/api/script.js",
+        //   "data-site-id": "3",
+        //   defer: true,
+        // },
 
         {
           src: "https://www.google.com/recaptcha/api.js",
