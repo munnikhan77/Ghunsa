@@ -145,7 +145,9 @@
             <img src="assets/img/Footer/onWindow.png" alt="One Window"  class="w-[32px] h-[32px]"/>
           </NuxtLink>
         </div>
-        <span class="P3-M">One Window Pvt. Ltd.</span>
+          <NuxtLink to="https://sociair.com/" target="_blank" rel="noopener noreferrer">
+            <span class="P3-M  hover:underline decoration-black cursor-pointer">One Window Pvt. Ltd.</span>
+          </NuxtLink>
       </div>
     </div>
   </footer>
