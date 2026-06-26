@@ -146,7 +146,7 @@
           </NuxtLink>
         </div>
           <NuxtLink to="https://sociair.com/" target="_blank" rel="noopener noreferrer">
-            <span class="P3-M  hover:underline decoration-black cursor-pointer">One Window Pvt. Ltd.</span>
+            <span class="P3-M hover:underline decoration-white  cursor-pointer">One Window Pvt. Ltd.</span>
           </NuxtLink>
       </div>
     </div>
