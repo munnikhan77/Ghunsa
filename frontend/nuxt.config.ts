@@ -104,11 +104,11 @@ export default defineNuxtConfig({
       ],
 
       script: [
-        // {
-        //   src: "https://rybbit.sociair.xyz/api/script.js",
-        //   "data-site-id": "3",
-        //   defer: true,
-        // },
+        {
+          src: "https://chat-website.sociair.io/profile/inject.js?host=https://unnatinepal.sociair.io",
+          "data-domain": "10",
+          tagPosition: "bodyClose",
+        },
 
         {
           src: "https://www.google.com/recaptcha/api.js",
@@ -134,7 +134,7 @@ export default defineNuxtConfig({
     public: {
       API_URL:
         process.env.NUXT_PUBLIC_API_BASE_URL ||
-        "https://ghunsa.sociair.xyz/api",
+          "https://ghunsa.sociair.xyz/api",
 
       // script: [
       //   {
