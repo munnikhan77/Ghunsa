@@ -104,12 +104,11 @@ export default defineNuxtConfig({
       ],
 
       script: [
-        {
-          src: "https://chat-website.sociair.io/profile/inject.js?host=https://unnatinepal.sociair.io",
-          "data-domain": "10",
-           tagPosition: "bodyClose",
-        },
-
+        // {
+        //   src: "https://rybbit.sociair.xyz/api/script.js",
+        //   "data-site-id": "3",
+        //   defer: true,
+        // },
 
         {
           src: "https://www.google.com/recaptcha/api.js",
