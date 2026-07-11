@@ -6,6 +6,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventsController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ScheduleVisitController;
 use App\Http\Controllers\SuccessStoryController;
@@ -35,6 +36,13 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('success-stories', SuccessStoryController::class);
     CrudRoute::generateRoutes('schedule-visits', ScheduleVisitController::class);
 
+});
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('master/medias', [MediaController::class, 'index']);
+    Route::post('master/medias/upload', [MediaController::class, 'upload']);
+    Route::post('master/medias/{media}', [MediaController::class, 'update']);
+    Route::post('master/media/delete/{media}', [MediaController::class, 'destroy']);
 });
 
 Route::prefix('site')->group(function () {

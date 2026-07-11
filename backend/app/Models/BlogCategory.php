@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Plank\Mediable\Mediable;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
 
 class  BlogCategory extends Model
 {
-    use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
+    use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
      protected static function boot()
 {
