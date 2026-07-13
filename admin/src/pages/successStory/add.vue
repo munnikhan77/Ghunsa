@@ -133,7 +133,7 @@ import {
 const router = useRouter()
 
 const routePath = 'admin/successStories'
-const apiUrlPath = 'admin/successStories'
+const apiUrlPath = 'admin/success-stories'
 const title = 'Success Stories'
 const storeName = 'successStories'
 

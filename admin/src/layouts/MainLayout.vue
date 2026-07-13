@@ -98,13 +98,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/blogs',
     show: true,
   },
-    {
-    title: 'Blog Categories',
-    hugeIcon: 'NewsIcon',
-    routeName: 'BlogCategoriesList',
-    routePath: '/admin/blogcategories',
-    show: true,
-  },
+  //   {
+  //   title: 'Blog Categories',
+  //   hugeIcon: 'NewsIcon',
+  //   routeName: 'BlogCategoriesList',
+  //   routePath: '/admin/blogcategories',
+  //   show: true,
+  // },
   {
     title: 'Projects',
     hugeIcon: 'NewsIcon',
@@ -140,15 +140,15 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/schedulevisits',
     show: true,
   },
-  {
-    title: 'Donations',
-    hugeIcon: 'MoneyBag02Icon',
-    routeName: 'DonationList',
-    routePath: '/donation',
-    show: true,
+  // {
+  //   title: 'Donations',
+  //   hugeIcon: 'MoneyBag02Icon',
+  //   routeName: 'DonationList',
+  //   routePath: '/donation',
+  //   show: true,
 
-    // show: checkIfHasPermissions(['view-demo-requests']),
-  },
+  //   // show: checkIfHasPermissions(['view-demo-requests']),
+  // },
   {
     title: 'Contact',
     hugeIcon: 'Note01Icon',

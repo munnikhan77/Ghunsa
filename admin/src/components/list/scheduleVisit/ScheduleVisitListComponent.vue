@@ -21,7 +21,7 @@ import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
 import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 const routePath = 'admin/schedulevisits'
-const apiUrlPath = 'admin/schedulevisits'
+const apiUrlPath = 'admin/schedule-visits'
 const storeName = 'scheduleVisit'
 
 defineProps({

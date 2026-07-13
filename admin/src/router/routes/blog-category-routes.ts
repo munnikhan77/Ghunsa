@@ -29,8 +29,8 @@ const blogCategory_routes: RouteRecordRaw[] = [
         component: () => import('pages/BlogCategory/detail.vue'),
         children: [
           {
-            name: 'BlogOverview',
-            path: '',   
+            name: 'BlogCategoryOverview',
+            path: '',
             component: () => import('pages/blog/common/BlogOverview.vue'),
           },
         ],

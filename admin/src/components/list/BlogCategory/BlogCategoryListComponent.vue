@@ -20,7 +20,7 @@
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
 import { findModuleAliasName } from 'src/utils/moduleUtils'
 
-const routePath = 'admin/blogcategories'
+const routePath = 'admin/blogs/blogcategories'
 const apiUrlPath = 'admin/blog-categories'
 const storeName = 'blogcategory'
 

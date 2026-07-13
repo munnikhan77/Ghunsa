@@ -7,7 +7,7 @@
         delete_button: detail.delete_button ?? false,
         back_button: true,
       }"
-      backRoute="BlogsList"
+      backRoute="BlogCategoriesList"
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
@@ -66,7 +66,7 @@ const route = useRoute()
 const router = useRouter()
 const isloading = ref(false)
 
-const routePath = 'admin/blogcategories'
+const routePath = 'admin/blogs/blogcategories'
 const apiUrlPath = 'admin/blog-categories'
 const storeName = 'blogCategory'
 
