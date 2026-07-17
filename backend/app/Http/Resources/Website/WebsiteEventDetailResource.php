@@ -3,9 +3,8 @@
 namespace App\Http\Resources\Website;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
-class WebsiteEventDetailResource extends JsonResource
+class WebsiteEventDetailResource extends WebsiteResource
 {
     /**
      * Transform the resource into an array.
@@ -21,7 +20,7 @@ class WebsiteEventDetailResource extends JsonResource
             'short_description' => $this->short_description,
             'description' => $this->description,
             'date' => $this->created_at->format('M d, Y'),
-    // to do image
+            'image' => $this->imageUrl('upload_events'),
         ];
     }
 }

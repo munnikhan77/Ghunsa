@@ -14,31 +14,31 @@ class  Events extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
-      protected static function boot()
-{
-    parent::boot();
+    protected static function boot()
+    {
+        parent::boot();
 
-    static::creating(function ($events) {
-        $events->slug = Str::slug($events->title);
-    });
+        static::creating(function ($events) {
+            $events->slug = Str::slug($events->title);
+        });
 
-    static::updating(function ($events) {
-        $events->slug = Str::slug($events->title);
-    });
-}
+        static::updating(function ($events) {
+            $events->slug = Str::slug($events->title);
+        });
+    }
 
 
     public static function getColumns(): array
     {
-       return [
-[
-        'name' => 'sn',
-        'label' => 'SN',
-        'align' => 'left',
-        'type' => 'text',
-        'sortable' => false,
-        ],
-[
+        return [
+            [
+                'name' => 'sn',
+                'label' => 'SN',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
                 'name' => 'title',
                 'label' => 'Title',
                 'align' => 'left',
@@ -66,14 +66,13 @@ class  Events extends Model
                 'type' => 'badge',
                 'sortable' => true,
             ],
-    ]
-;
+        ];
     }
 
     public static function getFields(): array
     {
-       return [
-  [
+        return [
+            [
                 'name' => 'title',
                 'label' => 'Title',
                 'type' => 'text',
@@ -119,7 +118,7 @@ class  Events extends Model
                 ],
                 'show_label' => true,
             ],
-             [
+            [
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Image',
@@ -140,7 +139,7 @@ class  Events extends Model
                 ],
                 'rules' => ['nullable', 'string'],
             ],
-             [
+            [
                 'name' => 'seo_description',
                 'label' => 'SEO Description',
                 'type' => 'textarea',
@@ -161,39 +160,37 @@ class  Events extends Model
                     'nullable'
                 ]
             ],
-    ]
-;
+        ];
     }
 
     public static function getTableMetas(): array
     {
-       return [
-             'add_button' => true,
-             'refresh_button' => true,
-             'export_button' => true,
-             'filter_button' => true,
-       ];
+        return [
+            'add_button' => true,
+            'refresh_button' => true,
+            'export_button' => true,
+            'filter_button' => true,
+        ];
     }
 
     public static function getFilters(): array
     {
-       return [
-// [
-//         'name' => '',
-//         'column' => '',
-//         'type' => 'text',
-//         'relation' => 'where',
-//         'dense' => true,
-//         'label' => '',
-//         'wrapper' => [
-//             'class' => 'col-3',
-//             ],
-//         ],
-    ]
-;
+        return [
+            // [
+            //         'name' => '',
+            //         'column' => '',
+            //         'type' => 'text',
+            //         'relation' => 'where',
+            //         'dense' => true,
+            //         'label' => '',
+            //         'wrapper' => [
+            //             'class' => 'col-3',
+            //             ],
+            //         ],
+        ];
     }
 
-    protected $fillable = [ 'extra', 'title', 'short_description', 'description', 'status', 'seo_title', 'seo_description', 'seo_keywords' ];
+    protected $fillable = ['extra', 'title', 'short_description', 'description', 'status', 'seo_title', 'seo_description', 'seo_keywords'];
 
     protected $casts = [
         'extra' => 'array'

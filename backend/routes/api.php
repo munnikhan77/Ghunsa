@@ -50,10 +50,11 @@ Route::prefix('site')->group(function () {
     Route::get('blogs/{id}', [BlogController::class, 'siteDetail']);
     Route::get('events',[EventsController::class,'siteList']);
     Route::get('events/{id}',[EventsController::class,'siteDetail']);
+    Route::get('projects', [ProjectController::class, 'siteList']);
+    Route::get('projects/{id}', [ProjectController::class, 'siteDetail']);
+    Route::get('success-stories', [SuccessStoryController::class, 'siteList']);
 
-
-
-    Route::post('inquiries', [InquiryController::class, 'siteCreate']);
-    Route::post('schedule-visits', [ScheduleVisitController::class, 'siteCreate']);
+    Route::post('inquiries', [InquiryController::class, 'store']);
+    Route::post('schedule-visits', [ScheduleVisitController::class, 'store']);
 
 });
