@@ -8,92 +8,70 @@
 
     <!-- Projects Grid -->
     <div class="web-container mx-auto">
-      <div
-        v-if="displayedProjects.length"
-        id="projects-list"
-        :class="[
-          'gap-6',
-          displayedProjects.length <= 3 
-            ? 'flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch' 
-            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-        ]"
-      >
-        <NuxtLink
-          v-for="project in displayedProjects"
-          :key="`${currentPage}-${project.id}`"
-          :to="`/projects/${project.id}`"
+      <div v-if="loading" class="text-center py-16 text-neutral-500">Loading projects...</div>
+
+      <template v-else>
+        <div
+          v-if="projects.length"
+          id="projects-list"
           :class="[
-            'block h-full outline-none',
-            displayedProjects.length <= 3 ? 'w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] flex-shrink-0' : ''
+            'gap-6',
+            projects.length <= 3
+              ? 'flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch'
+              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
           ]"
         >
-          <ProjectCard
-            :imageSrc="project.imageSrc"
-            :title="project.title"
-            :description="project.description"
-            :buttonLabel="project.buttonLabel"
-          />
-        </NuxtLink>
-      </div>
+          <NuxtLink
+            v-for="project in projects"
+            :key="project.slug"
+            :to="`/projects/${project.slug}`"
+            :class="[
+              'block h-full outline-none',
+              projects.length <= 3 ? 'w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] flex-shrink-0' : ''
+            ]"
+          >
+            <ProjectCard
+              :imageSrc="project.image || placeholderImage"
+              :title="project.title"
+              :description="project.short_description"
+              buttonLabel="थप जान्नुहोस्"
+            />
+          </NuxtLink>
+        </div>
 
-      <!-- Pagination -->
-      <div v-if="totalPages > 1" class="flex justify-center mt-12 sm:mt-16">
-        <UiPagination
-          v-model="currentPage"
-          :total-items="projects.length"
-          :items-per-page="itemsPerPage"
-        />
-      </div>
+        <div v-else class="text-center py-16 text-neutral-500">No projects published yet.</div>
+
+        <!-- Pagination -->
+        <div v-if="pagination.last_page > 1" class="flex justify-center mt-12 sm:mt-16">
+          <UiPagination
+            v-model="currentPage"
+            :total-items="pagination.total"
+            :items-per-page="pagination.per_page"
+          />
+        </div>
+      </template>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
+import { ref, watch } from "vue";
+import { storeToRefs } from "pinia";
 import UiPagination from "~/components/common/UiPagination.vue";
 import ProjectCard from "~/components/projects/ProjectCard.vue";
+import { useProjectsStore } from "~/stores/projects";
+import placeholderImage from "~/assets/img/projects/project1.png";
 
-import project1 from "~/assets/img/projects/project1.png";
-import project2 from "~/assets/img/projects/project2.png";
-import project3 from "~/assets/img/projects/image3.png";
+const projectsStore = useProjectsStore();
+const { projects, pagination, loading } = storeToRefs(projectsStore);
 
 const currentPage = ref(1);
 const itemsPerPage = 8;
 
-const projects = [
-  {
-    id: 1,
-    imageSrc: project1,
-    title: 'SEE Project - 2080',
-    description: 'घुन्सा फाउन्डेसनको SEE लक्षित पहिलो शैक्षिक अभियान — Ambition Guru सँगको सहकार्यमा नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क अनलाइन कक्षा।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },
-  {
-    id: 2,
-    imageSrc: project2,
-    title: 'SEE Project - 2081',
-    description: 'Ambition Guru सँगको सहकार्यमा १,९३,१२८ विद्यार्थीहरू सहभागी। NTC सँगको साझेदारीमा विपन्न विद्यार्थीहरूलाई निःशुल्क डेटा।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },
-  {
-    id: 3,
-    imageSrc: project3,
-    title: 'SEE Project - 2082',
-    description: '१,५९,६५२ विद्यार्थी सहभागी। ३३ जिल्ला, २३१+ विद्यालय भ्रमण र १३,०००+ विद्यार्थीसँग प्रत्यक्ष संवाद।',
-    buttonLabel: 'थप जान्नुहोस्'
-  },
+await projectsStore.getProjects(currentPage.value, itemsPerPage);
 
-];
-
-const totalPages = computed(() => Math.ceil(projects.length / itemsPerPage));
-
-const displayedProjects = computed(() => {
-  const startIndex = (currentPage.value - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  return projects.slice(startIndex, endIndex);
-});
-
-watch(currentPage, () => {
+watch(currentPage, async (page) => {
+  await projectsStore.getProjects(page, itemsPerPage);
   if (import.meta.client) {
     const element = document.getElementById("projects-list");
     if (element) {

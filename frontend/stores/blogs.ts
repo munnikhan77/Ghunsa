@@ -2,19 +2,13 @@ import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-interface Blog {
-  id: number;
+export interface Blog {
   title: string;
   short_description: string;
-  description: string;
-  image: string;
-  created_at_parsed: string;
+  description?: string;
   slug: string;
-  read_time: string | null;
-  tags: string[];
-  link: string | null;
-  published_date: string | null;
-  published_time: string | null;
+  date: string;
+  image: string | null;
 }
 
 interface PaginationMeta {
@@ -38,21 +32,14 @@ export const useBlogsStore = defineStore("blogs", () => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.get("/central/website/blogs", {
+      const response = await $api.get("/site/blogs", {
         params: {
           page,
           rowsPerPage: perPage,
         },
       });
-      console.log('API Response:', {
-        dataLength: response.data.data?.length,
-        meta: response.data.meta,
-        requestedPage: page,
-        requestedPerPage: perPage
-      });
       blogs.value = response.data.data || [];
-      
-      // Update pagination metadata if available
+
       if (response.data.meta) {
         pagination.value = {
           current_page: response.data.meta.current_page || page,
@@ -61,7 +48,7 @@ export const useBlogsStore = defineStore("blogs", () => {
           total: response.data.meta.total || blogs.value.length,
         };
       }
-      
+
       return blogs.value;
     } catch (err) {
       console.error("Error fetching blogs:", err);
@@ -71,13 +58,25 @@ export const useBlogsStore = defineStore("blogs", () => {
     }
   };
 
-  const getBlogById = (id: number) => blogs.value.find((b: Blog) => b.id === id);
+  const getBlogBySlug = async (slug: string) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.get(`/site/blogs/${slug}`);
+      return response.data.data as Blog;
+    } catch (err) {
+      console.error("Error fetching blog:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
 
   return {
     loading,
     blogs,
     pagination,
-    getBlogById,
     getBlogs,
+    getBlogBySlug,
   };
 });

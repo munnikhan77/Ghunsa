@@ -205,6 +205,11 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue';
 import visitIllustration from "@/assets/img/physical_visit.jpg";
+import { useFormStore } from "#imports";
+import { useCustomToast } from "@/composables/useCustomToast";
+
+const formStore = useFormStore();
+const { Toast } = useCustomToast();
 
 const form = reactive({
   name: '',
@@ -359,14 +364,31 @@ onUnmounted(() => {
 const submitting = ref(false);
 const submitted = ref(false);
 
-const handleSubmit = () => {
+const handleSubmit = async () => {
   submitting.value = true;
-  
-  // Simulate API post call with 1.2s delay
-  setTimeout(() => {
-    submitting.value = false;
+
+  try {
+    await formStore.submitScheduleVisit({
+      name: form.name,
+      phone: form.phone,
+      organization: form.organization,
+      district: form.district,
+      municipality: form.municipality,
+      date: form.date.replace('T', ' '),
+      description: form.description,
+    });
+
     submitted.value = true;
-  }, 1200);
+  } catch (err: any) {
+    const message =
+      err?.response?.data?.message || "Failed to submit your visit request. Please try again.";
+    Toast.error(message, {
+      position: "top-right",
+      autoClose: 5000,
+    });
+  } finally {
+    submitting.value = false;
+  }
 };
 
 const submittedForm = ref(false)

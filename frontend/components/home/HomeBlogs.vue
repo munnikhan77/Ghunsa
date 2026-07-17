@@ -30,10 +30,10 @@
             ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto'
             : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
     ]">
-      <NuxtLink 
-        v-for="blog in blogs" 
-        :key="blog.id"
-        :to="`/blogs/${blog.id}`"
+      <NuxtLink
+        v-for="blog in blogs"
+        :key="blog.slug"
+        :to="`/blogs/${blog.slug}`"
         class="bg-white rounded-[24px] overflow-hidden shadow-md hover:shadow-xl border border-gray-100 hover:border-gray-200 transition-all duration-500 group cursor-pointer flex flex-col hover:scale-[1.02]"
       >
         <!-- Image -->
@@ -88,48 +88,72 @@
   </section>
 </template>
 <script setup lang="ts">
+import { computed, onMounted } from "vue";
 // Import blog image assets bundled by Vite
 import blog1 from "assets/img/blogs/Blog1.png";
 import blog2 from "assets/img/blogs/blog2.jpg";
 import blog3 from "assets/img/blogs/Blog3.png";
 import blog4 from "assets/img/blogs/Blog4.png";
+import { useBlogsStore, type Blog as BlogApiItem } from "~/stores/blogs";
 
 interface BlogItem {
-  id: number;
+  slug: string;
   title: string;
   excerpt: string;
-  image: string;
+  image: string | null;
   date?: string;
 }
 
-const blogs: BlogItem[] = [
+const fallbackBlogs: BlogItem[] = [
   {
-    id: 1,
+    slug: "prayasbata-safaltasamma-ca-barsha-baral",
     title: "प्रयासबाट सफलतासम्म: CA वर्षा बरालसँगको प्रेरणादायी पोडकास्ट",
     excerpt: "घुन्सा फाउन्डेसनद्वारा संचालित पोडकास्टमा हामीले CA वर्षा बराललाई स्वागत गरेका थियौँ...",
     image: blog1,
     date: 'May 24, 2026',
   },
   {
-    id: 2,
+    slug: "chikitsa-ra-sirjanatmakta-shraddha-adhikari",
     title: "चिकित्सा र सिर्जनात्मकताको सन्तुलन: श्रद्धा अधिकारीसँगको प्रेरणादायी पोडकास्ट",
     excerpt: "हाम्रो हालैको पोडकास्टमा अतिथिका रूपमा सहभागी हुनु भएकी श्रद्धा अधिकारीको कथा...",
     image: blog2,
     date: 'May 18, 2026',
   },
   {
-    id: 3,
+    slug: "see-student-grishma-adhikari-journey",
     title: "SEE विद्यार्थी गृष्मा अधिकारीको प्रेरणादायी यात्रा",
     excerpt: "गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्, जसको यात्रा प्रेरणादायी छ...",
     image: blog3,
     date: 'May 4, 2026',
   },
-   {
-    id:4,
+  {
+    slug: "teen-pustako-sapana-manita-kumari-tamang",
     image: blog4,
     date: 'Apr 28, 2026',
     title: 'तीन पुस्ताको साथमा सपनाको यात्रा: मनिता कुमारी तामाङको प्रेरणादायी अनुभव',
     excerpt: 'लगभग ८० वर्षकी हजुरआमासँगै नातिनीलाई सम्झाउन आउनुभएको माया र जिम्मेवारी देखेर आज मन नै खुसी भयो। तीन पुस्ता, एउटै चिन्ता अनि उज्यालो भविष्यको खोजीमा आफै एक हिस्सा बन्न पाउँदा विशेष अनुभूति भयो।'
   },
 ];
+
+const blogsStore = useBlogsStore();
+
+const blogs = computed<BlogItem[]>(() => {
+  if (!blogsStore.blogs.length) return fallbackBlogs;
+
+  return blogsStore.blogs.map((item: BlogApiItem) => ({
+    slug: item.slug,
+    title: item.title,
+    excerpt: item.short_description,
+    image: item.image,
+    date: item.date,
+  }));
+});
+
+onMounted(async () => {
+  try {
+    await blogsStore.getBlogs(1, 4);
+  } catch (err) {
+    console.error("Failed to load blogs:", err);
+  }
+});
 </script>

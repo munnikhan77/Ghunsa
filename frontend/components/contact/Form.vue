@@ -1,12 +1,8 @@
 <template>
   <div>
-    <CallToActionText
-      title="Get In"
-      highlight="Touch"
-      size="m"
-      layout="left"
-      class="z-10"
-    />
+    <h2 class="text-2xl font-bold text-black tracking-wide mb-6 z-10 relative">
+      Get In <span class="text-primary">Touch</span>
+    </h2>
 
     <form class="flex flex-col gap-4" @submit.prevent="submitForm">
       <div class="text-[16px] text-[#5C6A7C] bg-transparent">
@@ -48,11 +44,6 @@
         />
       </div>
 
-      <!-- recaptcha component -->
-      <div class="my-4">
-        <ReCaptcha ref="recaptchaComponent" @verified="onRecaptchaVerified" />
-      </div>
-
       <UiButton
         type="submit"
         :loading="loading"
@@ -68,8 +59,6 @@
 import { useFormStore } from "#imports";
 import { useCustomToast } from "@/composables/useCustomToast";
 import { ref } from "vue";
-import CallToActionText from "~/components/CallToActionText.vue";
-import ReCaptcha from "~/components/ReCaptcha.vue";
 
 interface ContactForm {
   name: string;
@@ -81,8 +70,6 @@ interface ContactForm {
 const { Toast } = useCustomToast();
 const formStore = useFormStore();
 const loading = ref<boolean>(false);
-const recaptchaToken = ref<string>("");
-const recaptchaComponent = ref<InstanceType<typeof ReCaptcha> | null>(null);
 
 const form = ref<ContactForm>({
   name: "",
@@ -93,11 +80,6 @@ const form = ref<ContactForm>({
 
 // store error messages
 const errors = ref<{ [key in keyof ContactForm]?: string }>({});
-
-// recaptcha event handler
-const onRecaptchaVerified = (token: string) => {
-  recaptchaToken.value = token;
-};
 
 // manual validation rules
 const validateForm = (): boolean => {
@@ -137,29 +119,15 @@ const submitForm = async (): Promise<void> => {
 
   loading.value = true;
   try {
-    if (!recaptchaToken.value) {
-      Toast.error("Please verify that you are not a robot.", {
-        position: "top-right",
-        autoClose: 5000,
-      });
-      loading.value = false;
-      return;
-    }
-
-    await formStore.submitContactForm({
-      ...form.value,
-      recaptchaToken: recaptchaToken.value,
-    } as any);
+    await formStore.submitContactForm(form.value);
 
     Toast.success("Message sent successfully. We will reach out soon!", {
       position: "top-right",
       autoClose: 5000,
     });
 
-    // reset form and captcha
+    // reset form
     form.value = { name: "", phone: "", email: "", message: "" };
-    recaptchaToken.value = "";
-    if (recaptchaComponent.value) recaptchaComponent.value.reset();
   } catch (err) {
     console.error(err);
     Toast.error("Failed to send message. Please try again.", {
