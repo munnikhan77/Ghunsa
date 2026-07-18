@@ -47,5 +47,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $admin->syncPermissions($permissionNames);
+
+        $this->call(SettingSeeder::class);
     }
 }
