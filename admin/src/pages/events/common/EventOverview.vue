@@ -5,20 +5,6 @@
       label="Short Description"
       :value="detail?.short_description"
     />
-    <div class="tw-flex tw-flex-col tw-col-span-4 tw-py-3 tw-gap-1">
-  <div class="tw-text-gray-500">Category</div>
-  <div class="tw-text-gray-800">
-    <span
-      v-if="detail?.category?.id"
-      class="tw-text-blue-500 tw-underline tw-cursor-pointer"
-      @click="handleOpenInNewTab('BlogCategoryOverview', detail.category.id)"
-    >
-      {{ detail.category.name ?? '-' }}
-    </span>
-    <span v-else>-</span>
-  </div>
-</div>
-
     <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
       <p class="tw-text-gray-500">Image</p>
       <div class="tw-flex tw-gap-2" v-if="detail.upload_multiple?.length > 0">
@@ -63,13 +49,6 @@
       :value="detail?.end_date_parsed ?? '-'"
     />
 
-      <UiLabelValueCard
-      class="tw-col-span-4"
-      label="Read Time"
-      :value="detail?.read_time ?? '-'"
-    />
-
-
     <UiLightBox v-model="isLightboxOpen" :medias="detail.upload_multiple" :index="lightBoxIndex" />
   </div>
 
@@ -91,14 +70,10 @@ import ActivityComments from 'src/components/common/ActivityComments.vue'
 import ActivityTimeline from 'src/components/common/ActivityTimeline.vue'
 import UiLightBox from 'src/components/common/UiLightBox.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import { openLinkInNewTab } from 'src/utils/browserUtils'
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
-const storeName = 'eventOverview'
+const storeName = 'event'
 const apiUrlPath = 'admin/events'
-
-const router = useRouter()
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
@@ -116,15 +91,6 @@ const activityTimelineRef = ref<InstanceType<typeof ActivityTimeline> | null>(nu
 
 const refreshTimeline = () => {
   activityTimelineRef.value?.getActivityTimeline()
-}
-
-const handleOpenInNewTab = (routeName: string, id: number) => {
-  const url = router.resolve({
-    name: routeName,
-    params: { id: id },
-  }).href
-
-  openLinkInNewTab(url)
 }
 </script>
 

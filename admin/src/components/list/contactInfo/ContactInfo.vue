@@ -150,8 +150,8 @@ const payload = ref({
 const originalPayload = ref({ ...payload.value })
 
 onMounted(async () => {
-  await store.fetchContactInfo()
-  if (contactInfo.value) payload.value = { ...contactInfo.value }
+  // await store.fetchContactInfo()
+  // if (contactInfo.value) payload.value = { ...contactInfo.value }
 })
 
 const addMobileNumber = () => {

@@ -119,13 +119,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/events',
     show: true,
   },
-     {
-    title: 'Success Stories',
-    hugeIcon: 'NewsIcon',
-    routeName: 'SuccessStoriesList',
-    routePath: '/admin/success-stories',
-    show: true,
-  },
+  //    {
+  //   title: 'Success Stories',
+  //   hugeIcon: 'NewsIcon',
+  //   routeName: 'SuccessStoriesList',
+  //   routePath: '/admin/success-stories',
+  //   show: true,
+  // },
     {
     title: 'Inquiry',
     hugeIcon: 'NewsIcon',
@@ -133,13 +133,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/inquiries',
     show: true,
   },
-  {
-    title: 'Physical Visit',
-    hugeIcon: 'NewsIcon',
-    routeName: 'ScheduleVisitsList',
-    routePath: '/admin/schedulevisits',
-    show: true,
-  },
+  // {
+  //   title: 'Physical Visit',
+  //   hugeIcon: 'NewsIcon',
+  //   routeName: 'ScheduleVisitsList',
+  //   routePath: '/admin/schedulevisits',
+  //   show: true,
+  // },
   // {
   //   title: 'Donations',
   //   hugeIcon: 'MoneyBag02Icon',
@@ -164,6 +164,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/website',
     show: true,
     // show: checkIfHasPermissions(['view-website-setup']),
+  },
+  {
+    title: 'Settings',
+    hugeIcon: 'WebDesign02Icon',
+    routeName: 'SettingsList',
+    routePath: '/admin/settings',
+    show: true,
   },
 ]);
 </script>

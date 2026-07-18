@@ -6,6 +6,7 @@ import inquiry_routes from './inquiry-routes'
 import events_routes from './events-routes'
 import success_story_routes from './success-story-routes'
 import schedule_visit_routes from './schedule-visit-routes'
+import settings_routes from './settings-routes'
 
 
 const admin_routes: RouteRecordRaw[] = [
@@ -21,7 +22,8 @@ const admin_routes: RouteRecordRaw[] = [
       ...events_routes,
       ...success_story_routes,
       ...schedule_visit_routes,
-  
+      ...settings_routes,
+
     ],
   },
 ]

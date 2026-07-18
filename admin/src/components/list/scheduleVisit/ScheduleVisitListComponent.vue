@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="findModuleAliasName('ScheduleVisits')"
+      :title="findModuleAliasName('Physical Visit')"
       :customSlots="['description']"
       :showTableFilter="false"
     >

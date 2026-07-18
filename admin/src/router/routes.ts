@@ -35,8 +35,21 @@ const routes: RouteRecordRaw[] = [
       ...admin_routes,
       {
         path: '',
-        name: 'Home',
-        component: () => import('pages/dashboard/index.vue'),
+        name: 'Dashboard',
+        component: () => import('pages/dashboard/DashboardLayout.vue'),
+        redirect: { name: 'Home' },
+        children: [
+          {
+            path: '',
+            name: 'Home',
+            component: () => import('pages/successStory/index.vue'),
+          },
+          {
+            path: 'physical-visits',
+            name: 'DashboardScheduleVisitsList',
+            component: () => import('pages/scheduleVisit/index.vue'),
+          },
+        ],
       },
       {
         path: 'contact',
