@@ -90,10 +90,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 
-import heroBefore from "assets/img/home/HeroBeforee.png";
-import heroAfter from "assets/img/home/HeroAfterr.png";
+import defaultHeroBefore from "assets/img/home/HeroBeforee.png";
+import defaultHeroAfter from "assets/img/home/HeroAfterr.png";
+import { useSettingsStore, type SettingItem } from "~/stores/settings";
+
+const settingsStore = useSettingsStore();
+
+const heroBefore = computed(() => {
+  const setting = settingsStore.groups.home?.find((item: SettingItem) => item.key === "hero_before_image");
+  return setting?.image || defaultHeroBefore;
+});
+
+const heroAfter = computed(() => {
+  const setting = settingsStore.groups.home?.find((item: SettingItem) => item.key === "hero_after_image");
+  return setting?.image || defaultHeroAfter;
+});
 
 const sliderContainer = ref<HTMLElement | null>(null);
 
@@ -214,6 +227,10 @@ const handleKeyDown = (e: KeyboardEvent) => {
 
 onMounted(() => {
   window.addEventListener("keydown", handleKeyDown);
+
+  settingsStore.getSettingsByGroup("home").catch((err) => {
+    console.error("Failed to load home settings:", err);
+  });
 
   introTimerId = setTimeout(() => {
     setTargetPosition(50);
