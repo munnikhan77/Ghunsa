@@ -119,16 +119,16 @@ class  Events extends Model
                 'show_label' => true,
             ],
             [
-                'name' => 'upload',
-                'type' => 'upload',
-                'label' => 'Image',
+                'name' => 'upload_multiple',
+                'type' => 'upload_multiple',
+                'label' => 'Images',
+                'tag' => 'upload_events',
                 'wrapper' => [
                     'class' => 'col-12'
                 ],
                 'rules' => [
                     'nullable'
                 ],
-                'limit' => 3,
             ],
             [
                 'name' => 'seo_title',
@@ -193,6 +193,7 @@ class  Events extends Model
     protected $fillable = ['extra', 'title', 'short_description', 'description', 'status', 'seo_title', 'seo_description', 'seo_keywords'];
 
     protected $casts = [
-        'extra' => 'array'
+        'extra' => 'array',
+        'seo_keywords' => 'array'
     ];
 }

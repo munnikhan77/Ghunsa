@@ -8,6 +8,7 @@ use App\Http\Resources\BlogCategoryListResource;
 use App\Http\Resources\BlogCategoryDetailResource;
 use App\Http\Requests\BlogCategoryCreateRequest;
 use App\Http\Requests\BlogCategoryUpdateRequest;
+use App\Http\Resources\Website\WebsiteBlogCategoryResource;
 
 class BlogCategoryController extends CrudController
 {
@@ -20,5 +21,12 @@ class BlogCategoryController extends CrudController
             BlogCategoryCreateRequest::class,
             BlogCategoryUpdateRequest::class
         );
+    }
+
+    public function siteList()
+    {
+        $categories = BlogCategory::where('status', 1)->orderBy('title')->get();
+
+        return WebsiteBlogCategoryResource::collection($categories);
     }
 }

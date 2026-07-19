@@ -13,13 +13,16 @@ class WebsiteProjectDetailResource extends WebsiteResource
      */
     public function toArray(Request $request): array
     {
+        $images = $this->imageUrls('upload_project');
+
         return [
             'title' => $this->title,
             'slug' => $this->slug,
             'short_description' => $this->short_description,
             'description' => $this->description,
             'date' => $this->created_at->format('M d, Y'),
-            'image' => $this->imageUrl('upload_project'),
+            'image' => $images[0] ?? null,
+            'images' => array_slice($images, 1),
         ];
     }
 }

@@ -114,16 +114,16 @@ class  Project extends Model
                 'show_label' => true,
             ],
             [
-                'name' => 'upload',
-                'type' => 'upload',
-                'label' => 'Image',
+                'name' => 'upload_multiple',
+                'type' => 'upload_multiple',
+                'label' => 'Images',
+                'tag' => 'upload_project',
                 'wrapper' => [
                     'class' => 'col-12'
                 ],
                 'rules' => [
                     'nullable'
                 ],
-                'limit' => 3,
             ],
             [
                 'name' => 'seo_title',

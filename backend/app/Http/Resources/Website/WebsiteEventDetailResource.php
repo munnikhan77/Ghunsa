@@ -13,6 +13,8 @@ class WebsiteEventDetailResource extends WebsiteResource
      */
     public function toArray(Request $request): array
     {
+        $images = $this->imageUrls('upload_events');
+
         return [
             // 'id' => $this->id,
             'title' => $this->title,
@@ -20,7 +22,8 @@ class WebsiteEventDetailResource extends WebsiteResource
             'short_description' => $this->short_description,
             'description' => $this->description,
             'date' => $this->created_at->format('M d, Y'),
-            'image' => $this->imageUrl('upload_events'),
+            'image' => $images[0] ?? null,
+            'images' => array_slice($images, 1),
         ];
     }
 }

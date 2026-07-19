@@ -29,13 +29,13 @@ class BlogController extends CrudController
     {
         $page = $request->query('page', 1);
         $rowsPerPage = $request->query('rowsPerPage', 9);
-        
+        $category = $request->query('category');
 
         $query = Blog::initializer()
+            ->with('categories')
             ->where('status', 1)
+            ->when($category, fn ($q) => $q->whereHas('categories', fn ($q) => $q->where('slug', $category)))
             ->orderBy('created_at', 'desc');
-
-   
 
         $blogs = $query->paginate($rowsPerPage, ['*'], 'page', $page);
 
@@ -45,6 +45,7 @@ class BlogController extends CrudController
     public function siteDetail($id)
     {
         $blog = Blog::initializer()
+            ->with('categories')
             ->where('slug', $id)->first();
 
         return new WebsiteBlogDetailResource($blog);

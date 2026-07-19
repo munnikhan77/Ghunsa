@@ -21,6 +21,7 @@ class WebsiteBlogDetailResource extends WebsiteResource
             'description' => $this->description,
             'date' => $this->created_at->format('M d, Y'),
             'image' => $this->imageUrl('upload_blog'),
+            'categories' => WebsiteBlogCategoryResource::collection($this->categories),
         ];
     }
 }

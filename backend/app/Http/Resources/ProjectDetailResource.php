@@ -14,7 +14,7 @@ class ProjectDetailResource extends JsonResource
             ...parent::toArray($request),
             'edit_button' => true,
             'delete_button' => true,
-             // 'upload' => new MediaResource($this->firstMedia('upload_centralblog')),
+            'upload_multiple' => MediaResource::collection($this->getMedia('upload_project')),
             'created_at' => Carbon::parse($this->created_at)->toFormattedDayDateString(),
             // 'created_by' => UserSimpleResource::make(User::find($this->created_by)),
             'updated_at' => Carbon::parse($this->updated_at)->toFormattedDayDateString(),

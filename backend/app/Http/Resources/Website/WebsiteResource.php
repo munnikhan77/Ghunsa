@@ -22,4 +22,15 @@ class WebsiteResource extends JsonResource
             return $media->getUrl();
         }
     }
+
+    protected function imageUrls(string $tag): array
+    {
+        return $this->getMedia($tag)->map(function ($media) {
+            try {
+                return $media->getTemporaryUrl(Carbon::now()->addDays(7));
+            } catch (MediaUrlException) {
+                return $media->getUrl();
+            }
+        })->values()->all();
+    }
 }

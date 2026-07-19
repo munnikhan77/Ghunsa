@@ -20,6 +20,7 @@ class WebsiteBlogListResource extends WebsiteResource
             'slug' => $this->slug,
             'date' => $this->created_at->format('M d, Y'),
             'image' => $this->imageUrl('upload_blog'),
+            'categories' => WebsiteBlogCategoryResource::collection($this->categories),
         ];
     }
 }

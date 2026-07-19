@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('site')->group(function () {
     Route::get('blogs', [BlogController::class, 'siteList']);
     Route::get('blogs/{id}', [BlogController::class, 'siteDetail']);
+    Route::get('blog-categories', [BlogCategoryController::class, 'siteList']);
     Route::get('events',[EventsController::class,'siteList']);
     Route::get('events/{id}',[EventsController::class,'siteDetail']);
     Route::get('projects', [ProjectController::class, 'siteList']);
