@@ -59,7 +59,10 @@ const getDetail = () => {
 }
 
 const processEdit = (data: any) => {
-  dStore.formData = data
+  dStore.formData = {
+    ...data,
+    categories: (data.categories ?? []).map((category: any) => category.id),
+  }
 }
 
 const goBack = () => {

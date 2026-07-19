@@ -149,22 +149,14 @@ const menuList = computed<Menu[]>(() => [
 
   //   // show: checkIfHasPermissions(['view-demo-requests']),
   // },
-  {
-    title: 'Contact',
-    hugeIcon: 'Note01Icon',
-    routeName: 'ContactList',
-    routePath: '/contact',
-    show:true,
-    // show: checkIfHasPermissions(['view-contact-requests']),
-  },
-  {
-    title: 'Website',
-    hugeIcon: 'WebDesign02Icon',
-    routeName: 'Website',
-    routePath: '/website',
-    show: true,
-    // show: checkIfHasPermissions(['view-website-setup']),
-  },
+  // {
+  //   title: 'Contact',
+  //   hugeIcon: 'Note01Icon',
+  //   routeName: 'ContactList',
+  //   routePath: '/contact',
+  //   show:true,
+  //   // show: checkIfHasPermissions(['view-contact-requests']),
+  // },
   {
     title: 'Settings',
     hugeIcon: 'WebDesign02Icon',
