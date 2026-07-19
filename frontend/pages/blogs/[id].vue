@@ -23,6 +23,22 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 {{ blog.date }}
               </div>
+
+              <!-- Author Tag (static) -->
+              <div class="bg-[#BA3572] text-white text-[13px] font-medium px-4 py-1.5 rounded-full flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                By Ghunsa Foundation
+              </div>
+
+              <!-- Category Tags -->
+              <NuxtLink
+                v-for="category in blog.categories"
+                :key="category.slug"
+                :to="`/blogs?category=${category.slug}`"
+                class="bg-[#EAF6FC] text-[#2FA4D9] text-[13px] font-medium px-4 py-1.5 rounded-full hover:bg-[#2FA4D9] hover:text-white transition-colors"
+              >
+                {{ category.title }}
+              </NuxtLink>
             </div>
           </div>
 
@@ -32,6 +48,8 @@
 
         <!-- Right Column: Sidebar -->
         <div class="flex flex-col gap-6">
+
+          <BlogCategoriesWidget :categories="blog.categories ?? []" />
 
           <!-- Recent Posts -->
           <div v-if="recentPosts.length" class="bg-white rounded-[24px] p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-50">
@@ -61,6 +79,7 @@ import { ref } from "vue";
 import { useRoute } from "vue-router";
 import { useBlogsStore } from "~/stores/blogs";
 import placeholderImage from "assets/img/blogs/Blog1.png";
+import BlogCategoriesWidget from "~/components/blogs/BlogCategoriesWidget.vue";
 
 const route = useRoute();
 const slug = String(route.params.id);

@@ -9,6 +9,7 @@ export interface EventItem {
   slug: string;
   date: string;
   image: string | null;
+  images?: string[];
 }
 
 interface PaginationMeta {

@@ -13,6 +13,16 @@
       <div v-if="loading" class="text-center py-16 text-neutral-500">Loading blogs...</div>
 
       <template v-else>
+        <div v-if="activeCategory" class="mb-6 flex items-center gap-3">
+          <span class="text-sm text-neutral-500">Filtering by category:</span>
+          <span class="bg-[#EAF6FC] text-[#2FA4D9] text-[13px] font-medium px-4 py-1.5 rounded-full">
+            {{ activeCategory }}
+          </span>
+          <NuxtLink to="/blogs" class="text-sm text-neutral-400 hover:text-neutral-600 underline">
+            Clear
+          </NuxtLink>
+        </div>
+
         <div
           v-if="blogs.length"
           :key="`page-${pagination.current_page}`"
@@ -58,28 +68,36 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch, computed } from "vue";
 import { storeToRefs } from "pinia";
+import { useRoute } from "vue-router";
 import UiPagination from "~/components/common/UiPagination.vue";
 import BlogCard from "~/components/blogs/BlogCard.vue";
 import { useBlogsStore } from "~/stores/blogs";
 import placeholderImage from "assets/img/blogs/Blog1.png";
 
+const route = useRoute();
 const blogsStore = useBlogsStore();
 const { blogs, pagination, loading } = storeToRefs(blogsStore);
 
 const currentPage = ref(1);
 const itemsPerPage = 8;
+const activeCategory = computed(() => (route.query.category as string) || null);
 
-await blogsStore.getBlogs(currentPage.value, itemsPerPage);
+await blogsStore.getBlogs(currentPage.value, itemsPerPage, activeCategory.value ?? undefined);
 
 watch(currentPage, async (page) => {
-  await blogsStore.getBlogs(page, itemsPerPage);
+  await blogsStore.getBlogs(page, itemsPerPage, activeCategory.value ?? undefined);
   if (import.meta.client) {
     const element = document.getElementById("featured-posts");
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
+});
+
+watch(activeCategory, async (category) => {
+  currentPage.value = 1;
+  await blogsStore.getBlogs(currentPage.value, itemsPerPage, category ?? undefined);
 });
 </script>

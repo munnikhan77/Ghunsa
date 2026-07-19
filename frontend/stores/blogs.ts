@@ -2,6 +2,11 @@ import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
+export interface BlogCategory {
+  title: string;
+  slug: string;
+}
+
 export interface Blog {
   title: string;
   short_description: string;
@@ -9,6 +14,7 @@ export interface Blog {
   slug: string;
   date: string;
   image: string | null;
+  categories?: BlogCategory[];
 }
 
 interface PaginationMeta {
@@ -28,7 +34,7 @@ export const useBlogsStore = defineStore("blogs", () => {
     total: 0,
   });
 
-  const getBlogs = async (page: number = 1, perPage: number = 9) => {
+  const getBlogs = async (page: number = 1, perPage: number = 9, category?: string) => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
@@ -36,6 +42,7 @@ export const useBlogsStore = defineStore("blogs", () => {
         params: {
           page,
           rowsPerPage: perPage,
+          category,
         },
       });
       blogs.value = response.data.data || [];
