@@ -60,6 +60,19 @@ return [
             'report' => false,
         ],
 
+        'minio' => [
+            'driver' => 's3',
+            'endpoint' => env('MINIO_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'key' => env('AWS_KEY'),
+            'secret' => env('AWS_SECRET'),
+            'region' => env('AWS_REGION', 'us-east-1'),
+            'bucket' => env('AWS_BUCKET'),
+            'root' => '',
+            'throw' => false,
+            'report' => false,
+        ],
+
     ],
 
     /*
