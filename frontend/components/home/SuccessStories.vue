@@ -4,7 +4,7 @@
       <!-- Header -->
       <div class="text-center mb-10 lg:mb-14">
         <h2 class="D2 text-natural-900 tracking-tight mb-3">
-          Success Stories
+          विद्यार्थीको आवाज
         </h2>
         <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
           Listen to the experiences of students who achieved their academic goals with us.

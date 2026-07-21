@@ -71,7 +71,7 @@
           </NuxtLink>
 
           <p v-else class="text-lg sm:text-[19px] text-[#2FA4D9] font-bold">
-            {{ data.founderName }}
+            {{ data.founderName }} 
           </p>
 
           <p class="P1 text-neutral-500 mt-1">
