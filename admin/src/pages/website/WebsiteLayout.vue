@@ -18,7 +18,7 @@ import {
 
 import type { MenuItemType } from 'src/stores/layout/common/SubLayoutComponent.vue'
 import SubLayoutComponent from 'src/stores/layout/common/SubLayoutComponent.vue'
-import { checkIfHasPermissions } from 'src/utils/moduleUtils'
+// import { checkIfHasPermissions } from 'src/utils/moduleUtils'
 
 const menuList = computed<MenuItemType[]>(() => [
   {
@@ -70,7 +70,7 @@ const menuList = computed<MenuItemType[]>(() => [
         routeName: 'ContactInfo',
         path: '/website/contact',
         show:true,
-        // show: checkIfHasPermissions(['view-website-setup']),
+        // show: checkIfHasPermissions(['view-website']),
       },
       {
         title: 'Social Links',
@@ -78,7 +78,7 @@ const menuList = computed<MenuItemType[]>(() => [
         path: '/website/social-links',
         hugeIcon: Globe02Icon,
         show:true,
-        //show: checkIfHasPermissions(['view-website-setup']),
+        //show: checkIfHasPermissions(['view-website']),
       },
       {
         title: 'Terms and Conditions',
@@ -86,7 +86,7 @@ const menuList = computed<MenuItemType[]>(() => [
         path: '/website/terms-and-conditions',
         hugeIcon: PolicyIcon,
         show:true,
-        //show: checkIfHasPermissions(['view-website-setup']),
+        //show: checkIfHasPermissions(['view-terms']),
       },
 
       {

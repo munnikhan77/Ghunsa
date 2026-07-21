@@ -107,11 +107,6 @@ const props = defineProps({
 
 const emit = defineEmits(['update:show', 'hide', 'back', 'close'])
 
-// const slots = defineSlots<{
-//   body?: () => any
-//   after?: () => any
-// }>()
-
 const showPopup = ref(props.show)
 
 watch(

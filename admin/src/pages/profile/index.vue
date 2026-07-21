@@ -1,5 +1,5 @@
 <template>
-  <UiPermission :permissions="['view-users']">
+  <UiPermission :permissions="['view-profile']">
     <UserListComponent />
   </UiPermission>
 </template>

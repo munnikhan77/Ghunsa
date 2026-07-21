@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      :title="findModuleAliasName('STORIES')"
+      title="Stories"
     />
   </div>
   <CreateForm
@@ -26,13 +26,12 @@ import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPage
 
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 const route = useRoute()
 const router = useRouter()
 
 const routePath = 'website/stories'
-const apiUrlPath = 'central/story'
+const apiUrlPath = 'story'
 const storeName = 'stories'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)

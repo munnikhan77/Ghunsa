@@ -3,7 +3,6 @@
     <q-card-section>
       <div class="text-h6">
         Edit your image
-
         <div class="text-caption">{{ caption }}</div>
       </div>
     </q-card-section>
@@ -82,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, defineProps, defineEmits } from 'vue'
+import { ref } from 'vue'
 import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 
@@ -146,7 +145,6 @@ const finish = () => {
   if (cropperRef.value) {
     const { canvas } = cropperRef.value.getResult()
     if (canvas) {
-      // detect if original was PNG
       console.log(props.image)
       const isPng = props.image.toLowerCase().endsWith('.png')
 

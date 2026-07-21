@@ -23,7 +23,7 @@ export const useContactStore = defineStore('contact', {
 
     async saveContactInfo(payload: any) {
       try {
-        const res = await api.post('central/website/manager/contact-info', payload)
+        const res = await api.post('website/manager/contact-info', payload)
         this.contactInfo = res.data?.data ?? payload
       } catch (error) {
         console.error('Error saving contact info:', error)

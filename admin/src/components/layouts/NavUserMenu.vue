@@ -28,11 +28,6 @@
 
         <q-separator color="primary-100" />
 
-        <!-- <q-item clickable @click="goToChannel" class="items-center tw-gap-3">
-          <DynamicHugeIcon :iconName="BubbleChatIcon" style="rounded" color="#2374E1" />
-          <q-item-label class="S1 tw-pl-2">Sociair channel</q-item-label>
-        </q-item> -->
-
         <q-separator color="primary-100" />
 
         <q-item @click="handleLogout" clickable class="items-center tw-gap-3">
@@ -64,17 +59,9 @@ const router = useRouter()
 const { user } = storeToRefs(useAuthStore())
 const { logout } = useAuthStore()
 
-// const emit = defineEmits(['closeDrawer'])
-
 const goToProfile = () => {
   router.push('/profile')
 }
-
-// const goToChannel = () => {
-//   const url = '/chat'
-//   emit('closeDrawer')
-//   window.open(url, '_blank')
-// }
 
 const handleLogout = async () => {
   $q.dialog({

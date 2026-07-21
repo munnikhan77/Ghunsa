@@ -199,16 +199,14 @@ const onSlideChange = () => {
   activeSlideIndex.value = swiperInstance.value?.activeIndex ?? 0
   resetTransforms()
 
-  // Pause all videos
   const videos = document.querySelectorAll<HTMLVideoElement>('.swiper-slide video')
   videos.forEach((video) => video.pause())
 
-  // Play only the active slide's video
   const activeSlide =
     document.querySelectorAll<HTMLVideoElement>('.swiper-slide')[activeSlideIndex.value]
   const video = activeSlide?.querySelector?.('video')
   if (video) {
-    video.muted = true // mute to ensure autoplay works
+    video.muted = true 
     video.play().catch((err) => console.warn('Video autoplay failed', err))
   }
 }

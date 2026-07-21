@@ -16,16 +16,6 @@
 
     <div class="tw-flex tw-flex-col tw-gap-3">
       <div class="tw-text-primary-700 P1-Ms">How many employees are there in your company?</div>
-      <div class="tw-grid tw-grid-cols-5 tw-gap-3 tw-w-[603px]">
-        <!-- <SociairExploreCard
-          v-for="(data, index) in organizationDetails"
-          :key="index"
-          :data="data"
-          cardWidth="107.8px"
-          :selected="selectedCard?.id === data.id" 
-          @click="selectCard(data)"  
-        /> -->
-      </div>
     </div>
     <UiButton
       label="Next"
@@ -48,18 +38,10 @@ import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 
 import UiTitle from 'src/pages/auth/common/UiTitle.vue'
 import UiDescription from 'src/pages/auth/common/UiDescription.vue'
-// import SociairExploreCard from 'src/pages/auth/common/SociairExploreCard.vue'
-
-// import { organizationDetails } from 'src/constants/modules'
 
 const organizationName = ref<string>('')
 const selectedCard = ref<any | null>(null)
-
 const emit = defineEmits(['next'])
-
-// const selectCard = (data: any) => {
-//   selectedCard.value = selectedCard.value?.id === data.id ? null : data
-// }
 
 const nextStep = () => {
   console.log('Selected Card:', selectedCard.value)

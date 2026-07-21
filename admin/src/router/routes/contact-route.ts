@@ -4,7 +4,7 @@ import { RouterView } from 'vue-router'
 const contact_routes: RouteRecordRaw[] = [
   {
     path: 'contact',
-    name: 'Contact',
+    name: 'WebsiteContact',
     component: RouterView,
     redirect: { name: 'ContactInfo' },
     children: [

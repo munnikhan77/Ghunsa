@@ -145,24 +145,6 @@
                 </div>
 
                 <div class="tw-flex tw-mx-[5px] tw-gap-2 tw-flex-wrap">
-                  <!-- <UiAvatar
-                v-for="(d, index) in modelSelectedDepartmentOptions.slice(0, 3)"
-                :key="index"
-                :name="d.name"
-                :size="40"
-                tooltip
-                class="-tw-mx-[5px]"
-              />
-              <q-avatar
-                v-if="modelSelectedDepartmentOptions.length > 3"
-                size="40px"
-                class="tw-items-center tw-justify-center tw-cursor-pointer tw-bg-gray-100 tw-text-gray-600 -tw-mx-[5px]"
-              >
-                <span class="tw-tracking-wide tw-font-medium tw-text-sm">
-                  +{{ modelSelectedDepartmentOptions.length - 3 }}
-                </span>
-              </q-avatar> -->
-
                   <AssignChip
                     v-for="(d, index) in modelSelectedDepartmentOptions"
                     :key="index"
@@ -257,7 +239,7 @@ import UiTabs from 'sociair-quasar-crud/src/templates/UiTabs.vue'
 import AssignChip from './AssignChip.vue'
 import UiScrollableContainer from './UiScrollableContainer.vue'
 import { openLinkInNewTab } from 'src/utils/browserUtils'
-import { checkIfModuleEnabled } from 'src/utils/moduleUtils'
+
 
 interface Option {
   [key: string]: any
@@ -321,8 +303,7 @@ const tabs = [
     to: { name: 'UserDepartments' },
     show:
       (props.type === 'department' || props.type === 'both') &&
-      // checkIfHasPermissions(['view-mst-departments']) &&
-      checkIfModuleEnabled('DEPARTMENT'),
+      false,
   },
 ]
 
@@ -386,15 +367,6 @@ watch(
   },
 )
 
-// watch(
-//   () => searchTextDepartment.value,
-//   async (newVal) => {
-//     if (checkIfHasPermissions(['view-mst-departments']) && checkIfModuleEnabled('DEPARTMENT')) {
-//       await getDataDepartment(newVal)
-//     }
-//   },
-// )
-
 const addNew = () => {
   emit('add')
 }
@@ -410,23 +382,11 @@ const onShow = async () => {
   if (
     !departmentOptions.value.length &&
     (props.type === 'department' || props.type === 'both') &&
-    // checkIfHasPermissions(['view-mst-departments']) &&
-    checkIfModuleEnabled('DEPARTMENT')
+    false
   ) {
     await getDataDepartment()
   }
 }
-
-// const refresh = async () => {
-//   await getData()
-//   if (checkIfHasPermissions(['view-mst-departments']) && checkIfModuleEnabled('DEPARTMENT')) {
-//     await getDataDepartment()
-//   }
-// }
-
-// defineExpose({
-//   refresh,
-// })
 
 const getData = async (query: Record<string, unknown> = null) => {
   if (props.type === 'member' || props.type === 'both') {

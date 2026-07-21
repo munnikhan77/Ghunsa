@@ -177,10 +177,4 @@ const isStored = () => {
     payload.value.contact_numbers.join(',') !== originalPayload.value.contact_numbers.join(',')
   )
 }
-
-// const revertChanges = async () => {
-//   await store.revertContactInfo()
-//   payload.value = { ...contactInfo.value }
-//   Notify.create({ message: 'Reverted to last saved version', color: 'info', position: 'top-right' })
-// }
 </script>

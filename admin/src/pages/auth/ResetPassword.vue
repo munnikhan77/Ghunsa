@@ -4,7 +4,7 @@
   >
     <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10 tw-flex-grow tw-justify-center">
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-6">
-        <NavLogo class="tw-w-[180px] tw-h-[45.45px]" />
+        <NavLogo class="tw-w-[180px] tw-h-[45.45px] tw-scale-150" />
 
         <h5 class="H3">
           <span class="tw-text-neutral-700">The Ghunsa Foundation</span>

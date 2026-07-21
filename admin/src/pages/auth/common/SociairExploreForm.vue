@@ -10,29 +10,10 @@
       <UiDescription data="Your answer will help us to give you the best start." />
     </div>
     <div class="tw-grid tw-grid-cols-3 tw-gap-3">
-      <!-- <SociairExploreCard
-        v-for="(data, index) in sociairData"
-        :key="index"
-        :data="data"
-        showIcon
-        @toggleSelection="toggleSelection(data)"
-        :selected="selectedCards.some((c) => c.id === data.id)"
-      /> -->
     </div>
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiTitle label=" How did you hear about us?" />
       <UiDescription data="Your answer will help us to give you the best start." />
-    </div>
-
-    <div class="tw-grid tw-grid-cols-3 tw-gap-3">
-      <!-- <SociairExploreCard
-        v-for="(data, index) in howHeardAboutSociar"
-        :key="index"
-        :data="data"
-        showIcon
-        @toggleSelection="toggleSelection(data)"
-        :selected="selectedCards.some((c) => c.id === data.id)"
-      /> -->
     </div>
 
     <UiButton
@@ -54,24 +35,10 @@ import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 
 import UiTitle from 'src/pages/auth/common/UiTitle.vue'
 import UiDescription from 'src/pages/auth/common/UiDescription.vue'
-// import SociairExploreCard from 'src/pages/auth/common/SociairExploreCard.vue'
-
 import sociair from 'src/assets/svgs/sociair.svg'
 
-// import { sociairData, howHeardAboutSociar } from 'src/constants/modules'
-
 const emit = defineEmits(['next'])
-
 const selectedCards = ref<any[]>([])
-
-// const toggleSelection = (card: any) => {
-//   const index = selectedCards.value.findIndex((c) => c.id === card.id)
-//   if (index !== -1) {
-//     selectedCards.value.splice(index, 1)
-//   } else {
-//     selectedCards.value.push(card)
-//   }
-// }
 
 const nextStep = () => {
   if (selectedCards.value.length > 0) {

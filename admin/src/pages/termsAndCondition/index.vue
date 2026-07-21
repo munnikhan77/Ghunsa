@@ -1,12 +1,12 @@
 <template>
-  <UiPermission :permissions="['view-website-setup']">
+  <UiPermission :permissions="['view-terms']">
     <div class="tw-p-4">
       <h1 class="tw-pt-4 tw-font-bold H4 tw-text-primary-700">Terms And Conditions</h1>
 
       <CustomAddDescriptionCard
         hide-title
         title="Terms And Conditions"
-        apiUrlPath="central/website/manager/terms-and-conditions"
+        apiUrlPath="website/manager/terms-and-conditions"
         :detail="{
           id: termsAndCondition?.id,
           key: termsAndCondition?.key,
@@ -28,14 +28,14 @@ import { useTermsAndConditionStore } from 'src/stores/terms-condition/termsAndCo
 const store = useTermsAndConditionStore()
 const { termsAndCondition } = storeToRefs(store)
 
-onMounted(async () => {
-  await store.fetchTermsAndCondition()
-})
-
 const handleSave = async (payload: any) => {
   await store.saveTermsAndCondition(payload)
   await store.fetchTermsAndCondition()
 }
+
+onMounted(async () => {
+  await store.fetchTermsAndCondition()
+})
 </script>
 
 <style scoped></style>

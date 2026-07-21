@@ -47,18 +47,14 @@
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
-
 import MenuItem from 'src/components/layouts/MenuItem.vue';
-
 import { resolveHugeIcon } from 'src/composable/useIconResolver';
 import NavBar from 'src/components/layouts/NavBar.vue';
-
 import { useLayoutStore } from 'src/stores/layout/layoutStore';
+import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const { sideBarState, minMode } = storeToRefs(useLayoutStore());
 const route = useRoute();
-
-// import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const thumbStyle = {
   right: '2px !important',

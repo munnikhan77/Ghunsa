@@ -72,10 +72,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useQuasar } from 'quasar'
-
-// import Qrcode from 'qrcode.vue'
 import { Copy01Icon } from '@hugeicons-pro/core-stroke-standard'
-
 import UiFormLabel from 'src/components/common/UiFormLabel.vue'
 import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
 

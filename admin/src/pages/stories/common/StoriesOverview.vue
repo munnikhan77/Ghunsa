@@ -21,18 +21,15 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-
 import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard.vue'
 import ActivityComments from 'src/components/common/ActivityComments.vue'
 import ActivityTimeline from 'src/components/common/ActivityTimeline.vue'
 import UiLightBox from 'src/components/common/UiLightBox.vue'
 import UiImage from 'sociair-quasar-crud/src/templates/UiImage.vue'
-
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-const apiUrlPath = 'central/story'
+const apiUrlPath = 'story'
 const storeName = 'stories'
-
 const isLightboxOpen = ref(false)
 
 const showLightbox = () => {

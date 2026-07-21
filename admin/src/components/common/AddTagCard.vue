@@ -7,7 +7,7 @@
         ref="assignMenuRef"
         v-model="showAssignMenu"
         v-model:modelSelectedOptions="selectedOptions"
-        api-endpoint="central/tags-list/simple-list"
+        api-endpoint="tags-list/simple-list"
         title="Tags"
         list-label="Tags"
         btn-label="Add New Tag"
@@ -42,7 +42,7 @@
             ref="assignMenuRef"
             v-model="showAssignMenu"
             v-model:modelSelectedOptions="selectedOptions"
-            api-endpoint="central/tags-list/simple-list"
+            api-endpoint="tags-list/simple-list"
             title="Tags"
             list-label="Tags"
             btn-label="Add New Tag"
@@ -62,7 +62,7 @@
           v-model="showAssignMenu"
           v-model:modelSelectedOptions="selectedOptions"
           :offset="[60, 0]"
-          api-endpoint="central/tags-list/simple-list"
+          api-endpoint="tags-list/simple-list"
           title="Tags"
           list-label="Tags"
           btn-label="Add New Tag"
@@ -200,7 +200,6 @@ const props = withDefaults(defineProps<Props>(), {
   modelValue: false,
   initialFetch: true,
 })
-// const emit = defineEmits(['update:modelValue'])
 const emit = defineEmits(['updated'])
 
 const assignMenuRef = ref<InstanceType<typeof AssignTagsMenu> | null>(null)
@@ -222,15 +221,6 @@ watch(
     }
   },
 )
-
-// watch(
-//   () => showAssignMenu.value,
-//   (newVal) => {
-//     if (props.contextMenuMode) {
-//       emit('update:modelValue', newVal)
-//     }
-//   },
-// )
 
 const getAssignedTags = async () => {
   try {

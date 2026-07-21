@@ -11,14 +11,6 @@
           class="tw-h-full tw-w-full tw-border-[1px] tw-border-solid tw-border-primary-100 tw-rounded tw-cursor-pointer"
           allowClick
         />
-        <!-- <DynamicHugeIcon
-          :iconName="Cancel01Icon"
-          variant="stroke"
-          :size="16"
-          color="#154687"
-          class="tw-cursor-pointer tw-w-[15px] tw-h-[15px] tw-absolute tw--top-1 tw--right-1 tw-bg-base-white tw-rounded-[1.88px] tw-border-[0.5px] tw-border-solid tw-border-primary-100"
-          @click="handleConfirmRemoveAttachment(previewedMedia)"
-        /> -->
         <IconButton
           :dense="true"
           :button-size="28"
@@ -61,19 +53,10 @@
                 : 'tw-h-[64px] tw-w-[64px] tw-border-[1px] tw-border-solid tw-border-primary-100 tw-rounded tw-cursor-pointer'
             "
           />
-
-          <!-- <DynamicHugeIcon
-            :iconName="Cancel01Icon"
-            variant="stroke"
-            :size="16"
-            color="#154687"
-            class="tw-cursor-pointer tw-w-[15px] tw-h-[15px] tw-absolute tw--top-1 tw--right-1 tw-bg-base-white tw-rounded-[1.88px] tw-border-[0.5px] tw-border-solid tw-border-primary-100"
-            @click="handleConfirmRemoveAttachment(media)"
-          /> -->
         </div>
         <UiFilePicker
           v-model="filePickerMedia"
-          api-path="central/medias"
+          api-path="medias"
           :multiple-selection="false"
           class="tw-flex-grow tw-flex"
           aggregate-type="image"
@@ -96,7 +79,7 @@
     <div v-else class="tw-flex-grow tw-flex tw-flex-col">
       <UiFilePicker
         v-model="filePickerMedia"
-        api-path="central/medias"
+        api-path="medias"
         :multiple-selection="false"
         :iconClass="'tw-w-full tw-text-center tw-flex tw-items-center tw-flex-col tw-justify-center'"
         aggregate-type="image"
@@ -111,7 +94,6 @@
             </div>
             <p class="tw-text-gray-600 tw-text-center">
               {{ label }}
-              <!-- <span class="tw-text-primary-500 tw-font-bold">Media Library</span> -->
             </p>
           </div>
         </template>
@@ -159,8 +141,6 @@ import UiImage from 'src/components/common/UiImage.vue'
 import UiFilePicker from 'sociair-quasar-crud/src/templates/UiFilePicker.vue'
 import IconButton from 'src/components/common/IconButton.vue'
 import DynamicHugeIcon from 'src/components/common/DynamicHugeIcon.vue'
-
-// import { useProductStore } from 'src/stores/central/productStore'
 
 import type {
   Attachment,

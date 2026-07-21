@@ -32,25 +32,18 @@
 import { onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
-
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiFormLabel from 'sociair-quasar-crud/src/templates/UiFormLabel.vue'
-// import { Notify } from 'quasar'
-
 import { useAuthStore } from 'src/stores/auth/authStore'
 
 const { user } = storeToRefs(useAuthStore())
-
 const router = useRouter()
-
 const routePath = 'profile/user'
-const apiUrlPath = 'central/users'
+const apiUrlPath = 'users'
 const title = 'Add User'
 const storeName = 'user'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
 
@@ -68,7 +61,7 @@ watch(
       }
     }, 0)
   },
-) // Set timeout because vue does not immediately update dom field until next reactivity cycle
+)
 
 onMounted(() => {
   dStore.formData = {}

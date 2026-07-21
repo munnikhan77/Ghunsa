@@ -1,5 +1,5 @@
 <template>
-  <UiPermission :permissions="['view-website-setup']">
+  <UiPermission :permissions="['view-contact-info']">
     <ContactInfo />
   </UiPermission>
 </template>

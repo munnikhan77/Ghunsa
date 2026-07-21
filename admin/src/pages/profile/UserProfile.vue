@@ -49,26 +49,6 @@
         </div>
 
         <div class="tw-flex tw-items-center tw-gap-4">
-          <!-- <UiButton
-            v-if="!is2FAEnabled"
-            label="Enable 2FA"
-            variant="secondary"
-            :padding-x="16"
-            :padding-y="8"
-            :radius="4"
-            class="B2 tw-max-h-10"
-            @click="toggle2FA"
-          /> -->
-          <!-- <UiButton
-            v-else
-            label="Disable 2FA"
-            variant="error"
-            :padding-x="16"
-            :padding-y="8"
-            :radius="4"
-            class="B2 tw-max-h-10"
-            @click="toggleDisable2FA"
-          /> -->
           <UiButton
             label="Update Password"
             variant="secondary"
@@ -157,7 +137,6 @@
                   :icon-name="Tick02Icon"
                   class="tw-text-success-500"
                 />
-                <!-- variant="solid" -->
                 <DynamicHugeIcon
                   v-else
                   :size="20"
@@ -358,13 +337,10 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-
 import { storeToRefs } from 'pinia'
 import { useQuasar } from 'quasar'
 import useValidation from 'src/composable/useValidation'
-
 import { Camera02Icon } from '@hugeicons-pro/core-stroke-standard'
-
 import DynamicHugeIcon from 'src/components/common/DynamicHugeIcon.vue'
 import UiAvatar from 'src/components/common/UiAvatar.vue'
 import UiButton from 'src/components/common/UiButton.vue'
@@ -379,7 +355,6 @@ import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiImage from 'src/components/common/UiImage.vue'
 import TwoFa from './TwoFa.vue'
 import UiCustomImageEditor from 'src/components/common/UiCustomImageEditor.vue'
-
 import { useAuthStore } from 'src/stores/auth/authStore'
 import checked from 'src/assets/svgs/checked-icon.svg'
 import unchecked from 'src/assets/svgs/unchecked-icon.svg'
@@ -387,17 +362,13 @@ import { Tick02Icon, MultiplicationSignIcon } from '@hugeicons-pro/core-stroke-s
 import type { User } from 'src/interfaces/profile/profile.interface'
 
 const { isRequired } = useValidation()
-
 const currentPassword = ref<string>('')
 const newPassword = ref<string>('')
 const confirmPassword = ref<string>('')
-
 const authStore = useAuthStore()
 const $q = useQuasar()
-
 const { user } = storeToRefs(useAuthStore())
 const { changePassword, forgotPasswordRequest } = useAuthStore()
-
 const isPasswordNotMatch = ref(false)
 const selectedFile = ref<File | null>(null)
 const croppedImage = ref('')

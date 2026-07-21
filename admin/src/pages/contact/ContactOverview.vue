@@ -22,13 +22,6 @@
         </div>
       </div>
       <UiLabelValueCard class="tw-col-span-4" label="Mobile" :value="detail.mobile ?? '-'" />
-      <!-- <UiLabelValueCard class="tw-col-span-4" label="Message" :value="detail.message ?? '-'" />
-
-      <UiLabelValueCard
-        class="tw-col-span-4"
-        label="Created On"
-        :value="detail?.created_at_parsed ?? '-'"
-      /> -->
     </div>
     <div>
       <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
@@ -47,21 +40,17 @@ import ActivityComments from 'src/components/common/ActivityComments.vue'
 import ActivityTimeline from 'src/components/common/ActivityTimeline.vue'
 
 const $q = useQuasar()
-const apiUrlPath = 'central/contact-form'
+const apiUrlPath = 'contact-form'
 const storeName = 'ContactList'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
-
 const detail: any = computed(() => store.detailData)
-
 const activityTimelineRef = ref<InstanceType<typeof ActivityTimeline> | null>(null)
+const tempStatus = ref<number | null>(null)
 
 const refreshTimeline = () => {
   activityTimelineRef.value?.getActivityTimeline()
 }
-
-const tempStatus = ref<number | null>(null)
 
 const status = computed({
   get() {
@@ -94,7 +83,7 @@ const confirmStatusChange = (value: 1 | 2) => {
 const handleStatusChange = (value: 1 | 2) => {
   api
     .post(
-      `central/contact-form/${detail.value?.id}?filters=${JSON.stringify({
+      `contact-form/${detail.value?.id}?filters=${JSON.stringify({
         get_all: true,
       })}`,
       {
@@ -112,6 +101,7 @@ const handleStatusChange = (value: 1 | 2) => {
       $q.notify({ type: 'negative', message: 'Failed to update status.' })
     })
 }
+
 watch(
   detail,
   (newDetail) => {

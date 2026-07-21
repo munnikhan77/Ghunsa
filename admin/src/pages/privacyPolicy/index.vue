@@ -1,12 +1,12 @@
 <template>
-  <UiPermission :permissions="['view-website-setup']">
+  <UiPermission :permissions="['view-privacy']">
     <div class="tw-p-4">
       <h1 class="tw-pt-4 tw-font-bold H4 tw-text-primary-700">Privacy Policy</h1>
 
       <CustomAddDescriptionCard
         hide-title
         title="Privacy Policy"
-        apiUrlPath="central/website/manager/privacy-policy"
+        apiUrlPath="website/manager/privacy-policy"
         :detail="{
           id: privacyPolicy?.id,
           key: privacyPolicy?.key,

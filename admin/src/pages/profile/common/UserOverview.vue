@@ -23,7 +23,7 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 import { computed, ref } from 'vue'
 
 const storeName = 'user'
-const apiUrlPath = 'central/users'
+const apiUrlPath = 'users'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()

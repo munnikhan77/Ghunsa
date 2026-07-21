@@ -13,24 +13,19 @@ import { onMounted, ref } from 'vue'
 import { api } from 'boot/axios'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
-
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
 const route = useRoute()
 const router = useRouter()
 const $q = useQuasar()
-
 const routePath = 'subscriptions'
-const apiUrlPath = 'central/subscriptions'
+const apiUrlPath = 'subscriptions'
 const title = 'Subscription'
 const storeName = 'subscription'
-
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
-
 const loaded = ref(false)
 
 const getDetail = async () => {

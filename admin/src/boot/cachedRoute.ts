@@ -8,7 +8,7 @@ export interface CachedRoute {
 export const cachedRoute: CachedRoute[] = [
   // {
   //   name: 'meta_data',
-  //   url: 'central/user/meta-data',
+  //   url: 'user/meta-data',
   //   duration: 24,
   // },
 ]

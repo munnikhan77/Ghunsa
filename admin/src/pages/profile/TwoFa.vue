@@ -62,20 +62,14 @@
 </template>
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-
-// import InputField from 'quasar-crud-yaj/src/templates/InputField.vue'
 import useValidation from 'src/composable/useValidation'
-
 import UiButton from 'src/components/common/UiButton.vue'
-
 import UiFormLabel from 'src/components/common/UiFormLabel.vue'
 import AuthDropdown from './common/AuthDropdown.vue'
-
 import checked from 'src/assets/svgs/checked-icon.svg'
 import unchecked from 'src/assets/svgs/unchecked-icon.svg'
 
 const { isRequired } = useValidation()
-
 const currentPassword2 = ref<string>('')
 const TwoFACheckbox = ref(false)
 

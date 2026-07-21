@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      :title="findModuleAliasName('FAQS')"
+      title="FAQs"
     />
   </div>
   <CreateForm
@@ -22,7 +22,6 @@ import { useRouter } from 'vue-router'
 
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
@@ -30,7 +29,7 @@ import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 const router = useRouter()
 
 const routePath = '/faqs'
-const apiUrlPath = 'central/faqs'
+const apiUrlPath = 'faqs'
 const storeName = 'faq'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
