@@ -135,6 +135,16 @@ class SettingSeeder extends Seeder
                 'value' => '980-2333483',
             ]
         );
+            Setting::firstOrCreate(
+            ['key' => 'mapurl'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Map Url',
+                'type' => 'text',
+                'value' => 'https://www.google.com/maps?ll=27.703197,85.322659&z=16&t=m&hl=en&gl=NP&mapclient=embed&q=Putalisadak+Kathmandu+44600',
+            ]
+        );
 
         // 4. Social settings
         Setting::firstOrCreate(
@@ -148,7 +158,17 @@ class SettingSeeder extends Seeder
             ]
         );
 
-        // 5. Home page settings — hero banner before/after images
+        Setting::firstOrCreate(
+            ['key' => 'hero_title'],
+            [
+                'parent_id' => $home->id,
+                'group_name' => 'home',
+                'label' => 'Hero Title',
+                'type' => 'text',
+                'value' => 'Education For All, Everywhere.',
+            ]
+        );
+
         Setting::firstOrCreate(
             ['key' => 'hero_before_image'],
             [
