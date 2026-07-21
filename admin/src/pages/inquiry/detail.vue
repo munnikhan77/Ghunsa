@@ -7,7 +7,7 @@
         delete_button: detail.delete_button ?? false,
         back_button: true,
       }"
-      backRoute="InquiriesList"
+      backRoute="InquiryList"
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"

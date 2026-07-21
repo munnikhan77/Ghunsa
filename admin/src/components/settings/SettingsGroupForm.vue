@@ -14,7 +14,7 @@
       <template v-for="item in settings">
         <div v-if="item.type === 'text'" :key="`${item.key}-text`">
           <UiFormLabel :label="item.label" />
-          <InputField class="tw-mt-2" v-model="item.value" :data="{ label: item.label }" />
+          <InputField class="tw-mt-2" v-model="item.value" :data="{ placeholder: item.label }" />
         </div>
 
         <div v-else-if="item.type === 'textarea'" :key="`${item.key}-textarea`">
@@ -22,7 +22,7 @@
           <InputField
             class="tw-mt-2"
             v-model="item.value"
-            :data="{ label: item.label, type: 'textarea' }"
+            :data="{ placeholder: item.label, type: 'textarea' }"
           />
         </div>
 
@@ -40,26 +40,74 @@
 
         <div v-else-if="item.type === 'image'" :key="`${item.key}-image`">
           <UiFormLabel :label="item.label" />
-          <UiFilePicker class="tw-mt-2" v-model="item.upload" label="Select Image" />
-          <UiImage
-            v-if="!item.upload && item.image"
-            :src="item.image"
-            class="tw-w-[120px] tw-mt-2 tw-rounded-sm"
-            :ratio="1 / 1"
+
+          <UiFilePicker
+            v-if="item.upload || !item.image"
+            class="tw-mt-2"
+            v-model="item.upload"
+            label="Select Image"
           />
+
+          <div v-else class="tw-relative tw-inline-block tw-mt-2">
+            <img
+              :src="item.image"
+              class="tw-max-w-[240px] tw-max-h-[140px] tw-w-auto tw-h-auto tw-rounded-sm tw-object-contain tw-border tw-border-gray-200"
+            />
+            <UiIconButton
+              :huge-icon="Delete02Icon"
+              :dense="true"
+              :button-size="30"
+              :icon-size="16"
+              icon-variant="stroke"
+              icon-color="#D92D20"
+              border-color="#F9E0DE"
+              background-color="#FDF4F4"
+              class="tw-absolute tw-top-1 tw-right-1"
+              @click="item.image = null"
+            />
+          </div>
         </div>
 
-        <div
-          v-else-if="item.type === 'social_links'"
-          :key="`${item.key}-social`"
-          class="tw-grid tw-grid-cols-2 tw-gap-4"
-        >
-          <div v-for="platform in socialPlatforms" :key="platform.key">
-            <UiFormLabel :label="platform.label" />
-            <InputField
-              class="tw-mt-2"
-              v-model="item.extra[platform.key]"
-              :data="{ label: `${platform.label} URL` }"
+        <div v-else-if="item.type === 'social_links'" :key="`${item.key}-social`">
+          <UiFormLabel :label="item.label" />
+
+          <div class="tw-flex tw-flex-col tw-gap-3 tw-mt-2">
+            <div
+              v-for="(row, index) in item.rows"
+              :key="index"
+              class="tw-flex tw-items-center tw-gap-2"
+            >
+              <q-select
+                outlined
+                dense
+                emit-value
+                map-options
+                v-model="row.key"
+                :options="availablePlatformOptions(item, row.key)"
+                option-label="label"
+                option-value="key"
+                class="tw-w-48 tw-bg-white tw-flex-shrink-0"
+              />
+              <InputField class="tw-flex-1" v-model="row.value" :data="{ placeholder: 'URL' }" />
+              <UiIconButton
+                :huge-icon="Delete02Icon"
+                :dense="true"
+                :button-size="36"
+                :icon-size="18"
+                icon-variant="stroke"
+                icon-color="#D92D20"
+                border-color="#F9E0DE"
+                background-color="#FDF4F4"
+                @click="removeSocialRow(item, index)"
+              />
+            </div>
+
+            <UiButton
+              label="+ Add Social Link"
+              variant="secondary"
+              class="tw-self-start"
+              :disabled="item.rows.length >= socialPlatforms.length"
+              @click="addSocialRow(item)"
             />
           </div>
         </div>
@@ -76,12 +124,18 @@
 import { ref, onMounted } from 'vue'
 import { Notify } from 'quasar'
 import { api } from 'boot/axios'
+import { Delete02Icon } from '@hugeicons-pro/core-stroke-standard'
 
 import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiFormLabel from 'sociair-quasar-crud/src/templates/UiFormLabel.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
 import UiFilePicker from 'sociair-quasar-crud/src/templates/UiFilePicker.vue'
-import UiImage from 'sociair-quasar-crud/src/templates/UiImage.vue'
+import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
+
+interface SocialRow {
+  key: string
+  value: string
+}
 
 interface SettingItem {
   key: string
@@ -91,6 +145,7 @@ interface SettingItem {
   extra: Record<string, string> | unknown[] | null
   image: string | null
   upload?: unknown
+  rows?: SocialRow[]
 }
 
 const props = defineProps<{
@@ -101,10 +156,28 @@ const props = defineProps<{
 const socialPlatforms = [
   { key: 'facebook', label: 'Facebook' },
   { key: 'instagram', label: 'Instagram' },
-  { key: 'twitter', label: 'X (Twitter)' },
-  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'tiktok', label: 'TikTok' },
+  { key: 'whatsapp', label: 'WhatsApp' },
   { key: 'youtube', label: 'YouTube' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'twitter', label: 'Twitter/X' },
 ]
+
+const availablePlatformOptions = (item: SettingItem, currentKey: string) => {
+  const usedKeys = new Set(
+    (item.rows ?? []).map((row) => row.key).filter((key) => key && key !== currentKey),
+  )
+  return socialPlatforms.filter((platform) => !usedKeys.has(platform.key))
+}
+
+const addSocialRow = (item: SettingItem) => {
+  if (!item.rows) item.rows = []
+  item.rows.push({ key: '', value: '' })
+}
+
+const removeSocialRow = (item: SettingItem, index: number) => {
+  item.rows?.splice(index, 1)
+}
 
 const settings = ref<SettingItem[]>([])
 const loading = ref(false)
@@ -116,11 +189,18 @@ const fetchSettings = async () => {
     const response = await api.get(`/admin/settings/group/${props.group}`)
     const items: SettingItem[] = response.data.data || []
 
-    settings.value = items.map((item) => ({
-      ...item,
-      extra: Array.isArray(item.extra) ? {} : (item.extra ?? {}),
-      upload: null,
-    }))
+    settings.value = items.map((item) => {
+      const extra = Array.isArray(item.extra) ? {} : (item.extra ?? {})
+      return {
+        ...item,
+        extra,
+        upload: null,
+        rows:
+          item.type === 'social_links'
+            ? Object.entries(extra).map(([key, value]) => ({ key, value: String(value ?? '') }))
+            : undefined,
+      }
+    })
   } catch (err) {
     console.error(`Failed to load "${props.group}" settings:`, err)
   } finally {
@@ -135,7 +215,12 @@ const save = async () => {
       settings: settings.value.map((item) => ({
         key: item.key,
         value: item.value,
-        extra: item.extra,
+        extra:
+          item.type === 'social_links'
+            ? Object.fromEntries(
+                (item.rows ?? []).filter((row) => row.key).map((row) => [row.key, row.value]),
+              )
+            : item.extra,
         upload: item.upload,
       })),
     })

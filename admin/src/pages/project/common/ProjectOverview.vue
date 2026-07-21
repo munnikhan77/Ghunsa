@@ -79,8 +79,6 @@
   </div>
 
   <div>
-    <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
-    <ActivityTimeline ref="activityTimelineRef" :model-type="detail?.module_name" />
   </div>
 </template>
 

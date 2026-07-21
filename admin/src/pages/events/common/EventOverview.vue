@@ -56,11 +56,6 @@
     <div class="S1 tw-text-gray-400">Description</div>
     <div v-html="detail?.description ?? '-'"></div>
   </div>
-
-  <div>
-    <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
-    <ActivityTimeline ref="activityTimelineRef" :model-type="detail?.module_name" />
-  </div>
 </template>
 
 <script lang="ts" setup>

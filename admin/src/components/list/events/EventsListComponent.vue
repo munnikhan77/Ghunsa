@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="findModuleAliasName('events')"
+      :title="findModuleAliasName('Events')"
       :customSlots="['description']"
     >
       <template #description="{ row }">
