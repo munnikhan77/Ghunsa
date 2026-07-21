@@ -85,7 +85,7 @@
           </div>
           <div class="flex flex-col">
             <span class="text-[11px] text-[#2C91C7] font-bold uppercase leading-none mb-1">घुनसा फाउण्डेशन</span>
-            <span class="text-[15px] font-bold text-[#C2407C] leading-none">Ghunsa Foundations</span>
+            <span class="text-[15px] font-bold text-[#C2407C] leading-none">Ghunsa Foundation</span>
           </div>
         </div>
 

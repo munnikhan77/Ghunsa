@@ -28,8 +28,7 @@
           class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-transparent select-none font-sans"
           style="-webkit-text-stroke: 1.5px rgba(255,255,255,0.95); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"
         >
-          Education For All,<br />
-          Everywhere.
+          {{ heroTitle }}
         </h1>
       </div>
     </div>
@@ -43,8 +42,7 @@
           class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-white select-none font-sans"
           style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));"
         >
-          Education For All,<br />
-          Everywhere.
+          {{ heroTitle }}
         </h1>
       </div>
     </div>
@@ -97,6 +95,11 @@ import defaultHeroAfter from "assets/img/home/HeroAfterr.png";
 import { useSettingsStore, type SettingItem } from "~/stores/settings";
 
 const settingsStore = useSettingsStore();
+
+const heroTitle = computed(() => {
+  const setting = settingsStore.groups.home?.find((item: SettingItem) => item.key === "hero_title");
+  return setting?.value || "Education For All, Everywhere.";
+});
 
 const heroBefore = computed(() => {
   const setting = settingsStore.groups.home?.find((item: SettingItem) => item.key === "hero_before_image");

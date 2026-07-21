@@ -8,6 +8,7 @@ export interface SettingItem {
   type: string;
   value: string | null;
   image: string | null;
+  extra: Record<string, string> | null;
 }
 
 export const useSettingsStore = defineStore("settings", () => {

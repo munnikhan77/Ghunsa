@@ -13,7 +13,8 @@
 
         <div class="w-full h-[300px] sm:h-[400px] lg:h-[492px] rounded-[32px] overflow-hidden shadow-sm bg-gray-100">
           <iframe
-            :src="map.embedUrl"
+            v-if="mapSrc"
+            :src="mapSrc"
             width="100%"
             height="100%"
             style="border:0;"
@@ -47,9 +48,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import ContactForm from '~/components/contact/Form.vue'
-import { useWebsiteInfoStore } from '~/stores/websiteinfo'
+import { useGeneralSettings } from '~/composables/useGeneralSettings'
 
 import location from 'assets/svgs/location.png'
 import email from 'assets/svgs/email.png'
@@ -60,9 +61,9 @@ const page = {
   subtitle: 'Let us know how we can help you today.',
 }
 
-const map = {
-  embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
-}
+// const map = {
+//   embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
+// }
 
 const defaultContactDetails = [
   {
@@ -82,31 +83,50 @@ const defaultContactDetails = [
   },
 ]
 
-const websiteInfoStore = useWebsiteInfoStore()
+const { address, email: generalEmail, phone , map} = useGeneralSettings()
+
+const mapSrc = computed(() => {
+  if (!map.value) return ''
+
+  const url = /^https?:\/\//i.test(map.value) ? map.value : `https://${map.value}`
+
+  if (url.includes('/maps/embed') || /[?&]output=embed(&|$)/.test(url)) {
+    return url
+  }
+
+  try {
+    const parsed = new URL(url)
+    const placeMatch = parsed.pathname.match(/\/maps\/place\/([^/]+)/)
+    const coordMatch = parsed.pathname.match(/@(-?\d+\.\d+),(-?\d+\.\d+),(\d+(?:\.\d+)?)z/)
+
+    if (placeMatch || coordMatch) {
+      const params = new URLSearchParams()
+      if (placeMatch) params.set('q', decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')))
+      if (coordMatch) {
+        params.set('ll', `${coordMatch[1]},${coordMatch[2]}`)
+        params.set('z', String(Math.round(Number(coordMatch[3]))))
+      }
+      params.set('output', 'embed')
+      return `https://www.google.com/maps?${params.toString()}`
+    }
+  } catch {
+  }
+
+  return `${url}${url.includes('?') ? '&' : '?'}output=embed`
+})
 
 const contactDetails = computed(() => {
-  const data = websiteInfoStore.contactInfo as any
-  if (!data || Object.keys(data).length === 0) return defaultContactDetails
-
   const items = []
-  if (data.address) {
-    items.push({ label: 'Location', value: data.address, icon: location })
+  if (address.value) {
+    items.push({ label: 'Location', value: address.value, icon: location })
   }
-  if (data.email) {
-    items.push({ label: 'Email Address', value: data.email, icon: email })
+  if (generalEmail.value) {
+    items.push({ label: 'Email Address', value: generalEmail.value, icon: email })
   }
-  if (data.contact_numbers?.length) {
-    items.push({ label: 'Phone number', value: data.contact_numbers.join(', '), icon: call })
+  if (phone.value) {
+    items.push({ label: 'Phone number', value: phone.value, icon: call })
   }
 
   return items.length ? items : defaultContactDetails
-})
-
-onMounted(async () => {
-  try {
-    await websiteInfoStore.getContactInfo()
-  } catch (err) {
-    console.error('Failed to load contact info:', err)
-  }
 })
 </script>

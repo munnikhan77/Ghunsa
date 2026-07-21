@@ -20,7 +20,7 @@
       <div class="relative rounded-[32px] overflow-hidden shadow-lg border border-gray-100 min-h-[300px] lg:min-h-full">
         <img 
           :src="visitIllustration" 
-          alt="Schedule a physical visit to Ghunsa Foundations"
+          alt="Schedule a physical visit to Ghunsa Foundation"
           class="w-full h-full object-cover pointer-events-none"
         />
       </div>

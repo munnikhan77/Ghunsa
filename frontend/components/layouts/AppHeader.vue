@@ -6,8 +6,8 @@
         <NuxtLink to="/">
           <div class="flex-shrink-0 flex items-center gap-3">
             <img
-              src="/assets/img/Footer/Footer1.png"
-              alt="Ghunsa Foundations Logo"
+              :src="siteLogo || '/assets/img/Footer/Footer1.png'"
+              alt="Ghunsa Foundation Logo"
               class="h-10 sm:h-12 w-auto object-contain"
             />
             <div class="flex flex-col leading-tight">
@@ -15,7 +15,7 @@
                 घुन्सा फाउण्डेशन
               </span>
               <span class="P1-SB text-secondary">
-                Ghunsa Foundations
+                {{ siteName || "Ghunsa Foundation" }}
               </span>
             </div>
           </div>
@@ -181,16 +181,10 @@ const navLinks = [
   // { label: "Contact Us", to: "/contact" },
 ];
 
-import facebookIcon from '~/assets/svgs/modulesIcon/facebook.svg'
-import instagramIcon from '~/assets/svgs/modulesIcon/insta.png'
-import tiktokIcon from '~/assets/svgs/modulesIcon/tiktok.png'
-import youtubeIcon from '~/assets/svgs/modulesIcon/youtube.png'
+import { useSocialLinks } from '~/composables/useSocialLinks'
+import { useGeneralSettings } from '~/composables/useGeneralSettings'
 
-const socialLinks = [
-  { icon: facebookIcon, alt: 'Facebook', to: 'https://www.facebook.com/ghunsaghusa' },
-  { icon: instagramIcon, alt: 'Instagram', to: 'https://instagram.com' },
-  { icon: tiktokIcon, alt: 'TikTok', to: 'https://www.tiktok.com/@ghunsa.foundation' },
-  { icon: youtubeIcon, alt: 'YouTube', to: 'https://www.youtube.com/@GhunsaFoundation' }
-]
+const { socialLinks } = useSocialLinks()
+const { siteName, siteLogo } = useGeneralSettings()
 
 </script>
