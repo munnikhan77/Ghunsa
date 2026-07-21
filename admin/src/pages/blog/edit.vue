@@ -40,8 +40,8 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 const route = useRoute()
 const router = useRouter()
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'blogs'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
 const title = 'Blog'
 const storeName = 'blog'
 
@@ -59,7 +59,10 @@ const getDetail = () => {
 }
 
 const processEdit = (data: any) => {
-  dStore.formData = data
+  dStore.formData = {
+    ...data,
+    categories: (data.categories ?? []).map((category: any) => category.id),
+  }
 }
 
 const goBack = () => {

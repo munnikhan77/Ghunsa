@@ -12,14 +12,14 @@ export const useContactStore = defineStore('contact', {
   }),
 
   actions: {
-    async fetchContactInfo() {
-      try {
-        const res = await api.get('website/manager/contact-info')
-        this.contactInfo = res.data?.data ?? null
-      } catch (error) {
-        console.error('Error fetching contact info:', error)
-      }
-    },
+    // async fetchContactInfo() {
+    //   try {
+    //     const res = await api.get('central/website/manager/contact-info')
+    //     this.contactInfo = res.data?.data ?? null
+    //   } catch (error) {
+    //     console.error('Error fetching contact info:', error)
+    //   }
+    // },
 
     async saveContactInfo(payload: any) {
       try {

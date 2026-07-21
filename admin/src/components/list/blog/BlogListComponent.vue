@@ -7,6 +7,7 @@
       :route-path="routePath"
       title="Blogs"
       :customSlots="['description']"
+      :showTableFilter="false"
     >
       <template #description="{ row }">
         <div v-html="row.description" class="tw-line-clamp-2"></div>
@@ -19,8 +20,8 @@
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
 
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'blogs'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
 const storeName = 'blog'
 
 defineProps({

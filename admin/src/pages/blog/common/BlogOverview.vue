@@ -7,14 +7,17 @@
     />
     <div class="tw-flex tw-flex-col tw-col-span-4 tw-py-3 tw-gap-1">
   <div class="tw-text-gray-500">Category</div>
-  <div class="tw-text-gray-800">
-    <span
-      v-if="detail?.category?.id"
-      class="tw-text-blue-500 tw-underline tw-cursor-pointer"
-      @click="handleOpenInNewTab('BlogCategoryOverview', detail.category.id)"
-    >
-      {{ detail.category.name ?? '-' }}
-    </span>
+  <div class="tw-text-gray-800 tw-flex tw-flex-wrap tw-gap-x-1">
+    <template v-if="detail?.categories?.length">
+      <span
+        v-for="(category, index) in detail.categories"
+        :key="category.id"
+        class="tw-text-blue-500 tw-underline tw-cursor-pointer"
+        @click="handleOpenInNewTab('BlogCategoryOverview', category.id)"
+      >
+        {{ category.title }}{{ index < detail.categories.length - 1 ? ',' : '' }}
+      </span>
+    </template>
     <span v-else>-</span>
   </div>
 </div>
@@ -63,13 +66,6 @@
       :value="detail?.end_date_parsed ?? '-'"
     />
 
-      <UiLabelValueCard
-      class="tw-col-span-4"
-      label="Read Time"
-      :value="detail?.read_time ?? '-'"
-    />
-
-
     <UiLightBox v-model="isLightboxOpen" :medias="detail.upload_multiple" :index="lightBoxIndex" />
   </div>
 
@@ -79,8 +75,6 @@
   </div>
 
   <div>
-    <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
-    <ActivityTimeline ref="activityTimelineRef" :model-type="detail?.module_name" />
   </div>
 </template>
 
@@ -96,7 +90,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const storeName = 'blog'
-const apiUrlPath = 'blogs'
+const apiUrlPath = 'admin/blogs'
 
 const router = useRouter()
 

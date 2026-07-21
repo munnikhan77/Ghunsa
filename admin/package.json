@@ -12,7 +12,8 @@
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
     "build": "quasar build",
-    "postinstall": "quasar prepare"
+    "postinstall": "quasar prepare",
+    "generate-crud":"node node_modules/sociair-quasar-crud/commands/createCrud.cjs"
   },
   "dependencies": {
     "@hugeicons-pro/core-duotone-rounded": "^3.1.0",

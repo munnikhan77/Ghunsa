@@ -49,7 +49,7 @@ import UiScrollableContainer from 'src/components/common/UiScrollableContainer.v
 
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import openEnvelope from 'src/assets/svgs/open-envelope.svg'
+import openEnvelope from 'src/assets/images/ghunsa-foundation-logo.jpg'
 
 import { throttle } from 'src/utils/throttle'
 

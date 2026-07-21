@@ -1,11 +1,12 @@
 import type { RouteRecordRaw } from 'vue-router'
 import { RouterView } from 'vue-router'
+import blogCategory_routes from './blog-category-routes'
 
 const blog_routes: RouteRecordRaw[] = [
   {
     path: 'blogs',
     name: 'Blogs',
-    component: RouterView,
+    component: () => import('pages/blog/BlogLayout.vue'),
     redirect: { name: 'BlogsList' },
     children: [
       {
@@ -35,6 +36,7 @@ const blog_routes: RouteRecordRaw[] = [
           },
         ],
       },
+      ...blogCategory_routes,
     ],
   },
 ]

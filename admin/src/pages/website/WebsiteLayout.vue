@@ -28,7 +28,7 @@ const menuList = computed<MenuItemType[]>(() => [
         title: 'Blogs',
         hugeIcon: NewsIcon,
         routeName: 'BlogsList',
-        path: '/website/blogs',
+        path: '/admin/blogs',
         show:true,
         // show: checkIfHasPermissions(['view-blogs']),
       },

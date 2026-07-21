@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-import blog_routes from './blog-routes'
+// import blog_routes from './blog-routes'
 import testimonial_routes from './testimonial-routes'
 import clients_routes from './clients-routes'
 import faqs_routes from './faqs-routes'
@@ -17,7 +17,7 @@ const website_routes: RouteRecordRaw[] = [
     component: () => import('pages/website/WebsiteLayout.vue'),
     redirect: { name: 'BlogsList' },
     children: [
-      ...blog_routes,
+      // ...blog_routes,
       ...testimonial_routes,
       ...clients_routes,
       ...faqs_routes,
