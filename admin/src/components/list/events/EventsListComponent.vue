@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="findModuleAliasName('Events')"
+      :title="('Events')"
       :customSlots="['description']"
     >
       <template #description="{ row }">
@@ -17,7 +17,6 @@
 
 <script setup>
 import UiTable from "sociair-quasar-crud/src/templates/UiTable.vue";
-import { findModuleAliasName } from 'src/utils/moduleUtils';
 
 const routePath = "admin/events";
 const apiUrlPath = "admin/events";

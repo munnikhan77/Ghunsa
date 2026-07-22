@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routepath"
-      :title="findModuleAliasName('projects')"
+      :title="('projects')"
       :showTableFilter="false"
     >
       <template> </template>
@@ -15,7 +15,6 @@
 
 <script setup lang="ts">
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue';
-import { findModuleAliasName } from 'src/utils/moduleUtils';
 
 const apiUrlPath = 'admin/projects';
 const routepath = 'admin/projects';

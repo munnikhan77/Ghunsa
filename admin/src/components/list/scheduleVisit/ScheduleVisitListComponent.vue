@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="findModuleAliasName('Physical Visit')"
+      :title="('Physical Visit')"
       :customSlots="['description']"
       :showTableFilter="false"
     >
@@ -18,7 +18,6 @@
 
 <script lang="ts" setup>
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 const routePath = 'admin/schedulevisits'
 const apiUrlPath = 'admin/schedule-visits'

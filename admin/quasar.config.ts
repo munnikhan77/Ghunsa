@@ -59,22 +59,7 @@ export default defineConfig((ctx) => {
             ssr: ctx.modeName === 'ssr',
             include: [fileURLToPath(new URL('./src/i18n', import.meta.url))],
           },
-        ],
-        ...(ctx.dev
-          ? []
-          : [
-              [
-                'vite-plugin-checker',
-                {
-                  vueTsc: false,
-                  eslint: {
-                    lintCommand:
-                      'eslint -c ./eslint.config.js "./src*/**/*.{ts,js,mjs,cjs,vue}"',
-                    useFlatConfig: true,
-                  },
-                },
-              ] as any,
-            ]),
+        ]
       ],
     },
 

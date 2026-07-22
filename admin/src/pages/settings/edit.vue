@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      :title="findModuleAliasName('SETTINGS')"
+      :title="('SETTINGS')"
     />
   </div>
   <CreateForm
@@ -40,7 +40,6 @@ import UiFilePicker from 'sociair-quasar-crud/src/templates/UiFilePicker.vue'
 import UiImage from 'sociair-quasar-crud/src/templates/UiImage.vue'
 
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 const route = useRoute()
 const router = useRouter()

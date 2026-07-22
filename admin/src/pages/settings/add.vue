@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      :title="findModuleAliasName('SETTINGS')"
+      :title="('SETTINGS')"
     />
   </div>
   <CreateForm
@@ -29,7 +29,6 @@ import { useRouter } from 'vue-router'
 
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import { findModuleAliasName } from 'src/utils/moduleUtils'
 
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
