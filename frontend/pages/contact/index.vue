@@ -13,7 +13,8 @@
 
         <div class="w-full h-[300px] sm:h-[400px] lg:h-[492px] rounded-[32px] overflow-hidden shadow-sm bg-gray-100">
           <iframe
-            :src="map.embedUrl"
+            v-if="mapSrc"
+            :src="mapSrc"
             width="100%"
             height="100%"
             style="border:0;"
@@ -41,73 +42,30 @@
       </div>
 
       <!-- Right Column: Contact Form -->
-      <!-- <div class="bg-[#F5F7FA] rounded-[32px] p-6 sm:p-10 h-fit">
-        <h2 class="text-2xl font-bold text-black tracking-wide">{{ form.heading }}</h2>
-        <div class="w-12 h-0.5 bg-[#BA3572] mt-3 mb-8" />
-
-        <form @submit.prevent class="flex flex-col gap-5">
-
-          <div
-            v-for="field in form.fields"
-            :key="field.name"
-            class="flex flex-col gap-2"
-          >
-            <label class="text-[13px] font-semibold text-gray-700">{{ field.label }}</label>
-
-            <textarea
-              v-if="field.type === 'textarea'"
-              v-model="formData[field.name]"
-              :placeholder="field.placeholder"
-              :rows="field.rows"
-              class="w-full bg-white border-none rounded-[20px] px-5 py-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all shadow-sm resize-none"
-            />
-            <input
-              v-else
-              v-model="formData[field.name]"
-              :type="field.type"
-              :placeholder="field.placeholder"
-              class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all shadow-sm"
-            />
-          </div>
-
-          <button
-            type="submit"
-            class="w-full bg-[#2FA4D9] hover:bg-[#258ab8] text-white font-semibold rounded-full py-3.5 mt-3 transition-all shadow-sm hover:shadow-md"
-          >
-            {{ form.submitLabel }}
-          </button>
-
-        </form>
-      </div> -->
-
-      <ContactForm
-    heading="Send A Message"
-    submitLabel="Send Message"
-    :fields="formFields"
-    @submit="onFormSubmit"
-  />
+      <ContactForm />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
-import ContactForm from './contactForm.vue'
+import { computed } from 'vue'
+import ContactForm from '~/components/contact/Form.vue'
+import { useGeneralSettings } from '~/composables/useGeneralSettings'
+
+import location from 'assets/svgs/location.png'
+import email from 'assets/svgs/email.png'
+import call from 'assets/svgs/phone.png'
 
 const page = {
   title: 'Get in touch',
   subtitle: 'Let us know how we can help you today.',
 }
 
-const map = {
-  embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
-}
+// const map = {
+//   embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
+// }
 
-import location from 'assets/svgs/location.png'
-import email from 'assets/svgs/email.png'
-import call from 'assets/svgs/phone.png'
-
-const contactDetails = [
+const defaultContactDetails = [
   {
     label: 'Location',
     value: 'Putalisadak, Kathmandu',
@@ -125,12 +83,50 @@ const contactDetails = [
   },
 ]
 
+const { address, email: generalEmail, phone , map} = useGeneralSettings()
 
-const formFields = [
-  { name: 'fullName',  label: 'Full Name',     type: 'text',     placeholder: 'eg. John Doe' },
-  { name: 'email',     label: 'Email Address', type: 'email',    placeholder: 'eg. someone@email.com' },
-  { name: 'phone',     label: 'Phone Number',  type: 'tel',      placeholder: '98XXXXXXXX' },
-  { name: 'message',   label: 'Message',       type: 'textarea', placeholder: 'Tell us about your inquiry', rows: 4 },
-]
+const mapSrc = computed(() => {
+  if (!map.value) return ''
 
+  const url = /^https?:\/\//i.test(map.value) ? map.value : `https://${map.value}`
+
+  if (url.includes('/maps/embed') || /[?&]output=embed(&|$)/.test(url)) {
+    return url
+  }
+
+  try {
+    const parsed = new URL(url)
+    const placeMatch = parsed.pathname.match(/\/maps\/place\/([^/]+)/)
+    const coordMatch = parsed.pathname.match(/@(-?\d+\.\d+),(-?\d+\.\d+),(\d+(?:\.\d+)?)z/)
+
+    if (placeMatch || coordMatch) {
+      const params = new URLSearchParams()
+      if (placeMatch) params.set('q', decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')))
+      if (coordMatch) {
+        params.set('ll', `${coordMatch[1]},${coordMatch[2]}`)
+        params.set('z', String(Math.round(Number(coordMatch[3]))))
+      }
+      params.set('output', 'embed')
+      return `https://www.google.com/maps?${params.toString()}`
+    }
+  } catch {
+  }
+
+  return `${url}${url.includes('?') ? '&' : '?'}output=embed`
+})
+
+const contactDetails = computed(() => {
+  const items = []
+  if (address.value) {
+    items.push({ label: 'Location', value: address.value, icon: location })
+  }
+  if (generalEmail.value) {
+    items.push({ label: 'Email Address', value: generalEmail.value, icon: email })
+  }
+  if (phone.value) {
+    items.push({ label: 'Phone number', value: phone.value, icon: call })
+  }
+
+  return items.length ? items : defaultContactDetails
+})
 </script>

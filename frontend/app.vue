@@ -1,4 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useGeneralSettings } from "~/composables/useGeneralSettings";
+
+const { favicon } = useGeneralSettings();
+
+useHead({
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: () => favicon.value || "/favicon.png",
+    },
+  ],
+});
+</script>
 
 <template>
   <div>

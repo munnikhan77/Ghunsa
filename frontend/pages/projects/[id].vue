@@ -1,22 +1,31 @@
 <template>
   <div class="bg-[#FAFAFA] min-h-screen">
-    <div class="pt-10 lg:pt-16 pb-16 lg:pb-24 web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px] flex flex-col gap-16 lg:gap-24">
+    <div v-if="loading" class="text-center py-24 text-neutral-500">Loading project...</div>
+
+    <div v-else-if="!project" class="flex flex-col items-center justify-center py-32 text-center">
+      <h1 class="text-3xl font-bold text-gray-900 mb-4">Project not found</h1>
+      <NuxtLink to="/projects" class="px-6 py-3 bg-[#2FA4D9] text-white rounded-full font-semibold hover:bg-[#258ab8] transition-colors">
+        View all projects
+      </NuxtLink>
+    </div>
+
+    <template v-else>
+    <div class="pt-10 lg:pt-16 pb-16 lg:pb-24 web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px] flex flex-col gap-10">
 
       <div class="w-full h-[300px] sm:h-[400px] lg:h-[480px] overflow-hidden">
-        <img :src="project.image" alt="Project Banner" class="w-full h-full object-contain" />
+        <img :src="project.image || placeholderImage" alt="Project Banner" class="w-full h-full object-contain" />
       </div>
 
-      <!-- Title + Stats -->
-      <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 mt-2">
-
-        <!-- Left Content -->
-        <div class="flex-1 flex flex-col gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8 lg:gap-12 items-start">
+        <div class="flex flex-col gap-5">
           <div class="inline-flex items-center gap-2 self-start">
             <span class="bg-[#E8F6FD] text-[#2FA4D9] text-[12px] font-bold px-3 py-1 rounded-full uppercase">
               घुन्सा फाउन्डेसन
             </span>
             <span class="w-1.5 h-1.5 rounded-full bg-[#2FA4D9] opacity-50"></span>
             <span class="text-gray-400 text-[12px] font-medium">परियोजना</span>
+            <span class="text-gray-400 text-[12px] font-medium">·</span>
+            <span class="text-gray-400 text-[12px] font-medium">{{ project.date }}</span>
           </div>
 
           <h1 class="text-[32px] sm:text-[38px] lg:text-[46px] font-extrabold text-gray-900 leading-[1.15]">
@@ -25,247 +34,144 @@
 
           <div class="w-14 h-1 rounded-full bg-secondary-500"></div>
 
-          <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] leading-[1.85]">
-            {{ project.intro }}
-          </p>
+          <div class="project-content text-[#5C6A7C] text-[15px] sm:text-[16px] leading-[1.85]" v-html="project.description" />
         </div>
 
-        <!-- Right Stats -->
-        <div class="lg:w-[340px] shrink-0 self-start">
-          <div class="bg-white rounded-[24px] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.07)] border border-gray-100">
+        <!-- Quick Stats (static) -->
+        <div class="bg-white rounded-[20px] p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-gray-50 flex flex-col gap-5">
+          <div>
+            <p class="text-[11px] font-semibold text-[#BA3572] uppercase tracking-wide mb-1">परियोजनाको प्रभाव</p>
+            <h3 class="font-bold text-gray-900 text-[16px]">Quick Stats</h3>
+          </div>
 
-            <div class="px-6 py-5">
-              <p class="text-black text-[11px] uppercase tracking-wider">परियोजनाको प्रभाव</p>
-              <p class="text-black text-[15px] font-bold">Quick Stats</p>
-            </div>
-
-            <div class="px-6 py-4 flex flex-col divide-y divide-gray-50">
-              <div
-                v-for="(stat, i) in project.stats"
-                :key="i"
-                class="flex items-center justify-between py-3.5"
-              >
-                <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-full bg-[#E8F6FD] text-[#2FA4D9] text-[10px] font-bold flex items-center justify-center">
-                    {{ i + 1 }}
-                  </span>
-                  <span class="text-gray-500 text-[13px] font-medium">{{ stat.label }}</span>
-                </div>
-                <span class="text-[#2FA4D9] font-extrabold text-[14px]">
-                  {{ stat.value }}
+          <div class="flex flex-col gap-4">
+            <div
+              v-for="(stat, index) in quickStats"
+              :key="stat.label"
+              class="flex items-center justify-between gap-3"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-[#E8F6FD] text-[#2FA4D9] text-[11px] font-bold flex items-center justify-center flex-shrink-0">
+                  {{ index + 1 }}
                 </span>
+                <span class="text-[13px] text-gray-500">{{ stat.label }}</span>
               </div>
+              <span class="text-[13px] font-bold text-[#2FA4D9] text-right">{{ stat.value }}</span>
             </div>
+          </div>
 
-            <div class="mx-4 mb-4 bg-gradient-to-br from-[#FCECF3] to-[#fdf3f8] rounded-[16px] p-4 flex gap-3 items-start">
-              <span class="text-[#BA3572] text-[28px] font-serif leading-none mt-[-4px]">"</span>
-              <p class="text-[#BA3572] text-[12.5px] font-medium italic">
-                {{ project.quote }}
-              </p>
-            </div>
-
+          <div class="bg-[#FDF0F5] text-[#BA3572] text-[13px] font-medium rounded-[12px] p-4 leading-relaxed">
+            "{{ quickStatsQuote }}"
           </div>
         </div>
       </div>
 
-      <!-- Objectives -->
-      <div class="flex flex-col items-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Core Objectives</h2>
-        <p class="text-gray-500 text-sm sm:text-base mb-12">
-          {{ project.objectivesSubtitle }}
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-          <EventStatCard
-            v-for="(obj, i) in project.objectives"
-            :key="i"
-            :title="obj.title"
-            :description="obj.description"
-          >
-            <template #icon>
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                v-html="obj.iconPath"
-              />
-            </template>
-          </EventStatCard>
+      <!-- Core Objectives (static) -->
+      <div class="flex flex-col gap-10 pt-4">
+        <div class="text-center">
+          <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-2">Core Objectives</h2>
+          <p class="text-neutral-500 text-[15px]">SEE 2080 परियोजनाका मुख्य उद्देश्यहरू</p>
         </div>
-      </div>
 
-    </div>
-
-    <!-- MOMENTS -->
-    <div class="w-full bg-white">
-      <div class="web-container mx-auto px-4 sm:px-6 lg:px-[120px] max-w-[1100px]">
-        <h2 class="text-[26px] sm:text-[30px] font-bold text-gray-900 mb-8">
-          Moments of Impact
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <img :src="project1" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
-          <img :src="project2" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
-          <img :src="project3" class="w-full h-[220px] sm:h-[260px] object-cover rounded-[16px]" />
-
-          <img :src="project1" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px] sm:col-span-2" />
-          <img :src="project2" class="w-full h-[220px] sm:h-[320px] object-cover rounded-[16px]" />
-        </div>
-      </div>
-    </div>
-
-    <!-- NEXT SECTION -->
-    <div class="w-full bg-gradient-to-b from-white to-[#29719166] py-20 px-4">
-      <div class="max-w-[760px] mx-auto text-center flex flex-col items-center">
-        <h2 class="text-[26px] sm:text-[32px] font-bold text-gray-900 mb-6">
-          {{ project.nextTitle }}
-        </h2>
-
-        <p class="text-[#5C6A7C] text-[15px] sm:text-[16px] mb-10">
-          {{ project.nextDescription }}
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div
-            v-for="(tag, i) in project.nextTags"
-            :key="i"
-            class="bg-[#BA3572] text-white text-[13px] font-semibold px-5 py-2.5 rounded-full"
+            v-for="objective in coreObjectives"
+            :key="objective.title"
+            class="bg-[#F3F2FA] rounded-[20px] p-6 flex flex-col gap-4"
+          >
+            <span class="w-11 h-11 rounded-full bg-[#BA3572] text-white flex items-center justify-center flex-shrink-0" v-html="objective.icon" />
+            <h4 class="font-bold text-gray-900 text-[16px]">{{ objective.title }}</h4>
+            <p class="text-[#5C6A7C] text-[14px] leading-relaxed">{{ objective.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Gallery -->
+      <ProjectGallery :images="project.images ?? []" />
+
+    </div>
+
+    <!-- Our Commitment (static, full-bleed) -->
+    <div class="w-full bg-gradient-to-b from-[#DCE8EE] to-[#2F4750] py-16 sm:py-20 px-4">
+      <div class="max-w-[860px] mx-auto flex flex-col items-center gap-6 text-center">
+        <h2 class="text-[28px] sm:text-[34px] font-bold text-gray-900">हाम्रो प्रतिबद्धता</h2>
+
+        <p class="text-[#3E4E56] text-[15px] sm:text-[16px] leading-relaxed">
+          {{ commitmentText }}
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+          <span
+            v-for="tag in commitmentTags"
+            :key="tag"
+            class="bg-[#BA3572] text-white text-[13px] font-semibold px-5 py-2 rounded-full"
           >
             {{ tag }}
-          </div>
+          </span>
         </div>
       </div>
     </div>
-
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useRoute } from '#imports';
-import EventStatCard from "~/components/events/EventStatCard.vue";
+import { ref } from "vue";
+import { useRoute } from "#imports";
+import { useProjectsStore } from "~/stores/projects";
+import placeholderImage from "~/assets/img/projects/project1.png";
+import ProjectGallery from "~/components/projects/ProjectGallery.vue";
 
-import blog1 from "~/assets/img/blogs/blog1.png";
-import blog2 from "~/assets/img/blogs/blog2.png";
-import blog3 from "~/assets/img/blogs/blog3.png";
-import blog4 from "~/assets/img/blogs/blog4.png";
+const quickStats = [
+  { label: "परियोजना वर्ष", value: "२०८०" },
+  { label: "सहकार्य", value: "Ambition Guru" },
+  { label: "माध्यम", value: "अनलाइन" },
+];
 
-import project1 from "~/assets/img/projects/project1.png";
-import project2 from "~/assets/img/projects/project2.png";
-import project3 from "~/assets/img/projects/image3.png";
+const quickStatsQuote = "शिक्षाको पहुँच हरेक कुनासम्म पुर्याउन सकिन्छ।";
 
-const route = useRoute();
+const commitmentText =
+  "SEE Project 2080 ले घुन्सा फाउन्डेसनको शैक्षिक अभियानको जग बसाल्यो। यस अभियानले नेपालका विभिन्न क्षेत्रका विद्यार्थीहरूलाई निःशुल्क शिक्षाको सुविधा प्रदान गर्दै शिक्षाको पहुँच विस्तार गर्न महत्त्वपूर्ण भूमिका खेल्यो। घुन्सा फाउन्डेसन आगामी दिनहरूमा पनि यसरी नै विद्यार्थीहरूको उज्ज्वल भविष्यका लागि अथक प्रयास गरिरहनेछ।";
 
-const allProjects = [
+const commitmentTags = ["निःशुल्क कक्षा", "अनलाइन शिक्षा", "SEE तयारी"];
+
+const coreObjectives = [
   {
-    id: 1,
-    title: 'SEE Project - 2080',
-    image: project1,
-    intro: 'घुन्सा फाउन्डेसनको SEE लक्षित पहिलो शैक्षिक अभियान — Ambition Guru सँगको सहकार्यमा नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क अनलाइन कक्षाहरू उपलब्ध गराइयो।',
-    stats: [
-      { label: 'परियोजना वर्ष', value: '२०८०' },
-      { label: 'सहकार्य', value: 'Ambition Guru' },
-      { label: 'माध्यम', value: 'अनलाइन' },
-    ],
-    quote: 'शिक्षाको पहुँच हरेक कुनासम्म पुर्याउन सकिन्छ।',
-    objectivesSubtitle: 'SEE 2080 परियोजनाका मुख्य उद्देश्यहरू',
-    objectives: [
-      {
-        title: 'निःशुल्क अनलाइन कक्षा',
-        description: 'Ambition Guru सँगको सहकार्यमा नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क र गुणस्तरीय अनलाइन कक्षाहरू उपलब्ध गराइयो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>',
-      },
-      {
-        title: 'शैक्षिक सामग्री',
-        description: 'Live Class, Recorded Video, Note, ASK Guru र Test जस्ता विविध शैक्षिक सामग्रीहरू मार्फत विद्यार्थीहरूको सिकाइलाई सहज बनाइयो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>',
-      },
-      {
-        title: 'समान शिक्षाको अवसर',
-        description: 'भौगोलिक र आर्थिक बाधाहरूलाई हटाउँदै नेपालका हरेक कुनाका SEE विद्यार्थीहरूलाई समान शिक्षाको अवसर प्रदान गर्ने।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>',
-      },
-    ],
-    nextTitle: "हाम्रो प्रतिबद्धता",
-    nextDescription: 'SEE Project 2080 ले घुन्सा फाउन्डेसनको शैक्षिक अभियानको जग बसाल्यो। यस अभियानले नेपालका विभिन्न क्षेत्रका विद्यार्थीहरूलाई निःशुल्क शिक्षाको सुविधा प्रदान गर्दै शिक्षाको पहुँच विस्तार गर्न महत्त्वपूर्ण भूमिका खेल्यो। घुन्सा फाउन्डेसन आगामी दिनहरूमा पनि यसरी नै विद्यार्थीहरूको उज्ज्वल भविष्यका लागि अथक प्रयास गरिरहनेछ।',
-    nextTags: ['निःशुल्क कक्षा', 'अनलाइन शिक्षा', 'SEE तयारी'],
+    title: "निःशुल्क अनलाइन कक्षा",
+    description:
+      "Ambition Guru सँगको सहकार्यमा नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क र गुणस्तरीय अनलाइन कक्षाहरू उपलब्ध गराइयो।",
+    icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>',
   },
   {
-    id: 2,
-    title: 'SEE Project - 2081',
-    image: project2,
-    intro: 'SEE Project 2081 घुन्सा फाउन्डेसनको एउटा महत्त्वाकांक्षी शैक्षिक अभियान थियो जसले नेपालभरका SEE विद्यार्थीहरूलाई निःशुल्क र गुणस्तरीय शिक्षा सामग्री उपलब्ध गराउने लक्ष्य राखेको थियो। 2080 सालको SEE नतिजामा आधाभन्दा बढी विद्यार्थीहरू NG (Non-Graded) भएका थिए। यस परिस्थितिपछि विद्यार्थीहरूलाई थप शैक्षिक सहयोग आवश्यक रहेको महसुस गर्दै घुन्सा फाउन्डेसनले Ambition Guru सँगको सहकार्यमा SEE लक्षित निःशुल्क अनलाइन कक्षाहरू सञ्चालन गरेको हो।',
-    stats: [
-      { label: 'कुल सहभागी विद्यार्थी', value: '१,९३,१२८' },
-      { label: 'मेन्टर टोली', value: '१२०' },
-      { label: 'कन्टेन्ट टोली', value: '१५+' },
-      { label: 'शिक्षक टोली', value: '१५+' },
-    ],
-    quote: 'सही साझेदारी र समर्पित टोलीले शिक्षाको पहुँच हरेक कुनासम्म पुर्याउन सकिन्छ।',
-    objectivesSubtitle: 'SEE 2081 परियोजनाका मुख्य उद्देश्यहरू',
-    objectives: [
-      {
-        title: 'व्यापक विद्यार्थी पहुँच',
-        description: 'नेपालभरका ७ प्रदेशका १,९३,१२८ विद्यार्थीहरूलाई निःशुल्क अनलाइन कक्षामा समावेश गरी शैक्षिक पहुँच विस्तार गरियो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>',
-      },
-      {
-        title: 'NTC निःशुल्क डेटा',
-        description: 'नेपाल टेलिकम (NTC) सँगको सहकार्यमा आर्थिक रूपले विपन्न SEE विद्यार्थीहरूलाई निःशुल्क डेटा उपलब्ध गराई इन्टरनेट पहुँच सुनिश्चित गरियो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>',
-      },
-      {
-        title: 'गहन परीक्षा तयारी',
-        description: 'Maha Revision र Brahmastra जस्ता विशेष पुनरावलोकन श्रृंखलाहरू मार्फत विद्यार्थीहरूको SEE परीक्षा तयारीलाई अन्तिम रूप दिइयो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>',
-      },
-    ],
-    nextTitle: "हाम्रो प्रतिबद्धता",
-    nextDescription: 'SEE Project 2081 ले यो सिद्ध गर्यो कि सही साझेदारी, समर्पित टोली र प्रविधिको प्रभावकारी उपयोगबाट शिक्षाको पहुँच हरेक कुनासम्म पुर्याउन सकिन्छ। घुन्सा फाउन्डेसन आगामी दिनहरूमा पनि यसरी नै विद्यार्थीहरूको उज्ज्वल भविष्यका लागि अथक प्रयास गरिरहनेछ।',
-    nextTags: ['🔥 Maha Revision', '⚡ Brahmastra', 'NTC सहकार्य'],
+    title: "शैक्षिक सामग्री",
+    description:
+      "Live Class, Recorded Video, Note, ASK Guru र Test जस्ता विविध शैक्षिक सामग्रीहरू मार्फत विद्यार्थीहरूको सिकाइलाई सहज बनाइन्छ।",
+    icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>',
   },
   {
-    id: 3,
-    title: 'SEE Project - 2082',
-    image: project3,
-    intro: 'घुन्सा फाउन्डेसनले एम्बिशन गुरुसँगको सहकार्यमा SEE 2082 परियोजना सञ्चालन गर्यो — एउटा यस्तो अभियान जसले नेपालभरका SEE विद्यार्थीहरूलाई पूर्णतः निःशुल्क अनलाइन कक्षाहरू उपलब्ध गराई उनीहरूको शैक्षिक यात्रालाई सहज, प्रभावकारी र आत्मविश्वासपूर्ण बनाउने लक्ष्य राखेको थियो।',
-    stats: [
-      { label: 'कुल सहभागी विद्यार्थी', value: '१,५९,६५२' },
-      { label: 'अंग्रेजी माध्यमका विद्यार्थी', value: '८०,८८२' },
-      { label: 'नेपाली माध्यमका विद्यार्थी', value: '७८,७७०' },
-      { label: 'भ्रमण गरिएका जिल्ला', value: '३३' },
-      { label: 'भ्रमण गरिएका विद्यालय', value: '२३१+' },
-      { label: 'प्रत्यक्ष सम्पर्कमा आएका विद्यार्थी', value: '१३,०००+' },
-    ],
-    quote: 'गुणस्तरीय शिक्षा हरेक विद्यार्थीको अधिकार हो — चाहे उनी जुनसुकै ठाउँमा बसुन्।',
-    objectivesSubtitle: 'SEE 2082 परियोजनाका मुख्य उद्देश्यहरू',
-    objectives: [
-      {
-        title: 'द्विभाषी अनलाइन कक्षा',
-        description: 'अंग्रेजी र नेपाली दुवै माध्यममा ९ विषयहरूमा निःशुल्क कक्षाहरू सञ्चालन गरी १,५९,६५२ विद्यार्थीहरूलाई शैक्षिक पहुँच दिइयो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>',
-      },
-      {
-        title: 'भौतिक विद्यालय भ्रमण',
-        description: 'संस्थापकको नेतृत्वमा ३३ जिल्लाका २३१+ विद्यालयहरूमा भ्रमण गरी १३,०००+ विद्यार्थीहरूसँग प्रत्यक्ष संवाद गरियो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>',
-      },
-      {
-        title: 'समग्र विकास सत्र',
-        description: 'Motivation Session, Psychological Guidance र Career Guidance जस्ता सत्रहरूमार्फत विद्यार्थीहरूको समग्र व्यक्तित्व विकासमा सहयोग गरियो।',
-        iconPath: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>',
-      },
-    ],
-    nextTitle: "हाम्रो प्रतिबद्धता",
-    nextDescription: 'SEE परीक्षा सम्पन्न भएपछि विद्यार्थीहरूलाई भर्चुअल बिदाइ कार्यक्रम सञ्चालन गरियो साथै परियोजनामा आबद्ध सम्पूर्ण सदस्यहरूलाई सम्मान समारोहमार्फत सम्मान गर्दै SEE Project 2082 को औपचारिक समापन गरियो। SEE Project 2082 घुन्सा फाउन्डेसनको त्यस विश्वासको जीवन्त प्रमाण हो कि गुणस्तरीय शिक्षा हरेक विद्यार्थीको अधिकार हो — चाहे उनी जुनसुकै ठाउँमा बसुन्, जुनसुकै परिस्थितिमा होऊन्। आगामी दिनहरूमा पनि घुन्सा फाउन्डेसन यसरी नै विद्यार्थीहरूको साथमा उभिँदै नेपालको शैक्षिक क्षेत्रमा सकारात्मक परिवर्तन ल्याउन प्रतिबद्ध छ।',
-    nextTags: ['Mega Revision', 'Brahmastra', 'Motivation Session', 'भौतिक भ्रमण'],
+    title: "समान शिक्षाको अवसर",
+    description:
+      "भौगोलिक र आर्थिक बाधाहरूलाई हटाउँदै नेपालका हरेक कुनाका SEE विद्यार्थीहरूलाई समान शिक्षाको अवसर प्रदान गर्ने।",
+    icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>',
   },
 ];
 
+const route = useRoute();
+const slug = String(route.params.id);
 
-const project = computed(() => {
-  const projectId = parseInt(route.params.id as string) || 1;
-  return allProjects.find(p => p.id === projectId) ?? allProjects[0];
-});
+const projectsStore = useProjectsStore();
+const project = ref<Awaited<ReturnType<typeof projectsStore.getProjectBySlug>> | null>(null);
+const loading = ref(true);
+
+try {
+  project.value = await projectsStore.getProjectBySlug(slug);
+} finally {
+  loading.value = false;
+}
 </script>
+
+<style scoped>
+.project-content :deep(p) {
+  margin-bottom: 1.25rem;
+}
+</style>

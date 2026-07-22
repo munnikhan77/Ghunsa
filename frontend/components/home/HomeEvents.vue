@@ -23,8 +23,8 @@
     >
       <NuxtLink
         v-for="event in events.slice(0, 4)"
-        :key="event.id"
-        :to="`/events/${event.id}`"
+        :key="event.slug"
+        :to="`/events/${event.slug}`"
         class="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 group cursor-pointer border border-gray-100 hover:scale-[1.02] block"
       >
         <!-- Background Image with Zoom Hover -->
@@ -91,46 +91,63 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted } from "vue";
 import event1 from "@/assets/img/events/event1.png";
 import event2 from "@/assets/img/events/event5.png";
 import event3 from "@/assets/img/events/image8.png";
+import { useEventsStore, type EventItem as EventApiItem } from "~/stores/events";
 
 interface EventItem {
-  id: number;
+  slug: string;
   title: string;
   date: string;
   buttonText: string;
-  description: string;
-  image: string;
+  image: string | null;
 }
 
-const events: EventItem[] = [
+const fallbackEvents: EventItem[] = [
   {
-    id: 1,
+    slug: "swasthya-shivir-sampanna",
     title: "स्वास्थ्य शिविर सम्पन्न",
     date: "२०८२",
     image: event1,
     buttonText: "थप जान्नुहोस्",
-    description:
-      "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा उत्तीर्ण विद्यार्थीहरूका लागि एक विशेष स्वास्थ्य जागरण शिविरको आयोजना गर्यो। यस कार्यक्रमको मुख्य उद्देश्य विद्यार्थीहरूमा प्राथमिक स्वास्थ्य सेवाप्रति चेतना जगाउनु र स्वस्थ जीवनशैली अपनाउन प्रोत्साहित गर्नु थियो।",
   },
   {
-    id: 2,
+    slug: "career-counselling-sampanna",
     image: event2,
     title: "Career Counselling सम्पन्न",
     date: "२०८२",
     buttonText: "थप जान्नुहोस्",
-    description:
-      "घुन्सा फाउन्डेसनले हालै एसईई परीक्षा दिएका विद्यार्थीहरूको भविष्य निर्माणमा सहयोग पुर्याउने उद्देश्यले विशेष क्यारियर परामर्श सत्रको आयोजना गर्यो। यस सत्रमा विद्यार्थीहरूलाई आफ्नो रुचि र लक्ष्यका आधारमा सही विषय छनोट गर्न कसरी निर्णय लिने भन्ने बारेमा व्यावहारिक मार्गदर्शन प्रदान गरियो।",
   },
   {
-    id: 3,
+    slug: "see-2082-batch-bhetghat",
     title: "SEE 2082 ब्याचसँगको भेटघाट",
     image: event3,
     date: "२०८२",
     buttonText: "थप जान्नुहोस्",
-    description:
-      "घुन्सा फाउन्डेसनद्वारा SEE 2082 ब्याचका भाइबहिनीहरूसँग एक हार्दिक तथा प्रेरणादायी भेटघाट कार्यक्रमको आयोजना गरियो। कार्यक्रममा सहभागी विद्यार्थीहरूले आफ्नो SEE यात्राका अनुभवहरू साझा गर्नुभयो।",
   },
 ];
+
+const eventsStore = useEventsStore();
+
+const events = computed<EventItem[]>(() => {
+  if (!eventsStore.events.length) return fallbackEvents;
+
+  return eventsStore.events.map((item: EventApiItem) => ({
+    slug: item.slug,
+    title: item.title,
+    date: item.date,
+    image: item.image,
+    buttonText: "थप जान्नुहोस्",
+  }));
+});
+
+onMounted(async () => {
+  try {
+    await eventsStore.getEvents(1, 4);
+  } catch (err) {
+    console.error("Failed to load events:", err);
+  }
+});
 </script>

@@ -15,8 +15,8 @@
         <div class="flex flex-col gap-5 sm:gap-6 w-full lg:max-w-[50%] xl:max-w-[45%]">
           <div class="flex items-center gap-3">
             <img
-              src="/assets/img/Footer/Footer1.png"
-              alt="Ghunsa Foundations Logo"
+              :src="siteLogo || '/assets/img/Footer/Footer1.png'"
+              alt="Ghunsa Foundation Logo"
               class="h-9 sm:h-11 w-auto object-contain flex-shrink-0"
             />
 
@@ -26,12 +26,15 @@
               </span>
 
               <span class="P2-SB text-secondary">
-                Ghunsa Foundations
+                {{ siteName || "Ghunsa Foundation" }}
               </span>
             </div>
           </div>
 
-          <div class="text-white D2 mt-1">
+          <div v-if="footerTitle" class="text-white D2 mt-1">
+            {{ footerTitle }}
+          </div>
+          <div v-else class="text-white D2 mt-1">
             Your Support
             <span class="text-secondary-400">Changes</span>
             <br />
@@ -39,10 +42,10 @@
           </div>
 
           <p class="text-neutral-50 P1 max-w-[540px]">
-            In the heart of the Ghunsa region, every contribution ripples through
-            generations. Your kindness provides the tools for education, the
-            stability of infrastructure, and the hope of a brighter tomorrow for
-            mountain communities.
+            {{
+              footerDescription ||
+              "In the heart of the Ghunsa region, every contribution ripples through generations. Your kindness provides the tools for education, the stability of infrastructure, and the hope of a brighter tomorrow for mountain communities."
+            }}
           </p>
         </div>
 
@@ -125,7 +128,7 @@
               <img
                 :src="social.icon"
                 :alt="social.alt"
-                class="w-5 h-5 sm:w-6 sm:h-6 object-contain filter brightness-0 invert"
+                class="w-5 h-5 sm:w-6 sm:h-6 object-contain rounded-sm"
               />
             </a>
           </div>
@@ -174,16 +177,10 @@ const navLinks = [
   { label: 'Contact Us', to: '/contact' }
 ]
 
-import facebookIcon from 'assets/svgs/facebook.png'
-import instagramIcon from 'assets/svgs/instagram.png'
-import tiktokIcon from 'assets/svgs/tiktok.png'
-import youtubeIcon from 'assets/svgs/youtube.png'
+import { useSocialLinks } from '~/composables/useSocialLinks'
+import { useGeneralSettings } from '~/composables/useGeneralSettings'
 
-const socialLinks = [
-  { icon: facebookIcon, alt: 'Facebook', to: 'https://www.facebook.com/ghunsaghusa' },
-  { icon: instagramIcon, alt: 'Instagram', to: 'https://instagram.com' },
-  { icon: tiktokIcon, alt: 'TikTok', to: 'https://www.tiktok.com/@ghunsa.foundation' },
-  { icon: youtubeIcon, alt: 'YouTube', to: 'https://www.youtube.com/@GhunsaFoundation' }
-]
+const { socialLinks } = useSocialLinks('white')
+const { siteName, siteLogo, footerTitle, footerDescription } = useGeneralSettings()
 
 </script>

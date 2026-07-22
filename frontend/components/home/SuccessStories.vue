@@ -4,7 +4,7 @@
       <!-- Header -->
       <div class="text-center mb-10 lg:mb-14">
         <h2 class="D2 text-natural-900 tracking-tight mb-3">
-          Success Stories
+          विद्यार्थीको आवाज
         </h2>
         <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
           Listen to the experiences of students who achieved their academic goals with us.
@@ -51,7 +51,10 @@
             </div>
 
             <!-- Duration Badge -->
-            <div class="absolute bottom-3 right-3 bg-black/70 text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded">
+            <div
+              v-if="story.duration"
+              class="absolute bottom-3 right-3 bg-black/70 text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded"
+            >
               {{ story.duration }}
             </div>
           </div>
@@ -140,7 +143,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
+import { useSuccessStoriesStore, type SuccessStoryApiItem } from '~/stores/successStories';
 
 // Import thumbnail images
 import thumb1 from '@/assets/img/Samridhhi Koirala.jpg';
@@ -162,7 +166,7 @@ interface SuccessStory {
   youtubeId: string;
 }
 
-const stories: SuccessStory[] = [
+const fallbackStories: SuccessStory[] = [
   {
     id: 1,
     name: 'Samriddhi Koirala',
@@ -235,6 +239,38 @@ const stories: SuccessStory[] = [
   }
 ];
 
+function getYoutubeThumbnail(id?: string) {
+  if (!id) return '';
+  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+}
+
+function extractYoutubeId(url?: string | null): string {
+  if (!url) return '';
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return match?.[1] ?? '';
+}
+
+const successStoriesStore = useSuccessStoriesStore();
+
+const stories = computed<SuccessStory[]>(() => {
+  const apiStories = successStoriesStore.successStories;
+  if (!apiStories.length) return fallbackStories;
+
+  return apiStories.map((item: SuccessStoryApiItem) => {
+    const youtubeId = extractYoutubeId(item.video_url);
+    return {
+      id: item.id,
+      name: item.student_name || item.title,
+      school: item.school_name || '',
+      videoTitle: item.title,
+      videoSubtitle: item.card_type || '',
+      thumbnail: getYoutubeThumbnail(youtubeId),
+      duration: '',
+      youtubeId,
+    };
+  });
+});
+
 const activeStory = ref<SuccessStory | null>(null);
 
 function openVideoModal(story: SuccessStory) {
@@ -247,10 +283,13 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-function getYoutubeThumbnail(id?: string) {
-  if (!id) return '';
-  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-}
+onMounted(async () => {
+  try {
+    await successStoriesStore.getSuccessStories();
+  } catch (err) {
+    console.error('Failed to load success stories:', err);
+  }
+});
 </script>
 
 <style scoped>

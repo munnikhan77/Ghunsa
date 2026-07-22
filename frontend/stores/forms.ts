@@ -53,7 +53,12 @@ export const useFormStore = defineStore("form", () => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.post("/central/auth/contact-form", formData);
+      const response = await $api.post("/site/inquiries", {
+        full_name: formData.name,
+        email: formData.email,
+        phone_number: formData.phone,
+        description: formData.message,
+      });
       return response.data;
     } catch (err) {
       console.error("Contact form error:", err);
@@ -79,6 +84,37 @@ export const useFormStore = defineStore("form", () => {
   //     loading.value = false;
   //   }
   // };
+
+  const submitScheduleVisit = async (formData: {
+    name: string;
+    phone: string;
+    organization: string;
+    district: string;
+    municipality: string;
+    date: string;
+    description?: string;
+  }) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.post("/site/schedule-visits", {
+        full_name: formData.name,
+        phone_number: formData.phone,
+        position: formData.organization,
+        status: 1,
+        district: formData.district,
+        municipality: formData.municipality,
+        visit_date: formData.date,
+        description: formData.description || null,
+      });
+      return response.data;
+    } catch (err) {
+      console.error("Schedule visit error:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
 
   const submitRequestDemo = async (formData: {
     name: string;
@@ -215,6 +251,7 @@ export const useFormStore = defineStore("form", () => {
   return {
     loading,
     submitContactForm,
+    submitScheduleVisit,
     submitRequestDemo,
     // getRequestDemo,
     // getContactForm,
