@@ -6,7 +6,7 @@
         <NuxtLink to="/">
           <div class="flex-shrink-0 flex items-center gap-3">
             <img
-              :src="siteLogo || '/assets/img/Footer/Footer1.png'"
+              :src="siteLogo || fallbackLogo"
               alt="Ghunsa Foundation Logo"
               class="h-10 sm:h-12 w-auto object-contain"
             />
@@ -183,6 +183,7 @@ const navLinks = [
 
 import { useSocialLinks } from '~/composables/useSocialLinks'
 import { useGeneralSettings } from '~/composables/useGeneralSettings'
+import fallbackLogo from '~/assets/img/Footer/Footer1.png'
 
 const { socialLinks } = useSocialLinks()
 const { siteName, siteLogo } = useGeneralSettings()

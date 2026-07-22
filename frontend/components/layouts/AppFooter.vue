@@ -15,7 +15,7 @@
         <div class="flex flex-col gap-5 sm:gap-6 w-full lg:max-w-[50%] xl:max-w-[45%]">
           <div class="flex items-center gap-3">
             <img
-              :src="siteLogo || '/assets/img/Footer/Footer1.png'"
+              :src="siteLogo || fallbackLogo"
               alt="Ghunsa Foundation Logo"
               class="h-9 sm:h-11 w-auto object-contain flex-shrink-0"
             />
@@ -179,6 +179,7 @@ const navLinks = [
 
 import { useSocialLinks } from '~/composables/useSocialLinks'
 import { useGeneralSettings } from '~/composables/useGeneralSettings'
+import fallbackLogo from '~/assets/img/Footer/Footer1.png'
 
 const { socialLinks } = useSocialLinks('white')
 const { siteName, siteLogo, footerTitle, footerDescription } = useGeneralSettings()
