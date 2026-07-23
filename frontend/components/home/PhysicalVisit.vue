@@ -15,13 +15,13 @@
     </div>
 
     <!-- Main Content -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
       <!-- Left: Illustration Image -->
-      <div class="relative rounded-[32px] overflow-hidden shadow-lg border border-gray-100 min-h-[300px] lg:min-h-full">
-        <img 
-          :src="visitIllustration" 
+      <div class="relative rounded-[32px] overflow-hidden shadow-lg border border-gray-100">
+        <img
+          :src="visitIllustration"
           alt="Schedule a physical visit to Ghunsa Foundation"
-          class="w-full h-full object-cover pointer-events-none"
+          class="w-full h-auto pointer-events-none"
         />
       </div>
 
