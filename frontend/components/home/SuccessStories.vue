@@ -264,7 +264,7 @@ const stories = computed<SuccessStory[]>(() => {
       school: item.school_name || '',
       videoTitle: item.title,
       videoSubtitle: item.card_type || '',
-      thumbnail: getYoutubeThumbnail(youtubeId),
+      thumbnail: item.image || getYoutubeThumbnail(youtubeId),
       duration: '',
       youtubeId,
     };

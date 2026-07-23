@@ -9,6 +9,7 @@ export interface SuccessStoryApiItem {
   student_name: string | null;
   school_name: string | null;
   video_url: string | null;
+  image: string | null;
 }
 
 export const useSuccessStoriesStore = defineStore("successStories", () => {
