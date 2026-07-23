@@ -20,6 +20,7 @@ class WebsiteSuccessStoryListResource extends WebsiteResource
             'student_name' => $this->student_name,
             'school_name' => $this->school_name,
             'video_url' => $this->video_url,
+            'image' => $this->imageUrl('upload_successstory'),
         ];
     }
 }

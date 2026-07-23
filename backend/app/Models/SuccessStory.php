@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Plank\Mediable\Mediable;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class  SuccessStory extends Model
 {
-    use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
+    use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
     public static function getColumns(): array
     {
@@ -113,6 +114,17 @@ class  SuccessStory extends Model
             'name' => 'video_url',
             'label' => 'Video URL',
             'type' => 'text',
+            'wrapper' => [
+                'class' => 'col-12',
+            ],
+            'rules' => [
+                'required' => false,
+                ],
+        ],
+        [
+            'name' => 'upload',
+            'label' => 'Thumbnail',
+            'type' => 'upload',
             'wrapper' => [
                 'class' => 'col-12',
             ],
