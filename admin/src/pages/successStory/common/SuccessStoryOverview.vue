@@ -35,6 +35,16 @@
       label="Status"
       :value="detail?.status ? 'Active' : 'Inactive'"
     />
+
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+      <p class="tw-text-gray-500">Thumbnail</p>
+      <img
+        v-if="detail?.upload?.path"
+        :src="detail.upload.path"
+        class="tw-h-32 tw-w-32 tw-object-cover tw-border tw-rounded"
+      />
+      <span v-else>-</span>
+    </div>
   </div>
 </template>
 
