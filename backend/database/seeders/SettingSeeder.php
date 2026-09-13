@@ -40,6 +40,15 @@ class SettingSeeder extends Seeder
             ]
         );
 
+        $analytics = Setting::firstOrCreate(
+            ['key' => 'analytics_category'],
+            [
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics',
+                'type' => 'category',
+            ]
+        );
+
    
 
         // 3. General settings
@@ -186,6 +195,26 @@ class SettingSeeder extends Seeder
                 'group_name' => 'home',
                 'label' => 'Hero Banner After Image',
                 'type' => 'image',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'ga_measurement_id'],
+            [
+                'parent_id' => $analytics->id,
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics Measurement ID (G-XXXXXXXX)',
+                'type' => 'text',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'ga_embed_url'],
+            [
+                'parent_id' => $analytics->id,
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics Report Embed URL',
+                'type' => 'textarea',
             ]
         );
     }

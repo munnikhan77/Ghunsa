@@ -35,7 +35,7 @@ class BlogController extends CrudController
             ->with('categories')
             ->where('status', 1)
             ->when($category, fn ($q) => $q->whereHas('categories', fn ($q) => $q->where('slug', $category)))
-            ->orderBy('created_at', 'desc');
+            ->orderByRaw('COALESCE(published_at, created_at) DESC');
 
         $blogs = $query->paginate($rowsPerPage, ['*'], 'page', $page);
 

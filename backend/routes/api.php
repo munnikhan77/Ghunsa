@@ -11,6 +11,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ScheduleVisitController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SuccessStoryController;
+use App\Http\Controllers\VisitorController;
 use Illuminate\Support\Facades\Route;
 use YajTech\Crud\Helper\CrudRoute;
 
@@ -39,6 +40,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     Route::get('settings/group/{group}', [SettingController::class, 'group']);
     Route::post('settings/bulk-update', [SettingController::class, 'bulkUpdate']);
     CrudRoute::generateRoutes('settings', SettingController::class);
+    Route::get('visitors', [VisitorController::class, 'index']);
 
 });
 
@@ -62,5 +64,6 @@ Route::prefix('site')->group(function () {
 
     Route::post('inquiries', [InquiryController::class, 'store']);
     Route::post('schedule-visits', [ScheduleVisitController::class, 'store']);
+    Route::post('visitors', [VisitorController::class, 'store']);
 
 });

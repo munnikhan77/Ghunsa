@@ -16,6 +16,12 @@ class BlogDetailResource extends JsonResource
             'delete_button' => true,
             'categories' => BlogCategoryListResource::collection($this->categories),
             // 'upload' => new MediaResource($this->firstMedia('upload_centralblog')),
+            'published_at' => $this->published_at
+                ? Carbon::parse($this->published_at)->format('Y/m/d')
+                : null,
+            'published_at_parsed' => $this->published_at
+                ? Carbon::parse($this->published_at)->toFormattedDayDateString()
+                : Carbon::parse($this->created_at)->toFormattedDayDateString(),
             'created_at' => Carbon::parse($this->created_at)->toFormattedDayDateString(),
             // 'created_by' => UserSimpleResource::make(User::find($this->created_by)),
             'updated_at' => Carbon::parse($this->updated_at)->toFormattedDayDateString(),

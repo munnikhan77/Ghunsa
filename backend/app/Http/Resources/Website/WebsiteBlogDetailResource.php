@@ -19,7 +19,7 @@ class WebsiteBlogDetailResource extends WebsiteResource
             'slug' => $this->slug,
             'short_description' => $this->short_description,
             'description' => $this->description,
-            'date' => $this->created_at->format('M d, Y'),
+            'date' => ($this->published_at ?? $this->created_at)->format('M d, Y'),
             'image' => $this->imageUrl('upload_blog'),
             'categories' => WebsiteBlogCategoryResource::collection($this->categories),
         ];

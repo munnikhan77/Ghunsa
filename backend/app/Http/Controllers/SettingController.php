@@ -27,6 +27,8 @@ class SettingController extends CrudController
 
     public function siteGroup($group)
     {
+        $this->ensureGroupSettings($group);
+
         $settings = Setting::where('group_name', $group)
             ->where('type', '!=', 'category')
             ->get();
@@ -36,11 +38,49 @@ class SettingController extends CrudController
 
     public function group($group)
     {
+        $this->ensureGroupSettings($group);
+
         $settings = Setting::where('group_name', $group)
             ->where('type', '!=', 'category')
             ->get();
 
         return WebsiteSettingResource::collection($settings);
+    }
+
+    private function ensureGroupSettings(string $group): void
+    {
+        if ($group !== 'analytics') {
+            return;
+        }
+
+        $analytics = Setting::firstOrCreate(
+            ['key' => 'analytics_category'],
+            [
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics',
+                'type' => 'category',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'ga_measurement_id'],
+            [
+                'parent_id' => $analytics->id,
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics Measurement ID (G-XXXXXXXX)',
+                'type' => 'text',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'ga_embed_url'],
+            [
+                'parent_id' => $analytics->id,
+                'group_name' => 'analytics',
+                'label' => 'Google Analytics Report Embed URL',
+                'type' => 'textarea',
+            ]
+        );
     }
 
     public function bulkUpdate(Request $request)

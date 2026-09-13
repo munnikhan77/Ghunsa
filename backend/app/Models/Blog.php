@@ -21,10 +21,16 @@ class  Blog extends Model
 
         static::creating(function ($blog) {
             $blog->slug = Str::slug($blog->title);
+            if (empty($blog->published_at)) {
+                $blog->published_at = now()->toDateString();
+            }
         });
 
         static::updating(function ($blog) {
             $blog->slug = Str::slug($blog->title);
+            if (empty($blog->published_at)) {
+                $blog->published_at = now()->toDateString();
+            }
         });
     }
 
@@ -65,6 +71,14 @@ class  Blog extends Model
                 'align' => 'center',
                 'type' => 'badge',
                 'sortable' => true,
+            ],
+            [
+                'name' => 'published_at',
+                'label' => 'Publish At',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => true,
+                'formatter' => fn ($value) => $value ? \Carbon\Carbon::parse($value)->format('M d, Y') : null,
             ],
 
         ];
@@ -178,7 +192,18 @@ class  Blog extends Model
                   'useChips' => true,
                 'url' => 'admin/blog-categories',
                 'columns' => ['id', 'title'],
-            ]
+            ],
+            [
+                'name' => 'published_at',
+                'label' => 'Publish At',
+                'type' => 'date',
+                'wrapper' => [
+                    'class' => 'col-6',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
 
         ];
     }
@@ -220,12 +245,18 @@ class  Blog extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status'];
+    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status', 'published_at'];
 
     protected $casts = [
         'extra' => 'array',
         'seo_keywords' => 'array',
+        'published_at' => 'date',
     ];
+
+    public function setPublishedAtAttribute($value): void
+    {
+        $this->attributes['published_at'] = empty($value) ? now()->toDateString() : $value;
+    }
 
     public function categories()
     {
