@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Award01Icon, Location01Icon } from '@hugeicons-pro/core-stroke-standard'
+import { AnalyticsUpIcon, Award01Icon, Location01Icon } from '@hugeicons-pro/core-stroke-standard'
 
 import type { MenuItemType } from 'src/stores/layout/common/SubLayoutComponent.vue'
 import SubLayoutComponent from 'src/stores/layout/common/SubLayoutComponent.vue'
@@ -14,10 +14,17 @@ const menuList = computed<MenuItemType[]>(() => [
     title: 'Dashboard',
     children: [
       {
-        title: 'Success Stories',
-        hugeIcon: Award01Icon,
+        title: 'Visitors',
+        hugeIcon: AnalyticsUpIcon,
         routeName: 'Home',
         path: '/',
+        show: true,
+      },
+      {
+        title: 'Success Stories',
+        hugeIcon: Award01Icon,
+        routeName: 'DashboardSuccessStories',
+        path: '/success-stories',
         show: true,
       },
       {

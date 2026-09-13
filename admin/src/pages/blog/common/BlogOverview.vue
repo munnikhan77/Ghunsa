@@ -54,16 +54,9 @@
     />
 
     <UiLabelValueCard
-    v-if="detail?.start_date_parsed"
       class="tw-col-span-4"
-      label="Start Date"
-      :value="detail?.start_date_parsed ?? '-'"
-    />
-    <UiLabelValueCard
-    v-if  ="detail?.end_date_parsed"
-      class="tw-col-span-4"
-      label="End Date"
-      :value="detail?.end_date_parsed ?? '-'"
+      label="Publish At"
+      :value="detail?.published_at_parsed ?? '-'"
     />
 
     <UiLightBox v-model="isLightboxOpen" :medias="detail.upload_multiple" :index="lightBoxIndex" />

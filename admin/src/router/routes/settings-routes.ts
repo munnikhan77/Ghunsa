@@ -28,6 +28,11 @@ const settings_routes: RouteRecordRaw[] = [
         component: () => import('pages/settings/HomePageSettings.vue'),
       },
       {
+        path: 'analytics',
+        name: 'SettingsAnalytics',
+        component: () => import('pages/settings/AnalyticsSettings.vue'),
+      },
+      {
         path: 'add',
         name: 'SettingsAdd',
         component: () => import('pages/settings/add.vue'),

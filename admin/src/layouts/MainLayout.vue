@@ -65,6 +65,9 @@ const thumbStyle = {
 };
 
 const isActiveRoute = (routePath?: string, routeName?: string) => {
+  if (routeName === 'Home') {
+    return route.matched.some((record) => record.name === 'Dashboard')
+  }
   if (routePath) {
     return route.path === routePath || route.path.startsWith(routePath + '/');
   }

@@ -9,6 +9,7 @@ import {
   Globe02Icon,
   AlertSquareIcon,
   Home01Icon,
+  AnalyticsUpIcon,
 } from '@hugeicons-pro/core-stroke-standard'
 
 import type { MenuItemType } from 'src/stores/layout/common/SubLayoutComponent.vue'
@@ -34,6 +35,12 @@ const menuList = computed<MenuItemType[]>(() => [
         title: 'Home Page',
         hugeIcon: Home01Icon,
         routeName: 'SettingsHome',
+        show: true,
+      },
+      {
+        title: 'Analytics',
+        hugeIcon: AnalyticsUpIcon,
+        routeName: 'SettingsAnalytics',
         show: true,
       },
     ],

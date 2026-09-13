@@ -15,6 +15,36 @@ interface ApiResponse<T = any> {
   [key: string]: any
 }
 
+function createExportBlob(fileName: string, content: string, encoding?: string): Blob {
+  const isExcel = /\.xlsx?$/i.test(fileName)
+  const mimeType = isExcel
+    ? 'application/vnd.ms-excel;charset=utf-8;'
+    : 'text/csv;charset=utf-8;'
+
+  if (encoding === 'base64') {
+    const binary = atob(content)
+    const bytes = new Uint8Array(binary.length)
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i)
+    }
+    return new Blob([bytes], { type: mimeType })
+  }
+
+  return new Blob([content], { type: mimeType })
+}
+
+function downloadBlob(blob: Blob, fileName: string) {
+  const objectUrl = window.URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = objectUrl
+  link.download = fileName
+  link.style.display = 'none'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  window.URL.revokeObjectURL(objectUrl)
+}
+
 export function createDynamicStore(storeName: string, url: string) {
   return defineStore(storeName, () => {
     const apiUrl = ref(url)
@@ -145,9 +175,19 @@ export function createDynamicStore(storeName: string, url: string) {
         }
         api
           .get(
-            `${apiUrl.value}/export?rowsPerPage=${exportRowCount.value}&exportName=${exportFileName.value}&exportType=${exportFileType.value}&metaTotal=${pagination.value.rowsNumber}&filters=${JSON.stringify(filters.value)}`,
+            `${apiUrl.value}/export?rowsPerPage=${exportRowCount.value}&exportName=${exportFileName.value}&exportType=${exportFileType.value}&metaTotal=${pagination.value.rowsNumber}&filters=${encodeURIComponent(JSON.stringify(filters.value))}`,
           )
           .then((res) => {
+            const fileName = res?.data?.data?.file_name || `${exportFileName.value}.csv`
+            const content = res?.data?.data?.content
+            const fileUrl = res?.data?.data?.url
+
+            if (content) {
+              downloadBlob(createExportBlob(fileName, content, res?.data?.data?.encoding), fileName)
+            } else if (fileUrl) {
+              window.open(fileUrl, '_blank', 'noopener,noreferrer')
+            }
+
             resolve(res)
           })
           .catch((err) => {

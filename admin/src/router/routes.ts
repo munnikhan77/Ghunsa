@@ -42,6 +42,11 @@ const routes: RouteRecordRaw[] = [
           {
             path: '',
             name: 'Home',
+            component: () => import('pages/dashboard/visitors.vue'),
+          },
+          {
+            path: 'success-stories',
+            name: 'DashboardSuccessStories',
             component: () => import('pages/successStory/index.vue'),
           },
           {

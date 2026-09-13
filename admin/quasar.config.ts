@@ -50,6 +50,22 @@ export default defineConfig((ctx) => {
         viteConf.optimizeDeps = {
           include: ['vuedraggable'],
         }
+
+        viteConf.plugins = viteConf.plugins || []
+        viteConf.plugins.push({
+          name: 'hide-pdf-export-format',
+          enforce: 'pre',
+          transform(code: string, id: string) {
+            if (!id.replace(/\\/g, '/').includes('sociair-quasar-crud/src/templates/UiTable.vue')) {
+              return null
+            }
+
+            return code.replace(
+              /<div class="tw-flex tw-flex-col tw-gap-2 tw-col-span-4">\s*<UiFormLabel label="Export Format" \/>[\s\S]*?<\/RadioField>\s*<\/div>/,
+              '',
+            )
+          },
+        })
       },
 
       vitePlugins: [

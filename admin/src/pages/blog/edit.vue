@@ -62,6 +62,7 @@ const processEdit = (data: any) => {
   dStore.formData = {
     ...data,
     categories: (data.categories ?? []).map((category: any) => category.id),
+    published_at: data.published_at || null,
   }
 }
 

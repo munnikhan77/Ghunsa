@@ -22,6 +22,11 @@
         </div>
         <UiLabelValueCard
           class="tw-col-span-4"
+          label="Publish At"
+          :value="detail?.published_at_parsed || detail?.published_at || '-'"
+        />
+        <UiLabelValueCard
+          class="tw-col-span-4"
           label="Created At"
           :value="detail?.created_at_parsed || detail?.created_at || '-'"
         />
