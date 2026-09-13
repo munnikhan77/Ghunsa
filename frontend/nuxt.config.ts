@@ -135,6 +135,7 @@ export default defineNuxtConfig({
       API_URL:
         process.env.NUXT_PUBLIC_API_BASE_URL ||
           "https://ghunsa.sociair.xyz/api",
+      GA_MEASUREMENT_ID: process.env.NUXT_PUBLIC_GA_MEASUREMENT_ID || "",
 
       // script: [
       //   {
