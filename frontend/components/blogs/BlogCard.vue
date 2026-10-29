@@ -3,7 +3,7 @@
     class="bg-white rounded-[24px] overflow-hidden border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 flex flex-col h-full"
   >
     <div class="w-full h-[200px] overflow-hidden">
-      <img :src="imageSrc" :alt="title"
+      <img :src="image" :alt="title"
         class="w-full h-full object-cover object-top transition-transform hover:scale-105 duration-500" />
     </div>
 
@@ -44,10 +44,15 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  imageSrc: string
+import { computed } from "vue";
+import placeholderImage from "assets/img/blogs/placeholder.png";
+
+const props = defineProps<{
+  imageSrc?: string | null
   title: string
   description: string
   date?: string
 }>()
+
+const image = computed(() => props.imageSrc || placeholderImage)
 </script>

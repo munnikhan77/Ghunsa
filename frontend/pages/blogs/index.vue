@@ -74,7 +74,7 @@ import { useRoute } from "vue-router";
 import UiPagination from "~/components/common/UiPagination.vue";
 import BlogCard from "~/components/blogs/BlogCard.vue";
 import { useBlogsStore } from "~/stores/blogs";
-import placeholderImage from "assets/img/blogs/Blog1.png";
+import placeholderImage from "assets/img/blogs/placeholder.png";
 
 const route = useRoute();
 const blogsStore = useBlogsStore();

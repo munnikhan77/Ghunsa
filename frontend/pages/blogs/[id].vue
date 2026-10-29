@@ -78,7 +78,7 @@
 import { ref } from "vue";
 import { useRoute } from "vue-router";
 import { useBlogsStore } from "~/stores/blogs";
-import placeholderImage from "assets/img/blogs/Blog1.png";
+import placeholderImage from "assets/img/blogs/placeholder.png";
 import BlogCategoriesWidget from "~/components/blogs/BlogCategoriesWidget.vue";
 
 const route = useRoute();

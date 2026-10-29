@@ -20,7 +20,7 @@
     </div>
 
     <!-- Cards Grid -->
-    <div :class="[
+    <div v-if="blogs.length" :class="[
       'grid gap-6 relative',
       blogs.length === 1
         ? 'grid-cols-1 max-w-sm mx-auto'
@@ -39,7 +39,7 @@
         <!-- Image -->
         <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
           <img 
-            :src="blog.image" 
+            :src="blog.image || placeholderImage" 
             :alt="blog.title"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
@@ -72,6 +72,8 @@
       </NuxtLink>
     </div>
 
+    <div v-else class="text-center py-12 text-gray-500">No blogs published yet.</div>
+
     <!-- Bottom Button -->
     <div class="flex justify-center mt-12 relative">
       <NuxtLink 
@@ -88,12 +90,8 @@
   </section>
 </template>
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
-// Import blog image assets bundled by Vite
-import blog1 from "assets/img/blogs/Blog1.png";
-import blog2 from "assets/img/blogs/blog2.jpg";
-import blog3 from "assets/img/blogs/Blog3.png";
-import blog4 from "assets/img/blogs/Blog4.png";
+import { computed } from "vue";
+import placeholderImage from "assets/img/blogs/placeholder.png";
 import { useBlogsStore, type Blog as BlogApiItem } from "~/stores/blogs";
 
 interface BlogItem {
@@ -104,56 +102,23 @@ interface BlogItem {
   date?: string;
 }
 
-const fallbackBlogs: BlogItem[] = [
-  {
-    slug: "prayasbata-safaltasamma-ca-barsha-baral",
-    title: "प्रयासबाट सफलतासम्म: CA वर्षा बरालसँगको प्रेरणादायी पोडकास्ट",
-    excerpt: "घुन्सा फाउन्डेसनद्वारा संचालित पोडकास्टमा हामीले CA वर्षा बराललाई स्वागत गरेका थियौँ...",
-    image: blog1,
-    date: 'May 24, 2026',
-  },
-  {
-    slug: "chikitsa-ra-sirjanatmakta-shraddha-adhikari",
-    title: "चिकित्सा र सिर्जनात्मकताको सन्तुलन: श्रद्धा अधिकारीसँगको प्रेरणादायी पोडकास्ट",
-    excerpt: "हाम्रो हालैको पोडकास्टमा अतिथिका रूपमा सहभागी हुनु भएकी श्रद्धा अधिकारीको कथा...",
-    image: blog2,
-    date: 'May 18, 2026',
-  },
-  {
-    slug: "see-student-grishma-adhikari-journey",
-    title: "SEE विद्यार्थी गृष्मा अधिकारीको प्रेरणादायी यात्रा",
-    excerpt: "गृष्मा अधिकारीले भर्खरै भएको २०८२ को SEE परीक्षा दिएकी हुन्, जसको यात्रा प्रेरणादायी छ...",
-    image: blog3,
-    date: 'May 4, 2026',
-  },
-  {
-    slug: "teen-pustako-sapana-manita-kumari-tamang",
-    image: blog4,
-    date: 'Apr 28, 2026',
-    title: 'तीन पुस्ताको साथमा सपनाको यात्रा: मनिता कुमारी तामाङको प्रेरणादायी अनुभव',
-    excerpt: 'लगभग ८० वर्षकी हजुरआमासँगै नातिनीलाई सम्झाउन आउनुभएको माया र जिम्मेवारी देखेर आज मन नै खुसी भयो। तीन पुस्ता, एउटै चिन्ता अनि उज्यालो भविष्यको खोजीमा आफै एक हिस्सा बन्न पाउँदा विशेष अनुभूति भयो।'
-  },
-];
-
 const blogsStore = useBlogsStore();
 
-const blogs = computed<BlogItem[]>(() => {
-  if (!blogsStore.blogs.length) return fallbackBlogs;
+// Fetch during SSR too, so a page refresh always renders the latest blogs
+// instead of stale hardcoded fallbacks.
+const { data: latestBlogs } = await useAsyncData("home-latest-blogs", () =>
+  blogsStore.getBlogs(1, 4)
+);
 
-  return blogsStore.blogs.map((item: BlogApiItem) => ({
+const blogs = computed<BlogItem[]>(() => {
+  const items = latestBlogs.value ?? blogsStore.blogs;
+
+  return items.map((item: BlogApiItem) => ({
     slug: item.slug,
     title: item.title,
     excerpt: item.short_description,
-    image: item.image,
+    image: item.image || placeholderImage,
     date: item.date,
   }));
-});
-
-onMounted(async () => {
-  try {
-    await blogsStore.getBlogs(1, 4);
-  } catch (err) {
-    console.error("Failed to load blogs:", err);
-  }
 });
 </script>

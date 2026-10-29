@@ -15,18 +15,19 @@
     </div>
 
     <!-- Main Content -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+    <div class="flex flex-col gap-8 xl:flex-row xl:items-start xl:gap-10">
+    <div class="grid w-full min-w-0 flex-1 grid-cols-1 lg:grid-cols-2 items-start lg:items-stretch gap-8 lg:gap-10">
       <!-- Left: Illustration Image -->
-      <div class="relative rounded-[32px] overflow-hidden shadow-lg border border-gray-100">
+      <div class="relative overflow-hidden rounded-[32px] shadow-lg border border-gray-100 lg:h-full">
         <img
           :src="visitIllustration"
           alt="Schedule a physical visit to Ghunsa Foundation"
-          class="w-full h-auto pointer-events-none"
+          class="w-full h-auto pointer-events-none lg:h-full lg:object-cover lg:object-right"
         />
       </div>
 
       <!-- Right: Form Card -->
-      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10   flex flex-col justify-center min-h-[500px]">
+      <div class="bg-[#F1F6FC] rounded-[32px] p-8 sm:p-10 lg:p-8 flex flex-col justify-center min-h-[500px]">
         
         <!-- Form View -->
         <div v-if="!submitted" class="flex flex-col h-full">
@@ -199,6 +200,67 @@
 
       </div>
     </div>
+
+      <div class="mx-auto w-full max-w-[340px] shrink-0 xl:mx-0 xl:w-[340px]">
+        <div class="overflow-hidden rounded-[32px] border border-gray-100 bg-white shadow-lg lg:h-[600px]">
+          <iframe
+            :src="facebookEmbedSrc"
+            width="340"
+            height="600"
+            class="block h-[600px] w-full"
+            style="border: none"
+            scrolling="auto"
+            frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            title="Ghunsa Foundation on Facebook"
+          />
+        </div>
+
+        <!-- Message / Page actions -->
+        <div class="mt-3 flex flex-col gap-2">
+          <a
+            :href="facebookMessengerUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Send a message to Ghunsa Foundation on Messenger"
+            class="flex w-full items-center justify-center gap-2 rounded-full bg-[#0084FF] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#0072DB] hover:shadow-lg active:scale-[0.99]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963-3.055-3.26-5.963 3.26L10.732 8.1l3.131 3.26L19.752 8.1l-6.561 6.863z" />
+            </svg>
+            Send Message
+          </a>
+          <a
+            :href="facebookPageUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-gray-500 transition-colors hover:text-[#1877F2]"
+          >
+            View Facebook Page
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-3.5 w-3.5"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -210,6 +272,24 @@ import { useCustomToast } from "@/composables/useCustomToast";
 
 const formStore = useFormStore();
 const { Toast } = useCustomToast();
+
+const FACEBOOK_PAGE_USERNAME = "ghunsaghusa";
+
+const facebookPageUrl = `https://www.facebook.com/${FACEBOOK_PAGE_USERNAME}`;
+const facebookMessengerUrl = `https://m.me/${FACEBOOK_PAGE_USERNAME}`;
+
+// Facebook's newer page.php plugin only renders the page header for
+// logged-out visitors, so the likebox is kept for the scrollable feed.
+const facebookEmbedSrc =
+  "https://www.facebook.com/plugins/likebox.php" +
+  `?href=${encodeURIComponent(facebookPageUrl)}` +
+  "&width=340" +
+  "&height=600" +
+  "&colorscheme=light" +
+  "&show_faces=false" +
+  "&header=true" +
+  "&stream=true" +
+  "&show_border=false";
 
 const form = reactive({
   name: '',
