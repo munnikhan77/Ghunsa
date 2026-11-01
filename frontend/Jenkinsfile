@@ -10,7 +10,7 @@ pipeline {
 
         SSH_CREDENTIALS_ID = 'jenkins-ssh-private-key'
 
-        NODE_VERSION = '20.17.0'
+        NODE_VERSION = '22'
         APP_NAME = 'ghunsa-foundation-nuxt'
         DEPLOY_BRANCH = 'main'
     }
