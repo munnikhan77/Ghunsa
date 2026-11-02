@@ -201,11 +201,11 @@
       </div>
     </div>
 
-      <div class="mx-auto w-full max-w-[340px] shrink-0 xl:mx-0 xl:w-[340px]">
+      <div class="mx-auto w-full max-w-[500px] shrink-0 xl:mx-0 xl:w-[500px]">
         <div class="overflow-hidden rounded-[32px] border border-gray-100 bg-white shadow-lg lg:h-[600px]">
           <iframe
             :src="facebookEmbedSrc"
-            width="340"
+            width="500"
             height="600"
             class="block h-[600px] w-full"
             style="border: none"
@@ -283,7 +283,7 @@ const facebookMessengerUrl = `https://m.me/${FACEBOOK_PAGE_USERNAME}`;
 const facebookEmbedSrc =
   "https://www.facebook.com/plugins/likebox.php" +
   `?href=${encodeURIComponent(facebookPageUrl)}` +
-  "&width=340" +
+  "&width=500" +
   "&height=600" +
   "&colorscheme=light" +
   "&show_faces=false" +
