@@ -1,5 +1,5 @@
 <template>
-  <section class="web-container py-12 lg:py-20">
+  <section class="web-container relative py-12 lg:py-20 overflow-hidden">
         <div
       class="absolute top-0 left-0 w-[500px] h-[500px]   blur-3xl pointer-events-none"
     ></div>
@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
       <h2 class="D2 text-neutral-900 tracking-tight mb-3">
-        Schedule a physical visit
+        {{ copy.heading }}
       </h2>
       <!-- <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through sustainable programs and community partnership, we're building a brighter future for the next generation
@@ -21,7 +21,7 @@
       <div class="relative overflow-hidden rounded-[32px] shadow-lg border border-gray-100 lg:h-full">
         <img
           :src="visitIllustration"
-          alt="Schedule a physical visit to Ghunsa Foundation"
+          :alt="copy.illustrationAlt"
           class="w-full h-auto pointer-events-none lg:h-full lg:object-cover lg:object-right"
         />
       </div>
@@ -32,7 +32,7 @@
         <!-- Form View -->
         <div v-if="!submitted" class="flex flex-col h-full">
           <h3 class="text-2xl font-bold text-[#1F2937] relative mb-1.5">
-            Application Information
+            {{ copy.formTitle }}
           </h3>
           <!-- Underline accent -->
           <div class="w-16 h-1 bg-secondary-500 rounded mb-4"></div>
@@ -42,24 +42,24 @@
             <!-- Row 1: Name and Phone -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-gray-700">Name of a Person</label>
+                <label class="text-sm font-semibold text-gray-700">{{ copy.nameLabel }}</label>
                 <input 
                   v-model="form.name"
                   type="text" 
-                  placeholder="eg. John Doe"
+                  :placeholder="copy.namePlaceholder"
                   required
                    class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
               <div class="flex flex-col gap-1.5">
-                <label class="text-sm font-semibold text-gray-700">Contact Number</label>
+                <label class="text-sm font-semibold text-gray-700">{{ copy.phoneLabel }}</label>
                 <input 
                   v-model="form.phone"
                   type="tel" 
-                  placeholder="98XXXXXXXX"
+                  :placeholder="copy.phonePlaceholder"
                   required
                   pattern="[0-9]{10}"
-                  title="Please enter a valid 10-digit phone number"
+                  :title="copy.phoneTitle"
                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
                 />
               </div>
@@ -67,11 +67,11 @@
 
             <!-- Row 2: Position/Organization -->
             <div class="flex flex-col gap-1.5">
-              <label class="text-sm font-semibold text-gray-700">Position/Organization</label>
+              <label class="text-sm font-semibold text-gray-700">{{ copy.organizationLabel }}</label>
               <input 
                 v-model="form.organization"
                 type="text" 
-                placeholder="eg. Manager"
+                :placeholder="copy.organizationPlaceholder"
                 required
                  class="w-full bg-white border-none rounded-full px-5 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all"
               />
@@ -80,13 +80,13 @@
             <!-- Row 3: District and Municipality -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="flex flex-col gap-1.5 dropdown-container">
-                <label class="text-sm font-semibold text-gray-700">District</label>
+                <label class="text-sm font-semibold text-gray-700">{{ copy.districtLabel }}</label>
                 <div class="relative w-full">
                   <div 
                     @click="districtDropdownOpen = !districtDropdownOpen; municipalityDropdownOpen = false"
                     :class="['w-full bg-white border-none rounded-full px-5 py-3 text-sm focus:outline-none transition-all cursor-pointer flex justify-between items-center border border-transparent', districtDropdownOpen ? 'border-[#2FA4D9] ring-1 ring-[#2FA4D9]' : 'hover:border-gray-200', form.district === '' ? 'text-gray-400' : 'text-gray-800']"
                   >
-                    <span>{{ form.district || 'Select District' }}</span>
+                    <span>{{ form.district || copy.districtPlaceholder }}</span>
                     <svg class="w-4 h-4 text-gray-400 transition-transform" :class="districtDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                   </div>
                   
@@ -109,13 +109,13 @@
                 </div>
               </div>
               <div class="flex flex-col gap-1.5 dropdown-container">
-                <label class="text-sm font-semibold text-gray-700">Municipality</label>
+                <label class="text-sm font-semibold text-gray-700">{{ copy.municipalityLabel }}</label>
                 <div class="relative w-full">
                   <div 
                     @click="if(form.district) { municipalityDropdownOpen = !municipalityDropdownOpen; districtDropdownOpen = false }"
                     :class="['w-full bg-white border-none rounded-full px-5 py-3 text-sm focus:outline-none transition-all flex justify-between items-center border border-transparent', !form.district ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:border-gray-200', municipalityDropdownOpen ? 'border-[#2FA4D9] ring-1 ring-[#2FA4D9]' : '', form.municipality === '' ? 'text-gray-400' : 'text-gray-800']"
                   >
-                    <span class="truncate pr-4">{{ form.municipality || 'Select Municipality' }}</span>
+                    <span class="truncate pr-4">{{ form.municipality || copy.municipalityPlaceholder }}</span>
                     <svg class="w-4 h-4 text-gray-400 shrink-0 transition-transform" :class="municipalityDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                   </div>
 
@@ -141,7 +141,7 @@
 
             <!-- Row 4: Visit Date -->
             <div class="flex flex-col gap-1.5 relative">
-              <label class="text-sm font-semibold text-gray-700">Visit Date</label>
+              <label class="text-sm font-semibold text-gray-700">{{ copy.dateLabel }}</label>
               <div class="relative w-full cursor-pointer" @click="openDatePicker">
                 <input
                   ref="dateInputRef"
@@ -155,10 +155,10 @@
 
             <!-- Row 5: Description -->
             <div class="flex flex-col gap-1.5">
-              <label class="text-sm font-semibold text-gray-700">Description <span class="text-gray-400 font-normal">(optional)</span></label>
+              <label class="text-sm font-semibold text-gray-700">{{ copy.descriptionLabel }} <span class="text-gray-400 font-normal">{{ copy.descriptionOptional }}</span></label>
               <textarea
                 v-model="form.description"
-                placeholder="Message..."
+                :placeholder="copy.descriptionPlaceholder"
                 rows="3"
                 class="w-full bg-white border-none rounded-[20px] px-5 py-6 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#2FA4D9] transition-all resize-none"
               />
@@ -174,7 +174,7 @@
              : 'bg-primary hover:bg-[#258ab8] text-white hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer' "
             >
               <span v-if="submitting" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              <span v-else>Request visit</span>
+              <span v-else>{{ copy.submit }}</span>
             </button>
           </form>
         </div>
@@ -186,26 +186,27 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h3 class="text-2xl font-extrabold text-[#1F2937] mb-2">Request Submitted!</h3>
+          <h3 class="text-2xl font-extrabold text-[#1F2937] mb-2">{{ copy.successTitle }}</h3>
           <p class="text-gray-500 max-w-sm mb-8 leading-relaxed text-sm sm:text-base">
-            Thank you, <strong class="text-gray-800">{{ form.name }}</strong>. Your request to visit has been successfully registered. We will contact you soon.
+            {{ copy.successPrefix }} <strong class="text-gray-800">{{ form.name }}</strong>{{ copy.successSuffix }}
           </p>
           <button 
             @click="resetForm"
             class="px-8 py-3 bg-[#2FA4D9] hover:bg-[#258ab8] text-white font-bold rounded-full transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 text-sm sm:text-base"
           >
-            Submit Another Request
+            {{ copy.submitAnother }}
           </button>
         </div>
 
       </div>
     </div>
 
-      <div class="mx-auto w-full max-w-[500px] shrink-0 xl:mx-0 xl:w-[500px]">
+      <div ref="facebookWrapRef" class="mx-auto w-full max-w-[500px] shrink-0 xl:mx-0 xl:w-[500px]">
         <div class="overflow-hidden rounded-[32px] border border-gray-100 bg-white shadow-lg lg:h-[600px]">
           <iframe
+            :key="facebookEmbedWidth"
             :src="facebookEmbedSrc"
-            width="500"
+            :width="facebookEmbedWidth"
             height="600"
             class="block h-[600px] w-full"
             style="border: none"
@@ -213,7 +214,7 @@
             frameborder="0"
             allowfullscreen="true"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            title="Ghunsa Foundation on Facebook"
+            :title="copy.facebookTitle"
           />
         </div>
 
@@ -223,7 +224,7 @@
             :href="facebookMessengerUrl"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Send a message to Ghunsa Foundation on Messenger"
+            :aria-label="copy.messengerAria"
             class="flex w-full items-center justify-center gap-2 rounded-full bg-[#0084FF] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#0072DB] hover:shadow-lg active:scale-[0.99]"
           >
             <svg
@@ -235,7 +236,7 @@
             >
               <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963-3.055-3.26-5.963 3.26L10.732 8.1l3.131 3.26L19.752 8.1l-6.561 6.863z" />
             </svg>
-            Send Message
+            {{ copy.sendMessage }}
           </a>
           <a
             :href="facebookPageUrl"
@@ -243,7 +244,7 @@
             rel="noopener noreferrer"
             class="flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-gray-500 transition-colors hover:text-[#1877F2]"
           >
-            View Facebook Page
+            {{ copy.viewFacebookPage }}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -269,27 +270,55 @@ import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue';
 import visitIllustration from "@/assets/img/physical_visit.jpg";
 import { useFormStore } from "#imports";
 import { useCustomToast } from "@/composables/useCustomToast";
+import { useHomeContentStore } from "~/stores/homeContent";
 
 const formStore = useFormStore();
 const { Toast } = useCustomToast();
+
+const homeContentStore = useHomeContentStore();
+const copy = computed(() => homeContentStore.content.visit);
 
 const FACEBOOK_PAGE_USERNAME = "ghunsaghusa";
 
 const facebookPageUrl = `https://www.facebook.com/${FACEBOOK_PAGE_USERNAME}`;
 const facebookMessengerUrl = `https://m.me/${FACEBOOK_PAGE_USERNAME}`;
 
-// Facebook's newer page.php plugin only renders the page header for
-// logged-out visitors, so the likebox is kept for the scrollable feed.
-const facebookEmbedSrc =
-  "https://www.facebook.com/plugins/likebox.php" +
-  `?href=${encodeURIComponent(facebookPageUrl)}` +
-  "&width=500" +
-  "&height=600" +
-  "&colorscheme=light" +
-  "&show_faces=false" +
-  "&header=true" +
-  "&stream=true" +
-  "&show_border=false";
+// Facebook's Like Box (plugins/likebox.php) was deprecated in 2015 and now
+// returns HTTP 400, which rendered as an empty panel. The Page Plugin
+// (plugins/page.php) is its supported replacement; `tabs=timeline` gives
+// the scrollable feed.
+// The Page Plugin renders its content at exactly the `width` it is asked for
+// and does NOT reflow, so a hard-coded 500 was cut off inside the ~348px
+// iframe a phone gives it. Measure the container instead and ask Facebook for
+// that width, clamped to the 180-500 range the plugin supports.
+const FB_MIN_WIDTH = 180;
+const FB_MAX_WIDTH = 500;
+
+const facebookWrapRef = ref<HTMLElement | null>(null);
+const facebookEmbedWidth = ref(FB_MAX_WIDTH);
+
+const measureFacebookWidth = () => {
+  const el = facebookWrapRef.value;
+  if (!el) return;
+  const w = Math.round(el.clientWidth);
+  if (!w) return;
+  facebookEmbedWidth.value = Math.min(FB_MAX_WIDTH, Math.max(FB_MIN_WIDTH, w));
+};
+
+let facebookResizeObserver: ResizeObserver | null = null;
+
+const facebookEmbedSrc = computed(
+  () =>
+    "https://www.facebook.com/plugins/page.php" +
+    `?href=${encodeURIComponent(facebookPageUrl)}` +
+    "&tabs=timeline" +
+    `&width=${facebookEmbedWidth.value}` +
+    "&height=600" +
+    "&small_header=false" +
+    "&adapt_container_width=true" +
+    "&hide_cover=false" +
+    "&show_facepile=true",
+);
 
 const form = reactive({
   name: '',
@@ -435,10 +464,18 @@ const closeDropdowns = (e: MouseEvent) => {
 
 onMounted(() => {
   document.addEventListener('click', closeDropdowns);
+
+  measureFacebookWidth();
+  if (typeof ResizeObserver !== 'undefined' && facebookWrapRef.value) {
+    facebookResizeObserver = new ResizeObserver(measureFacebookWidth);
+    facebookResizeObserver.observe(facebookWrapRef.value);
+  }
 });
 
 onUnmounted(() => {
   document.removeEventListener('click', closeDropdowns);
+  facebookResizeObserver?.disconnect();
+  facebookResizeObserver = null;
 });
 
 const submitting = ref(false);
@@ -460,8 +497,7 @@ const handleSubmit = async () => {
 
     submitted.value = true;
   } catch (err: any) {
-    const message =
-      err?.response?.data?.message || "Failed to submit your visit request. Please try again.";
+    const message = err?.response?.data?.message || copy.value.submitError;
     Toast.error(message, {
       position: "top-right",
       autoClose: 5000,

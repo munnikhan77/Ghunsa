@@ -210,7 +210,7 @@
           <div v-else class="flex flex-col items-center justify-center py-10 bg-[#F5F7FA] rounded-3xl mt-4">
             <p class="text-gray-500 text-sm mb-4">You will be redirected to {{ paymentMethod === 'esewa' ? 'Esewa' : 'Khalti' }} securely.</p>
             <button @click="step = 3" class="bg-[#2FA4D9] hover:bg-[#258ab8] text-white text-[14px] md:text-[15px] font-semibold rounded-full py-3.5 px-8 transition-all shadow-md hover:-translate-y-0.5">
-              Pay Rs. {{ amount }} with {{ paymentMethod === 'esewa' ? 'Esewa' : 'Khalti' }}
+              {{ copy.dialog.payWith(digits(amount), paymentMethod === 'esewa' ? copy.dialog.esewa : copy.dialog.khalti) }}
             </button>
             <button type="button" @click="step = 1" class="flex items-center justify-center gap-2 text-[#BA3572] hover:text-[#9e2c60] text-[12px] md:text-[13px] font-medium transition-colors hover:underline underline-offset-4 mt-6">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -225,6 +225,14 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useDonateContentStore } from '~/stores/donateContent';
+import { useLocalized } from '~/composables/useLocalized';
+
+const donateContentStore = useDonateContentStore();
+const { digits } = useLocalized();
+
+const copy = computed(() => donateContentStore.content);
 import { ref } from 'vue';
 
 defineProps({

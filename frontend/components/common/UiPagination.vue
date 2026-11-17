@@ -10,7 +10,7 @@
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
         <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      Previous
+      {{ copy.previous }}
     </button>
 
     <!-- Page Numbers -->
@@ -26,7 +26,7 @@
           ]"
           @click="goToPage(page)"
         >
-          {{ page }}
+          {{ digits(page) }}
         </button>
         <span v-else class="text-[#6B7280] font-medium px-1">...</span>
       </template>
@@ -39,7 +39,7 @@
       :class="currentPage === totalPages ? 'text-[#D1D5DB]' : 'text-[#9CA3AF] hover:text-[#111827]'"
       @click="nextPage"
     >
-      Next
+      {{ copy.next }}
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
         <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -49,6 +49,13 @@
 
 <script setup>
 import { computed } from "vue";
+import { useCommonContentStore } from "~/stores/commonContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+const commonContentStore = useCommonContentStore();
+const { digits } = useLocalized();
+
+const copy = computed(() => commonContentStore.content.pagination);
 
 const props = defineProps({
   totalItems: {

@@ -81,7 +81,7 @@
 
             <img
               :src="data.imageSrc"
-              :alt="data.imageAlt || 'Mission & Values'"
+              :alt="data.imageAlt || copy.title"
               loading="lazy"
               class="relative block h-[300px] w-full rounded-3xl object-cover shadow-[0_20px_60px_rgba(0,0,0,0.12),0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_72px_rgba(0,0,0,0.15),0_12px_32px_rgba(0,0,0,0.1)] sm:h-[440px]"
             />
@@ -106,6 +106,12 @@ export interface MissionValuesData {
   imageSrc: string;
   imageAlt?: string;
 }
+
+import { computed } from "vue";
+import { useAboutContentStore } from "~/stores/aboutContent";
+
+const aboutContentStore = useAboutContentStore();
+const copy = computed(() => aboutContentStore.content.mission);
 
 defineProps<{
   data: MissionValuesData;

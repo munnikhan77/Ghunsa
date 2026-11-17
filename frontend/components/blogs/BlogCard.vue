@@ -23,7 +23,7 @@
       <div
         class="mt-auto flex items-center gap-1.5 B3 text-primary cursor-pointer hover:text-[#258ab8] transition-colors w-fit"
       >
-        View Post
+        {{ copy.viewPost }}
 
         <svg
           class="w-4 h-4 mt-0.5"
@@ -46,6 +46,10 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import placeholderImage from "assets/img/blogs/placeholder.png";
+import { useBlogsContentStore } from "~/stores/blogsContent";
+
+const blogsContentStore = useBlogsContentStore();
+const copy = computed(() => blogsContentStore.content);
 
 const props = defineProps<{
   imageSrc?: string | null

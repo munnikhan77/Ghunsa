@@ -720,3 +720,18 @@ body {
     padding-bottom: var(--padding-bottom-pc);
   }
 }
+/* ---------------------------------------------------------------------------
+   Horizontal strips (category chips, tab bars)
+   On narrow screens a row of chips should scroll sideways rather than wrap
+   onto several lines, which breaks the pill container's shape. Pair with
+   `overflow-x-auto` on the scrolling element.
+--------------------------------------------------------------------------- */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE / old Edge */
+  scrollbar-width: none; /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}

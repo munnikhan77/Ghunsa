@@ -48,40 +48,45 @@
 </template>
 
 <script setup lang="ts">
+import { usePageSeo } from "~/composables/useLocalizedSeo";
 import { computed } from 'vue'
 import ContactForm from '~/components/contact/Form.vue'
 import { useGeneralSettings } from '~/composables/useGeneralSettings'
+import { useContactContentStore } from '~/stores/contactContent'
 
 import location from 'assets/svgs/location.png'
 import email from 'assets/svgs/email.png'
 import call from 'assets/svgs/phone.png'
 
-const page = {
-  title: 'Get in touch',
-  subtitle: 'Let us know how we can help you today.',
-}
+const contactContentStore = useContactContentStore()
+const copy = computed(() => contactContentStore.content)
+
+const page = computed(() => ({
+  title: copy.value.title,
+  subtitle: copy.value.subtitle,
+}))
 
 // const map = {
 //   embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.4560520499945!2d85.32008437622655!3d27.703202125672924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1780486830479!5m2!1sen!2snp'
 // }
 
-const defaultContactDetails = [
+const defaultContactDetails = computed(() => [
   {
-    label: 'Location',
+    label: copy.value.locationLabel,
     value: 'Putalisadak, Kathmandu',
     icon: location,
   },
   {
-    label: 'Email Address',
+    label: copy.value.emailLabel,
     value: 'foundationghunsa@gmail.com ',
     icon: email,
   },
   {
-    label: 'Phone number',
+    label: copy.value.phoneLabel,
     value: '980-2333483',
     icon: call,
   },
-]
+])
 
 const { address, email: generalEmail, phone , map} = useGeneralSettings()
 
@@ -118,15 +123,20 @@ const mapSrc = computed(() => {
 const contactDetails = computed(() => {
   const items = []
   if (address.value) {
-    items.push({ label: 'Location', value: address.value, icon: location })
+    items.push({ label: copy.value.locationLabel, value: address.value, icon: location })
   }
   if (generalEmail.value) {
-    items.push({ label: 'Email Address', value: generalEmail.value, icon: email })
+    items.push({ label: copy.value.emailLabel, value: generalEmail.value, icon: email })
   }
   if (phone.value) {
-    items.push({ label: 'Phone number', value: phone.value, icon: call })
+    items.push({ label: copy.value.phoneLabel, value: phone.value, icon: call })
   }
 
-  return items.length ? items : defaultContactDetails
+  return items.length ? items : defaultContactDetails.value
 })
+
+// Share/SEO tags in the reading language: the title and description come from
+// content/<lang>/seo.ts, so a link shared off the Nepali site previews in
+// Nepali and off the English site in English.
+usePageSeo("contact");
 </script>

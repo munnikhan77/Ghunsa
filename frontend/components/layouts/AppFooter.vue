@@ -1,7 +1,8 @@
 <template>
   <footer class="relative w-full flex flex-col overflow-hidden mt-auto">
     <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0 bg-[url('~/assets/img/Footer/Footer.png')]"
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+      :style="backgroundStyle"
     />
 
    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,30,47,0.85)_0%,rgba(0,30,47,0.75)_20%,rgba(13,47,66,0.35)_50%,rgba(13,47,66,0)_100%)] z-10" />
@@ -15,37 +16,33 @@
         <div class="flex flex-col gap-5 sm:gap-6 w-full lg:max-w-[50%] xl:max-w-[45%]">
           <div class="flex items-center gap-3">
             <img
-              :src="siteLogo || fallbackLogo"
-              alt="Ghunsa Foundation Logo"
+              :src="logo"
+              :alt="logoAlt"
               class="h-9 sm:h-11 w-auto object-contain flex-shrink-0"
             />
 
             <div class="flex flex-col leading-tight">
               <span class="S1-M text-primary">
-                घुन्सा फाउण्डेशन
+                {{ orgNameNepali }}
               </span>
 
               <span class="P2-SB text-secondary">
-                {{ siteName || "Ghunsa Foundation" }}
+                {{ orgName }}
               </span>
             </div>
           </div>
 
-          <div v-if="footerTitle" class="text-white D2 mt-1">
-            {{ footerTitle }}
-          </div>
-          <div v-else class="text-white D2 mt-1">
-            Your Support
-            <span class="text-secondary-400">Changes</span>
-            <br />
-            Everything.
+          <div class="text-white D2 mt-1">
+            <template v-for="(segment, index) in titleSegments" :key="index">
+              <span :class="segment.highlight ? 'text-secondary-400' : ''">{{
+                segment.text
+              }}</span>
+              <br v-if="segment.break" />
+            </template>
           </div>
 
           <p class="text-neutral-50 P1 max-w-[540px]">
-            {{
-              footerDescription ||
-              "In the heart of the Ghunsa region, every contribution ripples through generations. Your kindness provides the tools for education, the stability of infrastructure, and the hope of a brighter tomorrow for mountain communities."
-            }}
+            {{ description }}
           </p>
         </div>
 
@@ -139,18 +136,34 @@
     <!-- Bottom Strip -->
     <div class="relative z-20 w-full bg-[#2C91C7] py-4 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 flex flex-col sm:flex-row items-center justify-between text-[#FAFAFA] text-sm">
       <div class="mb-2 sm:mb-0 P3-M">
-        © 2026 One Window Pvt. Ltd. All Rights Reserved.
+        {{ copyright }}
       </div>
       <div class="flex items-center gap-2 P3-M">
-        <span>Designed & Developed By</span>
-        <div>
-          <NuxtLink to="https://sociair.com/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/Footer/onWindow.png" alt="One Window"  class="w-[32px] h-[32px]"/>
-          </NuxtLink>
-        </div>
-          <NuxtLink to="https://sociair.com/" target="_blank" rel="noopener noreferrer">
-            <span class="P3-M hover:underline decoration-white  cursor-pointer">One Window Pvt. Ltd.</span>
-          </NuxtLink>
+        <span v-if="developer.label">{{ developer.label }}</span>
+
+        <NuxtLink
+          v-if="developer.logo"
+          :to="developer.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            :src="developer.logo"
+            :alt="developer.logoAlt"
+            class="w-[32px] h-[32px] object-contain"
+          />
+        </NuxtLink>
+
+        <NuxtLink
+          v-if="developer.name"
+          :to="developer.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="P3-M hover:underline decoration-white cursor-pointer">
+            {{ developer.name }}
+          </span>
+        </NuxtLink>
       </div>
     </div>
   </footer>
@@ -158,7 +171,27 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useFooterSettings } from '~/composables/useFooterSettings'
 
+// Everything below - background, logo, organisation name, headline, body copy,
+// nav links, socials, copyright and the developer credit - comes from the
+// `general` settings group, with the localized copy in content/{en,ne}/common
+// as the fallback. No footer content is hardcoded in this component.
+const {
+  orgNameNepali,
+  orgName,
+  logo,
+  logoAlt,
+  backgroundStyle,
+  titleSegments,
+  description,
+  navLinks,
+  socialLinks,
+  copyright,
+  developer
+} = useFooterSettings()
+
+// Parked donation widget (commented out in the template above).
 const presetAmounts = [500, 1000, 2000, 5000, 10000, 15000]
 const selectedAmount = ref<number | null>(500)
 const customAmount = ref('')
@@ -168,20 +201,4 @@ const selectAmount = (amount: number) => {
   selectedAmount.value = amount
   customAmount.value = ''
 }
-
-const navLinks = [
-  { label: 'About Us', to: '/about' },
-  { label: 'Events', to: '/events' },
-  { label: 'Blogs', to: '/blogs' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Contact Us', to: '/contact' }
-]
-
-import { useSocialLinks } from '~/composables/useSocialLinks'
-import { useGeneralSettings } from '~/composables/useGeneralSettings'
-import fallbackLogo from '~/assets/img/Footer/Footer1.png'
-
-const { socialLinks } = useSocialLinks('white')
-const { siteName, siteLogo, footerTitle, footerDescription } = useGeneralSettings()
-
 </script>

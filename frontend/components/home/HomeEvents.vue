@@ -2,7 +2,7 @@
   <section class="web-container py-12 lg:py-20 select-none">
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14">
-      <h2 class="D2 text-neutral-800 tracking-tight mb-3">Our Events</h2>
+      <h2 class="D2 text-neutral-800 tracking-tight mb-3">{{ copy.heading }}</h2>
       <!-- <p class="P1 text-neutral-500 max-w-2xl mx-auto leading-relaxed">
         Through workshops and community programs, we support learning, growth,
         and opportunity for young minds.
@@ -10,6 +10,7 @@
     </div>
 
     <div
+      v-if="events.length"
       :class="[
         'grid gap-6',
         events.length === 1
@@ -40,7 +41,7 @@
         <div
           class="absolute top-4 right-4 bg-white/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-[#454F5D]"
         >
-          {{ event.date }}
+          {{ localizedDate(event.date) }}
         </div>
 
         <!-- Faded Bottom Gradient + Content (matches EventCard) -->
@@ -58,11 +59,13 @@
           <span
             class="w-[85%] py-2.5 px-4 rounded-full border border-[#4FC3F7]/40 bg-transparent group-hover:bg-[#2FA4D9] group-hover:border-[#2FA4D9] text-sm font-semibold text-[#4FC3F7] group-hover:text-white transition-all duration-300 inline-block text-center"
           >
-            {{ event.buttonText }}
+            {{ copy.cardButton }}
           </span>
         </div>
       </NuxtLink>
     </div>
+
+    <div v-else class="text-center py-12 text-gray-500">{{ copy.empty }}</div>
 
     <!-- Bottom View All Button -->
     <div class="flex justify-center mt-12">
@@ -70,7 +73,7 @@
         to="/events"
         class="flex items-center gap-2 px-7 py-3 border border-[#2FA4D9] hover:bg-[#2FA4D9] text-[#2FA4D9] hover:text-white font-bold rounded-full transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md group"
       >
-        <span>View all Events</span>
+        <span>{{ copy.viewAll }}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="h-4 w-4 transform group-hover:translate-x-1 transition-transform duration-300"
@@ -92,56 +95,35 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import event1 from "@/assets/img/events/event1.png";
-import event2 from "@/assets/img/events/event5.png";
-import event3 from "@/assets/img/events/image8.png";
 import { useEventsStore, type EventItem as EventApiItem } from "~/stores/events";
+import { useHomeContentStore } from "~/stores/homeContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+const homeContentStore = useHomeContentStore();
+const { localized, localizedDate } = useLocalized();
+
+const copy = computed(() => homeContentStore.content.events);
 
 interface EventItem {
   slug: string;
   title: string;
   date: string;
-  buttonText: string;
   image: string | null;
 }
 
-const fallbackEvents: EventItem[] = [
-  {
-    slug: "swasthya-shivir-sampanna",
-    title: "स्वास्थ्य शिविर सम्पन्न",
-    date: "२०८२",
-    image: event1,
-    buttonText: "थप जान्नुहोस्",
-  },
-  {
-    slug: "career-counselling-sampanna",
-    image: event2,
-    title: "Career Counselling सम्पन्न",
-    date: "२०८२",
-    buttonText: "थप जान्नुहोस्",
-  },
-  {
-    slug: "see-2082-batch-bhetghat",
-    title: "SEE 2082 ब्याचसँगको भेटघाट",
-    image: event3,
-    date: "२०८२",
-    buttonText: "थप जान्नुहोस्",
-  },
-];
 
 const eventsStore = useEventsStore();
 
-const events = computed<EventItem[]>(() => {
-  if (!eventsStore.events.length) return fallbackEvents;
-
-  return eventsStore.events.map((item: EventApiItem) => ({
+// Events come from the API; the section used to fall back to three hardcoded
+// Nepali-only cards, which rendered Nepali text inside the English site.
+const events = computed<EventItem[]>(() =>
+  eventsStore.events.map((item: EventApiItem) => ({
     slug: item.slug,
-    title: item.title,
+    title: localized(item, "title"),
     date: item.date,
     image: item.image,
-    buttonText: "थप जान्नुहोस्",
-  }));
-});
+  }))
+);
 
 onMounted(async () => {
   try {

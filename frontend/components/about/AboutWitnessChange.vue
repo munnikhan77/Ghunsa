@@ -55,7 +55,7 @@
           </ScriptYouTubePlayer>
 
           <div v-else class="text-gray-500 text-center py-10">
-            No video available
+            {{ copy.noVideo }}
           </div>
         </div>
 
@@ -63,8 +63,10 @@
         <div class="playlist-shell">
           <!-- Panel Header -->
           <div class="playlist-header">
-            <h3 class="playlist-title">Playlists</h3>
-            <span class="playlist-badge">{{ data.videos?.length || 0 }} videos</span>
+            <h3 class="playlist-title">{{ copy.playlists }}</h3>
+            <span class="playlist-badge">
+              {{ digits(data.videos?.length || 0) }} {{ copy.videosLabel }}
+            </span>
           </div>
 
           <!-- Playlist Items -->
@@ -90,7 +92,9 @@
                 <!-- Info -->
                 <div class="playlist-info">
                   <p class="playlist-video-title">{{ video.title }}</p>
-                  <span v-if="activeIndex === index" class="playing-now-label">Playing now ▶</span>
+                  <span v-if="activeIndex === index" class="playing-now-label">{{
+                    copy.playingNow
+                  }}</span>
                   <span class="video-duration">{{ video.duration  }}</span>
                 </div>
               </div>
@@ -105,6 +109,14 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import { useAboutContentStore } from "~/stores/aboutContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+const aboutContentStore = useAboutContentStore();
+const copy = computed(() => aboutContentStore.content.witness);
+
+// Counts render in Devanagari digits while Nepali is selected.
+const { digits } = useLocalized();
 
 export interface VideoItem {
   id: string;

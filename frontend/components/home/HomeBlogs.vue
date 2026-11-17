@@ -12,10 +12,10 @@
     <!-- Header -->
     <div class="text-center mb-10 lg:mb-14 relative">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-natural-900 tracking-tight mb-3">
-        Our Latest Blogs
+        {{ copy.heading }}
       </h2>
       <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-        Sharing stories, ideas, and experiences that inspire learning and growth.
+        {{ copy.intro }}
       </p>
     </div>
 
@@ -63,7 +63,7 @@
 
           <!-- Button -->
           <div class="flex items-center gap-1.5 text-[#2FA4D9] font-bold text-sm">
-            <span>View Post</span>
+            <span>{{ copy.viewPost }}</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -72,7 +72,7 @@
       </NuxtLink>
     </div>
 
-    <div v-else class="text-center py-12 text-gray-500">No blogs published yet.</div>
+    <div v-else class="text-center py-12 text-gray-500">{{ copy.empty }}</div>
 
     <!-- Bottom Button -->
     <div class="flex justify-center mt-12 relative">
@@ -80,7 +80,7 @@
         to="/blogs" 
         class="flex items-center gap-2 px-7 py-3 border border-[#2FA4D9] hover:bg-[#2FA4D9] text-[#2FA4D9] hover:text-white font-bold rounded-full transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md group"
       >
-        <span>View all Blogs</span>
+        <span>{{ copy.viewAll }}</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
@@ -93,6 +93,13 @@
 import { computed } from "vue";
 import placeholderImage from "assets/img/blogs/placeholder.png";
 import { useBlogsStore, type Blog as BlogApiItem } from "~/stores/blogs";
+import { useHomeContentStore } from "~/stores/homeContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+const homeContentStore = useHomeContentStore();
+const { localized, localizedDate } = useLocalized();
+
+const copy = computed(() => homeContentStore.content.blogs);
 
 interface BlogItem {
   slug: string;
@@ -115,10 +122,11 @@ const blogs = computed<BlogItem[]>(() => {
 
   return items.map((item: BlogApiItem) => ({
     slug: item.slug,
-    title: item.title,
-    excerpt: item.short_description,
+    // Nepali columns fall back to English when an editor left them blank.
+    title: localized(item, "title"),
+    excerpt: localized(item, "short_description"),
     image: item.image || placeholderImage,
-    date: item.date,
+    date: item.date ? localizedDate(item.date) : item.date,
   }));
 });
 </script>

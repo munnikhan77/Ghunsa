@@ -1,12 +1,12 @@
 <template>
   <div class="bg-[#FAFAFA] pt-12  lg:pt-20 ">
     <div class="text-center">
-      <h1 class="D2 text-neutral-900 mb-3">Our Events</h1>
-      <p class="text-neutral-500 P1">Through workshops and community programs, we support learning, growth, and opportunity for young minds.</p>
+      <h1 class="D2 text-neutral-900 mb-3">{{ copy.heading }}</h1>
+      <p class="text-neutral-500 P1">{{ copy.intro }}</p>
     </div>
 
     <div class="web-container mx-auto">
-      <div v-if="loading" class="text-center py-16 text-neutral-500">Loading events...</div>
+      <div v-if="loading" class="text-center py-16 text-neutral-500">{{ copy.loading }}</div>
 
       <template v-else>
         <div
@@ -30,14 +30,14 @@
           >
             <EventCard
               :imageSrc="event.image || placeholderImage"
-              :title="event.title"
-              :date="event.date"
-              buttonLabel="थप जान्नुहोस्"
+              :title="localized(event, 'title')"
+              :date="localizedDate(event.date)"
+              :buttonLabel="copy.cardButton"
             />
           </NuxtLink>
         </div>
 
-        <div v-else class="text-center py-16 text-neutral-500">No events published yet.</div>
+        <div v-else class="text-center py-16 text-neutral-500">{{ copy.empty }}</div>
 
         <div v-if="pagination.last_page > 1" class="flex justify-center mt-12 sm:mt-16 ">
           <UiPagination
@@ -52,12 +52,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import UiPagination from "~/components/common/UiPagination.vue";
 import EventCard from "~/components/events/EventCard.vue";
 import { useEventsStore } from "~/stores/events";
 import placeholderImage from "~/assets/img/events/event1.png";
+import { useEventsContentStore } from "~/stores/eventsContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+import { usePageSeo } from "~/composables/useLocalizedSeo";
+const eventsContentStore = useEventsContentStore();
+const { localized, localizedDate } = useLocalized();
+
+const copy = computed(() => eventsContentStore.content);
 
 const eventsStore = useEventsStore();
 const { events, pagination, loading } = storeToRefs(eventsStore);
@@ -76,4 +84,9 @@ watch(currentPage, async (page) => {
     }
   }
 });
+
+// Share/SEO tags in the reading language: the title and description come from
+// content/<lang>/seo.ts, so a link shared off the Nepali site previews in
+// Nepali and off the English site in English.
+usePageSeo("events");
 </script>

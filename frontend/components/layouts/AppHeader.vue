@@ -3,19 +3,19 @@
     <div class="bg-primary-50 w-full py-3 sm:py-4">
       <div class="max-w-[2560px] mx-auto px-4 sm:px-6 lg:px-[120px] flex items-center justify-between">
         <!-- Logo -->
-        <NuxtLink to="/">
-          <div class="flex-shrink-0 flex items-center gap-3">
+        <NuxtLink to="/" class="min-w-0 shrink">
+          <div class="flex min-w-0 items-center gap-2 sm:gap-3">
             <img
               :src="siteLogo || fallbackLogo"
-              alt="Ghunsa Foundation Logo"
-              class="h-10 sm:h-12 w-auto object-contain"
+              :alt="content.logoAlt"
+              class="h-9 w-auto max-w-[96px] flex-shrink-0 object-contain sm:h-12 sm:max-w-[200px]"
             />
-            <div class="flex flex-col leading-tight">
-              <span class="S1-M text-primary">
-                घुन्सा फाउण्डेशन
+            <div class="hidden min-w-0 flex-col leading-tight min-[360px]:flex">
+              <span class="S1-M text-primary truncate">
+                {{ content.orgNameNepali }}
               </span>
-              <span class="P1-SB text-secondary">
-                {{ siteName || "Ghunsa Foundation" }}
+              <span class="P1-SB text-secondary truncate">
+                {{ siteName || content.orgName }}
               </span>
             </div>
           </div>
@@ -44,7 +44,7 @@
           />
         </div> -->
 
-        <div class="flex items-center gap-4 sm:gap-6 flex-shrink-0">
+        <div class="flex flex-shrink-0 items-center gap-2 sm:gap-6">
           <!--  -->
           <!-- <div
             class="hidden sm:flex items-center gap-1.5 text-gray-500 cursor-pointer P2-SB"
@@ -72,11 +72,13 @@
               Donate
             </button>
           </NuxtLink> -->
+          <LanguageSwitcher />
+
           <NuxtLink to="/contact">
             <button
-              class="bg-primary-500 hover:bg-[#258ab8] text-white px-6 sm:px-8 py-2.5 rounded-full P2-SB transition-all"
+              class="whitespace-nowrap rounded-full bg-primary-500 px-3 py-2 text-sm text-white transition-all hover:bg-[#258ab8] sm:px-8 sm:py-2.5 sm:text-base P2-SB"
             >
-              Contact us
+              {{ content.contactButton }}
             </button>
           </NuxtLink>
 
@@ -135,7 +137,7 @@
       <div class="mb-5">
         <input
           type="text"
-          placeholder="Search here"
+          :placeholder="content.searchPlaceholder"
           class="P2 w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-4 pr-4"
         />
       </div>
@@ -158,28 +160,26 @@
       </nav>
 
       <div class="flex items-center justify-between px-2 pt-4 border-t">
-        <div class="P2-SB text-gray-500 flex items-center gap-2">
-          <span>English</span>
-        </div>
+        <LanguageSwitcher />
       </div>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute } from "#imports";
+import LanguageSwitcher from "~/components/layouts/LanguageSwitcher.vue";
+import { useHeaderStore } from "~/stores/header";
 
 const route = useRoute();
 const showMobileMenu = ref(false);
 
-const navLinks = [
-  { label: "Home", to: "/" },
-  { label: "Events", to: "/events" },
-  { label: "Blogs", to: "/blogs" },
-  { label: "Projects", to: "/projects" },
-  // { label: "Contact Us", to: "/contact" },
-];
+// Nav labels and the rest of the header copy come from the localized content
+// store, so switching language re-renders them without a refetch.
+const headerStore = useHeaderStore();
+const content = computed(() => headerStore.content);
+const navLinks = computed(() => content.value.navLinks);
 
 import { useSocialLinks } from '~/composables/useSocialLinks'
 import { useGeneralSettings } from '~/composables/useGeneralSettings'

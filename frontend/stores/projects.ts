@@ -2,10 +2,15 @@ import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-interface Project {
+export interface Project {
   title: string;
+  // Nepali siblings are nullable: a record may be published in English only,
+  // and useLocalized() falls back to the English column when they are blank.
+  title_ne: string | null;
   short_description: string;
+  short_description_ne: string | null;
   description?: string;
+  description_ne?: string | null;
   slug: string;
   date: string;
   image: string | null;

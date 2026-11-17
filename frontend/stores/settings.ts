@@ -7,8 +7,14 @@ export interface SettingItem {
   label: string;
   type: string;
   value: string | null;
+  /** Nepali text for this setting; null when the editor filled English only. */
+  value_ne: string | null;
   image: string | null;
-  extra: Record<string, string> | null;
+  /**
+   * Repeater payload: an object keyed by platform for `social_links`, an
+   * ordered array of rows for `links` (footer navigation).
+   */
+  extra: Record<string, string> | Record<string, string>[] | null;
 }
 
 export const useSettingsStore = defineStore("settings", () => {

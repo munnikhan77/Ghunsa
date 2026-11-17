@@ -1,45 +1,45 @@
 <template>
   <div>
     <h2 class="text-2xl font-bold text-black tracking-wide mb-6 z-10 relative">
-      Get In <span class="text-primary">Touch</span>
+      {{ copy.formHeadingLead }} <span class="text-primary">{{ copy.formHeadingAccent }}</span>
     </h2>
 
     <form class="flex flex-col gap-4" @submit.prevent="submitForm">
       <div class="text-[16px] text-[#5C6A7C] bg-transparent">
-        <label for="name">Full Name</label>
+        <label for="name">{{ copy.nameLabel }}</label>
         <input
           v-model="form.name"
           type="text"
-          placeholder="Enter your full name"
+          :placeholder="copy.namePlaceholder"
           class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2 bg-transparent"
         />
       </div>
 
       <div class="text-[16px] text-[#5C6A7C]">
-        <label for="phone">Phone Number</label>
+        <label for="phone">{{ copy.phoneFieldLabel }}</label>
         <input
           v-model="form.phone"
           type="tel"
-          placeholder="Enter your phone number"
+          :placeholder="copy.phonePlaceholder"
           class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
       </div>
 
       <div class="text-[16px] text-[#5C6A7C]">
-        <label for="email">Email Address</label>
+        <label for="email">{{ copy.emailFieldLabel }}</label>
         <input
           v-model="form.email"
           type="email"
-          placeholder="Enter your email address"
+          :placeholder="copy.emailPlaceholder"
           class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
       </div>
 
       <div class="text-[16px] text-[#5C6A7C]">
-        <label for="message">How can we help?</label>
+        <label for="message">{{ copy.messageLabel }}</label>
         <textarea
           v-model="form.message"
-          placeholder="How can we help?"
+          :placeholder="copy.messagePlaceholder"
           class="w-full h-[129px] rounded-[20px] border border-[#DEEAFB] px-5 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
       </div>
@@ -47,7 +47,7 @@
       <UiButton
         type="submit"
         :loading="loading"
-        label="Submit"
+        :label="copy.submit"
         to=""
         class="bg-[#2374E1] text-white rounded-full w-full mx-auto items-center justify-center cursor-pointer"
       />
@@ -58,7 +58,11 @@
 <script lang="ts" setup>
 import { useFormStore } from "#imports";
 import { useCustomToast } from "@/composables/useCustomToast";
-import { ref } from "vue";
+import { computed, ref } from "vue";
+import { useContactContentStore } from "~/stores/contactContent";
+
+const contactContentStore = useContactContentStore();
+const copy = computed(() => contactContentStore.content);
 
 interface ContactForm {
   name: string;
@@ -110,7 +114,7 @@ const validateForm = (): boolean => {
 
 const submitForm = async (): Promise<void> => {
   if (!validateForm()) {
-    Toast.error("Please fill all the fields before submitting.", {
+    Toast.error(copy.value.errorRequiredAll, {
       position: "top-right",
       autoClose: 5000,
     });
@@ -121,7 +125,7 @@ const submitForm = async (): Promise<void> => {
   try {
     await formStore.submitContactForm(form.value);
 
-    Toast.success("Message sent successfully. We will reach out soon!", {
+    Toast.success(copy.value.success, {
       position: "top-right",
       autoClose: 5000,
     });
@@ -130,7 +134,7 @@ const submitForm = async (): Promise<void> => {
     form.value = { name: "", phone: "", email: "", message: "" };
   } catch (err) {
     console.error(err);
-    Toast.error("Failed to send message. Please try again.", {
+    Toast.error(copy.value.errorSend, {
       position: "top-right",
       autoClose: 5000,
     });

@@ -3,7 +3,7 @@
     <div class="relative z-10 mx-auto px-4">
       <div class="text-center mb-8">
         <p class="text-base sm:text-lg text-[#666666] max-w-2xl mx-auto leading-relaxed ">
-         Explore how our impact is distributed across Nepal. Hover over each province to view detailed figures and insights.
+         {{ copy.intro }}
         </p>
       </div>
 
@@ -99,38 +99,38 @@
               <g class="pointer-events-none font-sans font-extrabold select-none">
                 <!-- Sudurpaschim -->
                 <text x="133.7" y="179.8" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="133.7" dy="0">Sudurpaschim</tspan>
-                  <tspan x="133.7" dy="16">Province</tspan>
+                  <tspan x="133.7" dy="0">{{ provinceMapLabel('province07')[0] }}</tspan>
+                  <tspan x="133.7" dy="16">{{ provinceMapLabel('province07')[1] }}</tspan>
                 </text>
                 <!-- Karnali -->
                 <text x="346.8" y="207.8" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="346.8" dy="0">Karnali</tspan>
-                  <tspan x="346.8" dy="16">Province</tspan>
+                  <tspan x="346.8" dy="0">{{ provinceMapLabel('province06')[0] }}</tspan>
+                  <tspan x="346.8" dy="16">{{ provinceMapLabel('province06')[1] }}</tspan>
                 </text>
                 <!-- Lumbini -->
                 <text x="355.0" y="445.0" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="377.1" dy="0">Lumbini</tspan>
-                  <tspan x="377.1" dy="16">Province</tspan>
+                  <tspan x="377.1" dy="0">{{ provinceMapLabel('province05')[0] }}</tspan>
+                  <tspan x="377.1" dy="16">{{ provinceMapLabel('province05')[1] }}</tspan>
                 </text>
                 <!-- Gandaki -->
                 <text x="601.5" y="366.8" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="601.5" dy="0">Gandaki</tspan>
-                  <tspan x="601.5" dy="16">Province</tspan>
+                  <tspan x="601.5" dy="0">{{ provinceMapLabel('province04')[0] }}</tspan>
+                  <tspan x="601.5" dy="16">{{ provinceMapLabel('province04')[1] }}</tspan>
                 </text>
                 <!-- Bagmati -->
                 <text x="782.9" y="492.4" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="782.9" dy="0">Bagmati</tspan>
-                  <tspan x="782.9" dy="16">Province</tspan>
+                  <tspan x="782.9" dy="0">{{ provinceMapLabel('province03')[0] }}</tspan>
+                  <tspan x="782.9" dy="16">{{ provinceMapLabel('province03')[1] }}</tspan>
                 </text>
                 <!-- Madhesh -->
                 <text x="851.1" y="607.2" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="851.1" dy="0">Madhesh</tspan>
-                  <tspan x="851.1" dy="16">Province</tspan>
+                  <tspan x="851.1" dy="0">{{ provinceMapLabel('province02')[0] }}</tspan>
+                  <tspan x="851.1" dy="16">{{ provinceMapLabel('province02')[1] }}</tspan>
                 </text>
                 <!-- Koshi -->
                 <text x="1071.4" y="563.5" fill="white" font-size="14px" font-weight="900" text-anchor="middle" class="tracking-wider uppercase shadow-text opacity-95">
-                  <tspan x="1071.4" dy="0">Koshi</tspan>
-                  <tspan x="1071.4" dy="16">Province</tspan>
+                  <tspan x="1071.4" dy="0">{{ provinceMapLabel('province01')[0] }}</tspan>
+                  <tspan x="1071.4" dy="16">{{ provinceMapLabel('province01')[1] }}</tspan>
                 </text>
               </g>
             </svg>
@@ -149,11 +149,11 @@
                       :style="{ backgroundColor: provinceColors[activePanelProvince] }"
                     />
                     <p class="font-bold text-gray-800 text-[13px] leading-none">
-                      {{ provinceData[activePanelProvince].name }}
+                      {{ provinceName(activePanelProvince) }}
                     </p>
                   </div>
                   <span class="text-[10px] text-gray-400 font-semi-bold whitespace-nowrap ml-2">
-                    {{ provinceData[activePanelProvince].districts.length }} districts
+                    {{ copy.districtsCount(digits(provinceData[activePanelProvince].districts.length)) }}
                   </span>
                 </div>
 
@@ -161,8 +161,8 @@
                 <div>
                   <!-- Column headers -->
                   <div class="flex text-[10px] font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-100 pb-1">
-                    <span class="flex-grow">District</span>
-                    <span class="w-14 text-right">Students</span>
+                    <span class="flex-grow">{{ copy.districtColumn }}</span>
+                    <span class="w-14 text-right">{{ copy.studentsColumn }}</span>
                   </div>
 
                   <!-- District rows -->
@@ -172,16 +172,16 @@
                       :key="dist.name"
                       class="flex py-[5px] text-xs border-b border-gray-100 last:border-0"
                     >
-                      <span class="flex-grow text-gray-600">{{ dist.name }}</span>
-                      <span class="w-14 text-right font-semibold text-gray-800 tabular-nums">{{ formatNumber(dist.students) }}</span>
+                      <span class="flex-grow text-gray-600">{{ districtName(dist.name) }}</span>
+                      <span class="w-14 text-right font-semibold text-gray-800 tabular-nums">{{ digits(formatNumber(dist.students)) }}</span>
                     </div>
                   </div>
 
                   <!-- Total -->
                   <div class="flex border-t border-gray-200 pt-2 mt-1">
-                    <span class="flex-grow font-bold text-xs text-gray-800">Total</span>
+                    <span class="flex-grow font-bold text-xs text-gray-800">{{ copy.total }}</span>
                     <span class="w-14 text-right font-extrabold text-xs text-gray-900 tabular-nums">
-                      {{ formatNumber(provinceData[activePanelProvince].total) }}
+                      {{ digits(formatNumber(provinceData[activePanelProvince].total)) }}
                     </span>
                   </div>
                 </div>
@@ -199,6 +199,23 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { useHomeContentStore } from '~/stores/homeContent';
+import { useLocalized } from '~/composables/useLocalized';
+
+const homeContentStore = useHomeContentStore();
+const { digits } = useLocalized();
+
+const copy = computed(() => homeContentStore.content.map);
+
+/** Tooltip heading for a province, keyed by its stable `provinceNN` id. */
+const provinceName = (id: string) => copy.value.provinceNames[id] ?? provinceData[id].name;
+
+/** The two lines drawn on the SVG for a province. */
+const provinceMapLabel = (id: string) => copy.value.provinceMapLabels[id];
+
+// District rows are keyed by their English name, which doubles as the fallback
+// so a district missing from the dictionary still renders.
+const districtName = (name: string) => copy.value.districtNames[name] ?? name;
 
 const hoveredProvince = ref<string | null>(null);
 const selectedProvince = ref<string | null>(null);

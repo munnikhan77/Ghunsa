@@ -2,24 +2,24 @@
   <div class="bg-[#FAFAFA] pt-12 lg:pt-20">
     <!-- Header -->
     <div class="text-center">
-      <h1 class="D2  text-black mb-3">Our Latest Blogs</h1>
+      <h1 class="D2  text-black mb-3">{{ copy.heading }}</h1>
       <p class="P2 text-neutral-500">
-        Sharing stories, ideas, and experiences that inspire learning and growth.
+        {{ copy.intro }}
       </p>
     </div>
 
     <!-- Blog Grid -->
     <div class="web-container mx-auto">
-      <div v-if="loading" class="text-center py-16 text-neutral-500">Loading blogs...</div>
+      <div v-if="loading" class="text-center py-16 text-neutral-500">{{ copy.loading }}</div>
 
       <template v-else>
         <div v-if="activeCategory" class="mb-6 flex items-center gap-3">
-          <span class="text-sm text-neutral-500">Filtering by category:</span>
+          <span class="text-sm text-neutral-500">{{ copy.filteringBy }}</span>
           <span class="bg-[#EAF6FC] text-[#2FA4D9] text-[13px] font-medium px-4 py-1.5 rounded-full">
             {{ activeCategory }}
           </span>
           <NuxtLink to="/blogs" class="text-sm text-neutral-400 hover:text-neutral-600 underline">
-            Clear
+            {{ copy.clearFilter }}
           </NuxtLink>
         </div>
 
@@ -45,14 +45,14 @@
           >
             <BlogCard
               :imageSrc="blog.image || placeholderImage"
-              :title="blog.title"
-              :description="blog.short_description"
-              :date="blog.date"
+              :title="localized(blog, 'title')"
+              :description="localized(blog, 'short_description')"
+              :date="localizedDate(blog.date)"
             />
           </NuxtLink>
         </div>
 
-        <div v-else class="text-center py-16 text-neutral-500">No blogs published yet.</div>
+        <div v-else class="text-center py-16 text-neutral-500">{{ copy.empty }}</div>
 
         <!-- Pagination -->
         <div v-if="pagination.last_page > 1" class="flex justify-center mt-12 sm:mt-16">
@@ -75,6 +75,14 @@ import UiPagination from "~/components/common/UiPagination.vue";
 import BlogCard from "~/components/blogs/BlogCard.vue";
 import { useBlogsStore } from "~/stores/blogs";
 import placeholderImage from "assets/img/blogs/placeholder.png";
+import { useBlogsContentStore } from "~/stores/blogsContent";
+import { useLocalized } from "~/composables/useLocalized";
+
+import { usePageSeo } from "~/composables/useLocalizedSeo";
+const blogsContentStore = useBlogsContentStore();
+const { localized, localizedDate } = useLocalized();
+
+const copy = computed(() => blogsContentStore.content);
 
 const route = useRoute();
 const blogsStore = useBlogsStore();
@@ -100,4 +108,9 @@ watch(activeCategory, async (category) => {
   currentPage.value = 1;
   await blogsStore.getBlogs(currentPage.value, itemsPerPage, category ?? undefined);
 });
+
+// Share/SEO tags in the reading language: the title and description come from
+// content/<lang>/seo.ts, so a link shared off the Nepali site previews in
+// Nepali and off the English site in English.
+usePageSeo("blogs");
 </script>

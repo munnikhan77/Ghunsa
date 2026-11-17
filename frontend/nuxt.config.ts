@@ -41,65 +41,14 @@ export default defineNuxtConfig({
         },
       ],
 
+      // Language-dependent tags (title, description, og:*, twitter:*, canonical
+      // and hreflang) are rendered per request by composables/useLocalizedSeo.ts,
+      // which app.vue calls for every route. Only the tags that never change
+      // with the reading language belong here.
       meta: [
         {
-          hid: "description",
-          name: "description",
-          content:
-            "The Ghunsa Foundation is a Nepal-based non-profit organization dedicated to improving healthcare and education in remote communities, especially in the Taplejung district of Nepal.",
-        },
-
-        {
-          hid: "og:title",
-          property: "og:title",
-          content:
-            "The Ghunsa Foundation - Healthcare & Education for Remote Communities",
-        },
-
-        {
-          hid: "og:description",
-          property: "og:description",
-          content:
-            "Supporting healthcare, education, and community development in remote areas of Nepal through health posts, awareness camps, and educational initiatives.",
-        },
-
-        {
-          hid: "og:image",
-          property: "og:image",
-          content: "https://ghunsa.org/thumbnail.png",
-          // content: "http://127.0.0.1:3000/thumbnail.png",
-        },
-
-        {
-          hid: "og:url",
-          property: "og:url",
-          content: "https://ghunsa.org/",
-        },
-
-        {
-          hid: "twitter:card",
-          name: "twitter:card",
-          content: "summary_large_image",
-        },
-
-        {
-          hid: "twitter:title",
-          name: "twitter:title",
-          content:
-            "The Ghunsa Foundation - Healthcare & Education for Remote Communities",
-        },
-
-        {
-          hid: "twitter:description",
-          name: "twitter:description",
-          content:
-            "Improving healthcare access and educational opportunities for remote communities in Nepal.",
-        },
-
-        {
-          hid: "twitter:image",
-          name: "twitter:image",
-          content: "https://ghunsa.org/thumbnail.png",
+          name: "viewport",
+          content: "width=device-width, initial-scale=1",
         },
       ],
 
@@ -136,6 +85,11 @@ export default defineNuxtConfig({
         process.env.NUXT_PUBLIC_API_BASE_URL ||
           "https://ghunsa.sociair.xyz/api",
       GA_MEASUREMENT_ID: process.env.NUXT_PUBLIC_GA_MEASUREMENT_ID || "",
+
+      // Absolute base for canonical, hreflang and share URLs. Left blank, the
+      // incoming request's own origin is used — set it in production so links
+      // shared from a staging host still point at the public domain.
+      SITE_URL: process.env.NUXT_PUBLIC_SITE_URL || "",
 
       // script: [
       //   {

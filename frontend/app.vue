@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { useGeneralSettings } from "~/composables/useGeneralSettings";
+import { useLocalizedSeo } from "~/composables/useLocalizedSeo";
 
 const { favicon } = useGeneralSettings();
+
+// Site-wide, language-correct defaults: `<html lang>`, the share card tags and
+// the hreflang pair. Pages override the title, description and image through
+// their own useLocalizedSeo/usePageSeo call, so every route — including ones
+// that set nothing of their own — still renders in the reading language.
+useLocalizedSeo();
 
 useHead({
   link: [

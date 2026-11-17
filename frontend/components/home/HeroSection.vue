@@ -6,7 +6,7 @@
     <div class="absolute inset-0 w-full h-full">
       <img
         :src="heroBefore"
-        alt="Before"
+        :alt="copy.beforeAlt"
         class="w-full h-full object-cover  grayscale brightness-[0.7] select-none pointer-events-none"
       />
     </div>
@@ -17,16 +17,16 @@
     >
       <img
         :src="heroAfter"
-        alt="After"
+        :alt="copy.afterAlt"
         class="absolute inset-0 w-full h-full object-cover brightness-[0.85] select-none pointer-events-none"
       />
     </div>
 
     <div class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10">
-      <div class="max-w-5xl translate-y-12">
+      <div class="w-full max-w-5xl translate-y-12">
         <h1
-          class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-transparent select-none font-sans"
-          style="-webkit-text-stroke: 1.5px rgba(255,255,255,0.95); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"
+          class="text-[clamp(2rem,8.5vw,6rem)] font-extrabold tracking-tight leading-[1.1] text-transparent select-none font-sans break-words hyphens-auto"
+          style="-webkit-text-stroke: clamp(0.8px, 0.3vw, 1.5px) rgba(255,255,255,0.95); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"
         >
           {{ heroTitle }}
         </h1>
@@ -37,9 +37,9 @@
       class="absolute inset-0 flex items-center justify-center p-6 text-center pointer-events-none z-10"
       :style="{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }"
     >
-      <div class="max-w-5xl translate-y-12">
+      <div class="w-full max-w-5xl translate-y-12">
         <h1
-          class="text-[44px] sm:text-[70px] lg:text-[96px] font-extrabold tracking-tight leading-[1.1] text-white select-none font-sans"
+          class="text-[clamp(2rem,8.5vw,6rem)] font-extrabold tracking-tight leading-[1.1] text-white select-none font-sans break-words hyphens-auto"
           style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));"
         >
           {{ heroTitle }}
@@ -58,9 +58,9 @@
      <div class="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-40">
       <NuxtLink
         to="/about"
-        class="px-10 py-3.5 bg-primary-500 hover:bg-[#258ab8] text-white text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
+        class="whitespace-nowrap px-6 sm:px-10 py-3 sm:py-3.5 bg-primary-500 hover:bg-[#258ab8] text-white text-sm sm:text-base font-bold rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_4px_20px_rgba(47,164,217,0.4)] flex items-center justify-center tracking-wide"
       >
-       Know more
+       {{ copy.knowMore }}
       </NuxtLink>
     </div>
 
@@ -93,12 +93,23 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 import defaultHeroBefore from "assets/img/home/HeroBeforee.png";
 import defaultHeroAfter from "assets/img/home/HeroAfterr.png";
 import { useSettingsStore, type SettingItem } from "~/stores/settings";
+import { useHomeContentStore } from "~/stores/homeContent";
+import { useLocalized } from "~/composables/useLocalized";
 
 const settingsStore = useSettingsStore();
+const homeContentStore = useHomeContentStore();
+const { localized } = useLocalized();
 
+const copy = computed(() => homeContentStore.content.hero);
+
+// The hero title is editable in admin (settings → home → Hero Title) and
+// carries a `value_ne` sibling; the bundled copy is the last-resort fallback
+// when the setting itself has not been filled in.
 const heroTitle = computed(() => {
-  const setting = settingsStore.groups.home?.find((item: SettingItem) => item.key === "hero_title");
-  return setting?.value || "Education For All, Everywhere.";
+  const setting = settingsStore.groups.home?.find(
+    (item: SettingItem) => item.key === "hero_title"
+  );
+  return localized(setting, "value") || copy.value.title;
 });
 
 const heroBefore = computed(() => {

@@ -21,7 +21,7 @@
           <div class="flex justify-center items-center w-[500px] h-[320px]">
             <img
               src="/assets/svgs/ufo.svg"
-              alt="404 illustration"
+              :alt="copy.illustrationAlt"
               class="w-full h-full scale-120"
             />
           </div>
@@ -29,10 +29,10 @@
           <!-- Text (title + description) -->
           <div class="flex flex-col gap-2 justify-center items-center text-center">
             <h1 class="text-[#154687] font-bold text-2xl md:text-3xl">
-              404 - Page Not Found
+              {{ copy.title }}
             </h1>
             <p class="text-[#73849B] text-base md:text-lg">
-              Oops! The page you are looking for doesn’t exist or has been moved.
+              {{ copy.body }}
             </p>
           </div>
   
@@ -41,7 +41,7 @@
             href="/"
             class="bg-[#2374E1] text-[#F0F8FE] px-6 py-3 rounded-full font-medium text-base md:text-lg hover:shadow-md transition transform"
           >
-            Go back to Homepage
+            {{ copy.backHome }}
           </a>
         </div>
       </div>
@@ -49,6 +49,21 @@
   </template>
   
   <script setup>
+  import { computed } from 'vue';
   import AppHeader from './components/layouts/AppHeader.vue';
+  import { useCommonContentStore } from '~/stores/commonContent';
+  import { useLocalizedSeo } from '~/composables/useLocalizedSeo';
+
+  const commonContentStore = useCommonContentStore();
+  const copy = computed(() => commonContentStore.content.errorPage);
+
+  // error.vue replaces app.vue, so the site-wide SEO call does not run here.
+  // noindex keeps error pages out of search results.
+  useLocalizedSeo(() => ({
+    title: copy.value.title,
+    description: copy.value.body,
+    appendSiteName: true,
+    noindex: true,
+  }));
   </script>
   
