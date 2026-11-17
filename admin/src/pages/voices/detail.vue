@@ -7,7 +7,7 @@
         delete_button: detail.delete_button ?? false,
         back_button: true,
       }"
-      backRoute="SuccessStoriesList"
+      backRoute="VoicesList"
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
@@ -58,9 +58,9 @@ const route = useRoute()
 const router = useRouter()
 const isloading = ref(false)
 
-const routePath = 'admin/successStories'
-const apiUrlPath = 'admin/success-stories'
-const storeName = 'successStory'
+const routePath = 'admin/voices'
+const apiUrlPath = 'admin/voices'
+const storeName = 'voice'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
@@ -91,7 +91,7 @@ const getDetail = () => {
 const remove = () => {
   $q.dialog({
     title: 'Confirm',
-    message: `<p class="S1 tw-text-neutral-700">Are you sure you want to delete <span class="S1-M tw-text-primary"> ${detail.value?.title ?? detail.value?.name ?? 'success story'}</span>?</p>`,
+    message: `<p class="S1 tw-text-neutral-700">Are you sure you want to delete <span class="S1-M tw-text-primary"> ${detail.value?.title ?? detail.value?.name ?? 'voice'}</span>?</p>`,
     html: true,
     cancel: true,
     persistent: true,

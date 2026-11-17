@@ -14,16 +14,24 @@
       <template v-for="item in settings">
         <div v-if="item.type === 'text'" :key="`${item.key}-text`">
           <UiFormLabel :label="item.label" />
-          <InputField class="tw-mt-2" v-model="item.value" :data="{ placeholder: item.label }" />
+          <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-3 tw-mt-2">
+            <InputField v-model="item.value" :data="{ placeholder: `${item.label} (English)` }" />
+            <InputField v-model="item.value_ne" :data="{ placeholder: `${item.label} (नेपाली)` }" />
+          </div>
         </div>
 
         <div v-else-if="item.type === 'textarea'" :key="`${item.key}-textarea`">
           <UiFormLabel :label="item.label" />
-          <InputField
-            class="tw-mt-2"
-            v-model="item.value"
-            :data="{ placeholder: item.label, type: 'textarea' }"
-          />
+          <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-3 tw-mt-2">
+            <InputField
+              v-model="item.value"
+              :data="{ placeholder: `${item.label} (English)`, type: 'textarea' }"
+            />
+            <InputField
+              v-model="item.value_ne"
+              :data="{ placeholder: `${item.label} (नेपाली)`, type: 'textarea' }"
+            />
+          </div>
         </div>
 
         <div
@@ -64,6 +72,72 @@
               background-color="#FDF4F4"
               class="tw-absolute tw-top-1 tw-right-1"
               @click="item.image = null"
+            />
+          </div>
+        </div>
+
+        <div v-else-if="item.type === 'links'" :key="`${item.key}-links`">
+          <UiFormLabel :label="item.label" />
+
+          <div class="tw-flex tw-flex-col tw-gap-3 tw-mt-2">
+            <div
+              v-for="(row, index) in item.linkRows"
+              :key="index"
+              class="tw-flex tw-flex-col md:tw-flex-row md:tw-items-center tw-gap-2"
+            >
+              <InputField
+                class="tw-flex-1"
+                v-model="row.label"
+                :data="{ placeholder: 'Label (English)' }"
+              />
+              <InputField
+                class="tw-flex-1"
+                v-model="row.label_ne"
+                :data="{ placeholder: 'Label (नेपाली)' }"
+              />
+              <InputField
+                class="tw-flex-1"
+                v-model="row.to"
+                :data="{ placeholder: 'Path or URL, e.g. /about' }"
+              />
+              <div class="tw-flex tw-items-center tw-gap-1 tw-flex-shrink-0">
+                <UiIconButton
+                  :huge-icon="ArrowUp01Icon"
+                  :dense="true"
+                  :button-size="36"
+                  :icon-size="18"
+                  icon-variant="stroke"
+                  :disable="index === 0"
+                  @click="moveLinkRow(item, index, -1)"
+                />
+                <UiIconButton
+                  :huge-icon="ArrowDown01Icon"
+                  :dense="true"
+                  :button-size="36"
+                  :icon-size="18"
+                  icon-variant="stroke"
+                  :disable="index === (item.linkRows?.length ?? 0) - 1"
+                  @click="moveLinkRow(item, index, 1)"
+                />
+                <UiIconButton
+                  :huge-icon="Delete02Icon"
+                  :dense="true"
+                  :button-size="36"
+                  :icon-size="18"
+                  icon-variant="stroke"
+                  icon-color="#D92D20"
+                  border-color="#F9E0DE"
+                  background-color="#FDF4F4"
+                  @click="removeLinkRow(item, index)"
+                />
+              </div>
+            </div>
+
+            <UiButton
+              label="+ Add Link"
+              variant="secondary"
+              class="tw-self-start"
+              @click="addLinkRow(item)"
             />
           </div>
         </div>
@@ -124,7 +198,11 @@
 import { ref, onMounted } from 'vue'
 import { Notify } from 'quasar'
 import { api } from 'boot/axios'
-import { Delete02Icon } from '@hugeicons-pro/core-stroke-standard'
+import {
+  Delete02Icon,
+  ArrowUp01Icon,
+  ArrowDown01Icon,
+} from '@hugeicons-pro/core-stroke-standard'
 
 import InputField from 'sociair-quasar-crud/src/templates/InputField.vue'
 import UiFormLabel from 'sociair-quasar-crud/src/templates/UiFormLabel.vue'
@@ -137,15 +215,23 @@ interface SocialRow {
   value: string
 }
 
+interface LinkRow {
+  label: string
+  label_ne: string
+  to: string
+}
+
 interface SettingItem {
   key: string
   label: string
   type: string
   value: string | null
+  value_ne: string | null
   extra: Record<string, string> | unknown[] | null
   image: string | null
   upload?: unknown
   rows?: SocialRow[]
+  linkRows?: LinkRow[]
 }
 
 const props = defineProps<{
@@ -179,6 +265,27 @@ const removeSocialRow = (item: SettingItem, index: number) => {
   item.rows?.splice(index, 1)
 }
 
+const addLinkRow = (item: SettingItem) => {
+  if (!item.linkRows) item.linkRows = []
+  item.linkRows.push({ label: '', label_ne: '', to: '' })
+}
+
+const removeLinkRow = (item: SettingItem, index: number) => {
+  item.linkRows?.splice(index, 1)
+}
+
+// Footer links render in stored order, so editors need to reorder them here.
+const moveLinkRow = (item: SettingItem, index: number, direction: -1 | 1) => {
+  const rows = item.linkRows
+  if (!rows) return
+
+  const target = index + direction
+  if (target < 0 || target >= rows.length) return
+
+  const [row] = rows.splice(index, 1)
+  if (row) rows.splice(target, 0, row)
+}
+
 const settings = ref<SettingItem[]>([])
 const loading = ref(false)
 const saving = ref(false)
@@ -190,7 +297,23 @@ const fetchSettings = async () => {
     const items: SettingItem[] = response.data.data || []
 
     settings.value = items.map((item) => {
-      const extra = Array.isArray(item.extra) ? {} : (item.extra ?? {})
+      // `links` keeps an ordered array in `extra`; everything else keeps an
+      // object, and an empty JSON array arrives for both when never saved.
+      const rawExtra = item.extra ?? {}
+      const linkRows =
+        item.type === 'links'
+          ? (Array.isArray(rawExtra) ? rawExtra : Object.values(rawExtra)).map((row) => {
+              const link = (row ?? {}) as Partial<LinkRow>
+              return {
+                label: String(link.label ?? ''),
+                label_ne: String(link.label_ne ?? ''),
+                to: String(link.to ?? ''),
+              }
+            })
+          : undefined
+
+      const extra = Array.isArray(rawExtra) ? {} : rawExtra
+
       return {
         ...item,
         extra,
@@ -199,6 +322,7 @@ const fetchSettings = async () => {
           item.type === 'social_links'
             ? Object.entries(extra).map(([key, value]) => ({ key, value: String(value ?? '') }))
             : undefined,
+        linkRows,
       }
     })
   } catch (err) {
@@ -208,6 +332,26 @@ const fetchSettings = async () => {
   }
 }
 
+const extraPayload = (item: SettingItem) => {
+  if (item.type === 'social_links') {
+    return Object.fromEntries(
+      (item.rows ?? []).filter((row) => row.key).map((row) => [row.key, row.value]),
+    )
+  }
+
+  if (item.type === 'links') {
+    return (item.linkRows ?? [])
+      .filter((row) => row.label.trim() || row.to.trim())
+      .map((row) => ({
+        label: row.label.trim(),
+        label_ne: row.label_ne.trim(),
+        to: row.to.trim(),
+      }))
+  }
+
+  return item.extra
+}
+
 const save = async () => {
   saving.value = true
   try {
@@ -215,12 +359,8 @@ const save = async () => {
       settings: settings.value.map((item) => ({
         key: item.key,
         value: item.value,
-        extra:
-          item.type === 'social_links'
-            ? Object.fromEntries(
-                (item.rows ?? []).filter((row) => row.key).map((row) => [row.key, row.value]),
-              )
-            : item.extra,
+        value_ne: item.value_ne,
+        extra: extraPayload(item),
         upload: item.upload,
       })),
     })

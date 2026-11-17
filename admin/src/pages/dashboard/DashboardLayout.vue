@@ -21,10 +21,10 @@ const menuList = computed<MenuItemType[]>(() => [
         show: true,
       },
       {
-        title: 'Success Stories',
+        title: 'Voices',
         hugeIcon: Award01Icon,
-        routeName: 'DashboardSuccessStories',
-        path: '/success-stories',
+        routeName: 'DashboardVoices',
+        path: '/voices',
         show: true,
       },
       {

@@ -37,6 +37,7 @@ import {
   TabletPenIcon,
   Book02Icon,
   MoneyBag02Icon,
+  Image01Icon,
 } from '@hugeicons-pro/core-stroke-standard'
 
 const ICON_MAP = {
@@ -78,6 +79,7 @@ const ICON_MAP = {
   TabletPenIcon,
   Book02Icon,
   MoneyBag02Icon,
+  Image01Icon,
 } as const
 
 export type IconName = keyof typeof ICON_MAP

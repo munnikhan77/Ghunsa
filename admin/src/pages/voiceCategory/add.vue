@@ -132,10 +132,10 @@ import {
 
 const router = useRouter()
 
-const routePath = 'admin/successStories'
-const apiUrlPath = 'admin/success-stories'
-const title = 'Success Stories'
-const storeName = 'successStories'
+const routePath = 'admin/voices/categories'
+const apiUrlPath = 'admin/voice-categories'
+const title = 'Voice Categories'
+const storeName = 'voiceCategory'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()

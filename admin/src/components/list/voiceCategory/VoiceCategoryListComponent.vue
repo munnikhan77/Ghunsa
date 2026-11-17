@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="('Success Story')"
+      :title="('Voice Category')"
       :customSlots="['description']"
       :showTableFilter="false"
     >
@@ -19,9 +19,9 @@
 <script lang="ts" setup>
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
 
-const routePath = 'admin/successStories'
-const apiUrlPath = 'admin/success-stories'
-const storeName = 'successStory'
+const routePath = 'admin/voices/categories'
+const apiUrlPath = 'admin/voice-categories'
+const storeName = 'voicecategory'
 
 defineProps({
   filters: {

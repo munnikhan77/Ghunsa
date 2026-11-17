@@ -29,10 +29,10 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 const route = useRoute()
 const router = useRouter()
 
-const routePath = 'admin/successStories'
-const apiUrlPath = 'admin/success-stories'
-const title = 'Success Story'
-const storeName = 'successStory'
+const routePath = 'admin/voices'
+const apiUrlPath = 'admin/voices'
+const title = 'Voice'
+const storeName = 'voice'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()

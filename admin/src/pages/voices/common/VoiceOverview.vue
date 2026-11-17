@@ -2,6 +2,11 @@
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
     <UiLabelValueCard
       class="tw-col-span-4"
+      label="Categories"
+      :value="detail?.category_titles || '-'"
+    />
+    <UiLabelValueCard
+      class="tw-col-span-4"
       label="Card Type"
       :value="detail?.card_type ?? '-'"
     />
@@ -55,8 +60,8 @@ import ActivityTimeline from 'src/components/common/ActivityTimeline.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 import { computed, ref } from 'vue'
 
-const storeName = 'successStory'
-const apiUrlPath = 'admin/success-stories'
+const storeName = 'voice'
+const apiUrlPath = 'admin/voices'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const store = dynamicStore()
