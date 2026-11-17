@@ -2,15 +2,15 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Founder;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\SuccessStory;
 use YajTech\Crud\Helper\ResourceHelper;
 
-class SuccessStoryListResource extends JsonResource
+class FounderListResource extends JsonResource
 {
     public function toArray($request)
     {
-        $model = new SuccessStory();
+        $model = new Founder();
 
         return ResourceHelper::makeResource($model, $this);
     }

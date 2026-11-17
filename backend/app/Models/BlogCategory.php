@@ -46,6 +46,13 @@ class  BlogCategory extends Model
                 'sortable' => true,
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => true,
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'align' => 'left',
@@ -66,7 +73,7 @@ class  BlogCategory extends Model
     public static function getFields(): array
     {
        return [
-[
+            [
                 'name' => 'title',
                 'label' => 'Title',
                 'type' => 'text',
@@ -78,6 +85,17 @@ class  BlogCategory extends Model
                 ],
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'type' => 'text',
+                'wrapper' => [
+                    'class' => 'col-6',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'type' => 'textarea',
@@ -86,6 +104,17 @@ class  BlogCategory extends Model
                 ],
                 'rules' => [
                     'required' => true,
+                ],
+            ],
+            [
+                'name' => 'short_description_ne',
+                'label' => 'Short Description (Nepali)',
+                'type' => 'textarea',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'nullable',
                 ],
             ],
             [
@@ -131,7 +160,7 @@ class  BlogCategory extends Model
     public static function getFilters(): array
     {
        return [
-[
+    [
         'name' => '',
         'column' => '',
         'type' => 'text',
@@ -146,7 +175,7 @@ class  BlogCategory extends Model
 ;
     }
 
-    protected $fillable = [ 'extra' , 'title', 'short_description', 'status' ];
+    protected $fillable = [ 'extra' , 'title', 'title_ne', 'short_description', 'short_description_ne', 'status' ];
 
     protected $casts = [
         'extra' => 'array'

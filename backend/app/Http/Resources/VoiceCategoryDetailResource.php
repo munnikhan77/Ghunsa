@@ -2,9 +2,10 @@
 
 namespace App\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class SuccessStoryDetailResource extends JsonResource
+class VoiceCategoryDetailResource extends JsonResource
 {
     public function toArray($request)
     {
@@ -12,7 +13,8 @@ class SuccessStoryDetailResource extends JsonResource
             ...parent::toArray($request),
             'edit_button' => true,
             'delete_button' => true,
-            'upload' => new MediaResource($this->firstMedia('upload_successstory')),
+            'created_at' => Carbon::parse($this->created_at)->toFormattedDayDateString(),
+            'updated_at' => Carbon::parse($this->updated_at)->toFormattedDayDateString(),
         ];
     }
 }

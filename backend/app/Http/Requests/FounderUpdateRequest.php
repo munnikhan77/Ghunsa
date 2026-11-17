@@ -2,11 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Founder;
 use Illuminate\Foundation\Http\FormRequest;
 use YajTech\Crud\Helper\RequestValidationHelper;
-use App\Models\SuccessStory;
 
-class SuccessStoryUpdateRequest extends FormRequest
+class FounderUpdateRequest extends FormRequest
 {
     public function authorize()
     {
@@ -15,8 +15,8 @@ class SuccessStoryUpdateRequest extends FormRequest
 
     public function rules()
     {
-         $model = new SuccessStory();
+        $model = new Founder();
 
-         return RequestValidationHelper::makeRules($model, 'update');
+        return RequestValidationHelper::makeRules($model, 'update');
     }
 }

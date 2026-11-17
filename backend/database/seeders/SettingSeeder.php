@@ -59,6 +59,8 @@ class SettingSeeder extends Seeder
                 'group_name' => 'general',
                 'label' => 'Site Name',
                 'type' => 'text',
+                'value' => 'Ghunsa Foundation',
+                'value_ne' => 'घुन्सा फाउण्डेशन',
             ]
         );
 
@@ -82,13 +84,17 @@ class SettingSeeder extends Seeder
             ]
         );
 
+        // The footer renders *word* as a highlighted word and \n as a line
+        // break, so the headline keeps its styling while staying editable.
         Setting::firstOrCreate(
             ['key' => 'footer_title'],
             [
                 'parent_id' => $general->id,
                 'group_name' => 'general',
-                'label' => 'Footer Title',
-                'type' => 'text',
+                'label' => 'Footer Title (*word* is highlighted, \n breaks the line)',
+                'type' => 'textarea',
+                'value' => "Your Support *Changes*\nEverything.",
+                'value_ne' => "तपाईंको सहयोगले सबै कुरा *परिवर्तन*\nगर्छ।",
             ]
         );
 
@@ -99,6 +105,92 @@ class SettingSeeder extends Seeder
                 'group_name' => 'general',
                 'label' => 'Footer Description',
                 'type' => 'textarea',
+                'value' => 'In the heart of the Ghunsa region, every contribution ripples through generations. Your kindness provides the tools for education, the stability of infrastructure, and the hope of a brighter tomorrow for mountain communities.',
+                'value_ne' => 'घुन्सा क्षेत्रको हृदयमा, प्रत्येक सहयोग पुस्तौंसम्म फैलिन्छ। तपाईंको उदारताले शिक्षाका साधन, पूर्वाधारको स्थिरता र हिमाली समुदायका लागि उज्यालो भोलिको आशा प्रदान गर्छ।',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_bg_image'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Background Image',
+                'type' => 'image',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_nav_links'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Navigation Links',
+                'type' => 'links',
+                'extra' => [
+                    ['label' => 'About Us', 'label_ne' => 'हाम्रोबारे', 'to' => '/about'],
+                    ['label' => 'Events', 'label_ne' => 'कार्यक्रमहरू', 'to' => '/events'],
+                    ['label' => 'Blogs', 'label_ne' => 'ब्लगहरू', 'to' => '/blogs'],
+                    ['label' => 'Projects', 'label_ne' => 'परियोजनाहरू', 'to' => '/projects'],
+                    ['label' => 'Contact Us', 'label_ne' => 'सम्पर्क गर्नुहोस्', 'to' => '/contact'],
+                ],
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_copyright'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Copyright Text ({year} is replaced by the current year)',
+                'type' => 'text',
+                'value' => '© {year} One Window Pvt. Ltd. All Rights Reserved.',
+                'value_ne' => '© {year} वन विन्डो प्रा. लि. सर्वाधिकार सुरक्षित।',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_developer_label'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Developer Label',
+                'type' => 'text',
+                'value' => 'Designed & Developed By',
+                'value_ne' => 'डिजाइन र विकास',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_developer_name'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Developer Name',
+                'type' => 'text',
+                'value' => 'One Window Pvt. Ltd.',
+                'value_ne' => 'वन विन्डो प्रा. लि.',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_developer_url'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Developer URL',
+                'type' => 'text',
+                'value' => 'https://sociair.com/',
+            ]
+        );
+
+        Setting::firstOrCreate(
+            ['key' => 'footer_developer_logo'],
+            [
+                'parent_id' => $general->id,
+                'group_name' => 'general',
+                'label' => 'Footer Developer Logo',
+                'type' => 'image',
             ]
         );
 

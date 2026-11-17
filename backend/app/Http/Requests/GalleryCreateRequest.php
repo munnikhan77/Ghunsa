@@ -4,9 +4,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use YajTech\Crud\Helper\RequestValidationHelper;
-use App\Models\SuccessStory;
+use App\Models\Gallery;
 
-class SuccessStoryCreateRequest extends FormRequest
+class GalleryCreateRequest extends FormRequest
 {
     public function authorize()
     {
@@ -15,7 +15,7 @@ class SuccessStoryCreateRequest extends FormRequest
 
     public function rules()
     {
-         $model = new SuccessStory();
+         $model = new Gallery();
 
          return RequestValidationHelper::makeRules($model, 'create');
     }

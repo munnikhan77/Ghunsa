@@ -16,6 +16,7 @@ class WebsiteBlogCategoryResource extends JsonResource
     {
         return [
             'title' => $this->title,
+            'title_ne' => $this->title_ne,
             'slug' => $this->slug,
         ];
     }

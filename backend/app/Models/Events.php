@@ -46,6 +46,13 @@ class  Events extends Model
                 'sortable' => true,
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => true,
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'align' => 'left',
@@ -84,6 +91,17 @@ class  Events extends Model
                 ],
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'type' => 'text',
+                'wrapper' => [
+                    'class' => 'col-6',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'type' => 'textarea',
@@ -95,6 +113,17 @@ class  Events extends Model
                 ],
             ],
             [
+                'name' => 'short_description_ne',
+                'label' => 'Short Description (Nepali)',
+                'type' => 'textarea',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
+            [
                 'name' => 'description',
                 'label' => 'Description',
                 'type' => 'tiptap_editor',
@@ -103,6 +132,17 @@ class  Events extends Model
                 ],
                 'rules' => [
                     'required' => true,
+                ],
+            ],
+            [
+                'name' => 'description_ne',
+                'label' => 'Description (Nepali)',
+                'type' => 'tiptap_editor',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'nullable',
                 ],
             ],
             [
@@ -190,7 +230,7 @@ class  Events extends Model
         ];
     }
 
-    protected $fillable = ['extra', 'title', 'short_description', 'description', 'status', 'seo_title', 'seo_description', 'seo_keywords'];
+    protected $fillable = ['extra', 'title', 'title_ne', 'short_description', 'short_description_ne', 'description', 'description_ne', 'status', 'seo_title', 'seo_description', 'seo_keywords'];
 
     protected $casts = [
         'extra' => 'array',

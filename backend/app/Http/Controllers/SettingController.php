@@ -107,13 +107,24 @@ class SettingController extends CrudController
                 continue;
             }
 
-            if ($setting->type === 'social_links') {
+            // Repeater-style settings (social links, footer nav links) keep
+            // their rows in `extra` instead of a scalar value.
+            if (in_array($setting->type, ['social_links', 'links'], true)) {
                 $setting->extra = $item['extra'] ?? [];
                 $setting->save();
                 continue;
             }
 
-            $setting->value = $item['value'] ?? null;
+            // Only touch a column the request actually carries: a form that
+            // edits English alone must not blank out the Nepali copy.
+            if (array_key_exists('value', $item)) {
+                $setting->value = $item['value'];
+            }
+
+            if (array_key_exists('value_ne', $item)) {
+                $setting->value_ne = $item['value_ne'];
+            }
+
             $setting->save();
         }
 

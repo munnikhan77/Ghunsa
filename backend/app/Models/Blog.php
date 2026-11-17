@@ -52,6 +52,13 @@ class  Blog extends Model
                 'sortable' => true,
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => true,
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'align' => 'left',
@@ -99,6 +106,17 @@ class  Blog extends Model
                 ],
             ],
             [
+                'name' => 'title_ne',
+                'label' => 'Title (Nepali)',
+                'type' => 'text',
+                'wrapper' => [
+                    'class' => 'col-6',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
+            [
                 'name' => 'short_description',
                 'label' => 'Short Description',
                 'type' => 'textarea',
@@ -110,6 +128,17 @@ class  Blog extends Model
                 ],
             ],
             [
+                'name' => 'short_description_ne',
+                'label' => 'Short Description (Nepali)',
+                'type' => 'textarea',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'nullable',
+                ],
+            ],
+            [
                 'name' => 'description',
                 'label' => 'Description',
                 'type' => 'tiptap_editor',
@@ -118,6 +147,17 @@ class  Blog extends Model
                 ],
                 'rules' => [
                     'required' => true,
+                ],
+            ],
+            [
+                'name' => 'description_ne',
+                'label' => 'Description (Nepali)',
+                'type' => 'tiptap_editor',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'nullable',
                 ],
             ],
             [
@@ -245,7 +285,7 @@ class  Blog extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    protected $fillable = ['extra', 'title', 'slug', 'short_description', 'description', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status', 'published_at'];
+    protected $fillable = ['extra', 'title', 'title_ne', 'slug', 'short_description', 'short_description_ne', 'description', 'description_ne', 'seo_title', 'seo_description', 'seo_keywords', 'created_by', 'updated_by', 'status', 'published_at'];
 
     protected $casts = [
         'extra' => 'array',

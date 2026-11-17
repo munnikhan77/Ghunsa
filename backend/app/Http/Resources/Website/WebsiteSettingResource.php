@@ -18,6 +18,7 @@ class WebsiteSettingResource extends WebsiteResource
             'label' => $this->label,
             'type' => $this->type,
             'value' => $this->value,
+            'value_ne' => $this->value_ne,
             'extra' => $this->extra,
             'image' => $this->media_path,
         ];

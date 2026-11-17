@@ -98,6 +98,8 @@ class Setting extends Model
                     ['label' => 'Textarea', 'value' => 'textarea'],
                     ['label' => 'Image', 'value' => 'image'],
                     ['label' => 'Boolean', 'value' => 'boolean'],
+                    ['label' => 'Links (repeater)', 'value' => 'links'],
+                    ['label' => 'Social Links', 'value' => 'social_links'],
                 ],
                 'wrapper' => ['class' => 'col-6'],
                 'rules' => ['required' => true],
@@ -118,6 +120,15 @@ class Setting extends Model
                 'type' => 'textarea',
                 'wrapper' => ['class' => 'col-12'],
                 'rules' => ['nullable'],
+            ],
+            [
+                'name' => 'value_ne',
+                'label' => 'Value (Nepali)',
+                'type' => 'textarea',
+                'wrapper' => ['class' => 'col-12'],
+                'rules' => [
+                    'nullable',
+                ],
             ],
             [
                 'name' => 'upload',
@@ -177,7 +188,7 @@ class Setting extends Model
         'parent_id',
         'group_name',
         'key',
-        'value',
+        'value', 'value_ne',
         'label',
         'type',
         'options',

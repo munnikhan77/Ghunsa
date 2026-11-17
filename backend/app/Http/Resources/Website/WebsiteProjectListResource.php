@@ -15,7 +15,9 @@ class WebsiteProjectListResource extends WebsiteResource
     {
         return [
             'title' => $this->title,
+            'title_ne' => $this->title_ne,
             'short_description' => $this->short_description,
+            'short_description_ne' => $this->short_description_ne,
             'slug' => $this->slug,
             'date' => $this->created_at->format('M d, Y'),
             'image' => $this->imageUrl('upload_project'),
