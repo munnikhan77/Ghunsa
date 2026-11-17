@@ -1,10 +1,10 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-6">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Company Name" :value="detail.company_name" />
-      <UiLabelValueCard class="tw-col-span-4" label="Company Address" :value="detail.company_address" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Company Name" :value="detail.company_name" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Company Address" :value="detail.company_address" />
 
-      <UiLabelValueCard class="tw-col-span-4" label="Content" :value="detail.content" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Content" :value="detail.content" />
       <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1">
         <p class="tw-text-gray-500">Company Logo</p>
         <UiImage :src="detail?.upload?.path" class="tw-w-[62px] tw-rounded-sm tw-cursor-pointer" :ratio="1 / 1"

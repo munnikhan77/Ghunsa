@@ -1,5 +1,5 @@
 <template>
-  <div class="tw-flex tw-flex-col tw-mx-auto tw-gap-6 tw-mt-10 tw-w-[850px]">
+  <div class="tw-flex tw-flex-col tw-mx-auto tw-gap-6 tw-mt-10 tw-w-full tw-max-w-[850px]">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <div class="tw-flex tw-items-center tw-gap-[6px]">
         <UiTitle label=" What brings you to" />
@@ -9,7 +9,7 @@
 
       <UiDescription data="Your answer will help us to give you the best start." />
     </div>
-    <div class="tw-grid tw-grid-cols-3 tw-gap-3">
+    <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-3 tw-gap-3">
     </div>
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiTitle label=" How did you hear about us?" />

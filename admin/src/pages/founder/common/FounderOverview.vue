@@ -1,24 +1,24 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
-    <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail?.name ?? '-'" />
-    <UiLabelValueCard class="tw-col-span-4" label="Name (Nepali)" :value="detail?.name_ne ?? '-'" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name" :value="detail?.name ?? '-'" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name (Nepali)" :value="detail?.name_ne ?? '-'" />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Designation"
       :value="detail?.designation ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Designation (Nepali)"
       :value="detail?.designation_ne ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Section Title"
       :value="detail?.section_title ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Section Title (Nepali)"
       :value="detail?.section_title_ne ?? '-'"
     />
@@ -33,7 +33,7 @@
       <p class="tw-whitespace-pre-line">{{ detail?.quote_ne || '-' }}</p>
     </div>
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Link</p>
       <a
         v-if="detail?.link"
@@ -47,15 +47,15 @@
       <span v-else>-</span>
     </div>
 
-    <UiLabelValueCard class="tw-col-span-4" label="Order" :value="detail?.sort_order ?? '-'" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Order" :value="detail?.sort_order ?? '-'" />
 
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Status"
       :value="detail?.status ? 'Active' : 'Inactive'"
     />
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Photo</p>
       <img
         v-if="detail?.upload?.path"

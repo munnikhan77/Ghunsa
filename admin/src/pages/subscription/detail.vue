@@ -20,7 +20,7 @@
             <UserLabel :user="detail?.created_by || detail?.createdBy" />
           </div>
         </div>
-        <UiLabelValueCard class="tw-col-span-4" label="Created At"
+        <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Created At"
           :value="detail?.created_at_parsed || detail?.created_at || '-'" />
         <AddTagCard add-btn :model-type="detail?.module_name" />
       </template>
@@ -30,12 +30,12 @@
           <q-tab-panels animated v-model="tab">
             <q-tab-panel name="overview">
               <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-                <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail.name" />
-                <UiLabelValueCard class="tw-col-span-4" label="Price" :value="'Rs. ' + detail.price" />
-                <UiLabelValueCard class="tw-col-span-4" label="Status" :value="detail.status ? 'Active' : 'Inactive'" />
-                <UiLabelValueCard class="tw-col-span-4" label="Is Free" :value="detail.is_free ? 'Yes' : 'No'" />
-                <UiLabelValueCard class="tw-col-span-4" label="Is Public" :value="detail.is_public ? 'Yes' : 'No'" />
-                <UiLabelValueCard class="tw-col-span-4" label="Created At" :value="detail.created_at" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name" :value="detail.name" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Price" :value="'Rs. ' + detail.price" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Status" :value="detail.status ? 'Active' : 'Inactive'" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Is Free" :value="detail.is_free ? 'Yes' : 'No'" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Is Public" :value="detail.is_public ? 'Yes' : 'No'" />
+                <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Created At" :value="detail.created_at" />
                 <UiLabelValueCard class="tw-col-span-12" label="Description" :value="detail.description" />
               </div>
             </q-tab-panel>

@@ -1,11 +1,11 @@
 <template>
-  <div class="tw-flex tw-flex-col tw-gap-6 tw-mt-[75px] tw-mx-auto tw-w-[1380px]">
+  <div class="tw-flex tw-flex-col tw-gap-6 tw-mt-[75px] tw-mx-auto tw-w-full tw-max-w-[1380px]">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiTitle label="Your one window for bussiness solution" />
       <UiDescription data="Your answer will help us to give you the best start." />
     </div>
 
-    <div class="tw-grid tw-grid-cols-4 tw-gap-3">
+    <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-3">
       <UnifiedBusinessPortalCard
         v-for="(data, index) in businessCard"
         :key="index"

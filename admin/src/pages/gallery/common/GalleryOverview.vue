@@ -1,22 +1,22 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Album Title (Nepali)"
       :value="detail?.title_ne ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Date"
       :value="detail?.event_date_parsed ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Photos"
       :value="String(detail?.photo_count ?? 0)"
     />
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Cover Image</p>
       <UiImage
         v-if="detail?.upload?.path"
@@ -43,17 +43,17 @@
     </div>
 
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Title"
       :value="detail.seo_title ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Description"
       :value="detail.seo_description ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Keywords"
       :value="detail?.seo_keywords?.map((attr: any) => attr).join(', ') ?? '-'"
     />

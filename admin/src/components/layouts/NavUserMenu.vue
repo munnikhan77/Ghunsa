@@ -2,7 +2,7 @@
   <UiAvatar :name="user?.name" :image="user?.photo" :tooltip="false">
     <q-menu
       :offset="[0, 10]"
-      class="tw-w-[300px] tw-rounded-md card-shadow tw-border tw-border-primary-100"
+      class="tw-w-full tw-max-w-[300px] tw-rounded-md card-shadow tw-border tw-border-primary-100"
     >
       <UiIconButton
         tooltip="Clear Cache"

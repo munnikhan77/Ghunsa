@@ -1,5 +1,5 @@
 <template>
-  <div class="tw-flex tw-flex-col tw-gap-6 tw-mx-auto tw-mt-[130px] tw-w-[603px]">
+  <div class="tw-flex tw-flex-col tw-gap-6 tw-mx-auto tw-mt-[130px] tw-w-full tw-max-w-[603px]">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiTitle label=" Tell us about your Organization" />
       <UiDescription data="Your answer will help us to give you the best start." />

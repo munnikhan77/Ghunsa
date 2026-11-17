@@ -1,7 +1,7 @@
 <template>
   <div class="tw-min-h-screen tw-w-full tw-flex tw-bg-background">
-    <div class="tw-flex tw-flex-col tw-items-center tw-my-[60px] tw-w-[65%]">
-      <div class="tw-flex tw-flex-col tw-w-[490px]">
+    <div class="tw-flex tw-flex-col tw-items-center tw-my-[60px] tw-w-full tw-px-4 sm:tw-w-[80%] lg:tw-w-[65%]">
+      <div class="tw-flex tw-flex-col tw-w-full tw-max-w-[490px]">
         <div class="tw-flex tw-flex-col tw-items-center">
           <NavLogo class="tw-mb-4" />
 
@@ -55,7 +55,7 @@
         </q-form>
       </div>
 
-      <div class="tw-grid tw-grid-cols-5 tw-gap-[22.35px] tw-mt-[81.38px]">
+      <div class="tw-grid tw-grid-cols-2 sm:tw-grid-cols-3 lg:tw-grid-cols-5 tw-gap-[22.35px] tw-mt-[81.38px]">
         <!-- <ModuleCard v-for="module in modules" :key="module.id" v-bind="module" /> -->
       </div>
 

@@ -1,10 +1,10 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
-    <UiLabelValueCard class="tw-col-span-3 tw-gap-2 tw-px-4" label="Name" :value="name" />
-    <UiLabelValueCard class="tw-col-span-3 tw-gap-2 tw-px-4" label="Username" :value="username" />
-    <UiLabelValueCard class="tw-col-span-3 tw-gap-2 tw-px-4" label="Email" :value="email" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-3 tw-gap-2 tw-px-4" label="Name" :value="name" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-3 tw-gap-2 tw-px-4" label="Username" :value="username" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-3 tw-gap-2 tw-px-4" label="Email" :value="email" />
     <UiLabelValueCard
-      class="tw-col-span-3 tw-gap-2 tw-px-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-3 tw-gap-2 tw-px-4"
       label="Mobile Number"
       :value="mobile_no"
     />

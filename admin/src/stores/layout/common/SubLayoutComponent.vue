@@ -4,12 +4,13 @@
       show-if-above
       v-model="leftDrawerOpen"
       :mini-width="68"
-      :mini="minMode"
+      :mini="effectiveMini"
+      :breakpoint="1023"
       side="left"
       :width="200"
       class="tw-border-r tw-border-blue-50"
     >
-      <div class="tw-absolute tw-right-[-5px] tw-top-[11px] tw-z-10">
+      <div v-if="!isMobile" class="tw-absolute tw-right-[-5px] tw-top-[11px] tw-z-10">
         <UiIconButton
           :dense="true"
           :button-size="26"
@@ -35,7 +36,7 @@
                 :title="menuItem.title ?? ''"
                 :route-name="menuItem.routeName ?? ''"
                 :tooltip="menuItem.title ?? ''"
-                :isMini="minMode"
+                :isMini="effectiveMini"
                 is-child
                 :iconSize="17"
               />
@@ -49,7 +50,7 @@
                   <h6 class="S1-M tw-text-gray-500">{{ menuItem.title }}</h6>
                 </div>
 
-                <div v-if="!minMode" class="tw-relative">
+                <div v-if="!effectiveMini" class="tw-relative">
                   <MenuItem
                     v-for="(child, index) in menuItem?.children?.filter((c) => c.show)"
                     :key="child.routeName ?? ''"
@@ -59,7 +60,7 @@
                     :route-name="child.routeName ?? ''"
                     :tooltip="child.title ?? ''"
                     :huge-icon="child.hugeIcon ?? ''"
-                    :is-mini="minMode"
+                    :is-mini="effectiveMini"
                     is-child
                     :iconSize="17"
                     v-rightclick="handleRightClick"
@@ -79,7 +80,7 @@
                     :route-name="child.routeName ?? ''"
                     :tooltip="child.title ?? ''"
                     :huge-icon="child.hugeIcon ?? ''"
-                    :is-mini="minMode"
+                    :is-mini="effectiveMini"
                     is-child
                     :iconSize="17"
                     v-rightclick="handleRightClick"
@@ -93,6 +94,24 @@
     </q-drawer>
 
     <q-page-container>
+      <div
+        v-if="isMobile"
+        class="tw-flex tw-items-center tw-gap-3 tw-px-4 tw-py-2 tw-border-b tw-border-blue-50 tw-bg-white"
+      >
+        <UiIconButton
+          :dense="true"
+          :button-size="32"
+          :huge-icon="Menu01Icon"
+          :icon-size="18"
+          icon-color="#2374E1"
+          border-color="#DEEAFB"
+          background-color="#F0F8FE"
+          tooltip="Open section menu"
+          @click="leftDrawerOpen = true"
+        />
+        <span v-if="title" class="P3-M tw-text-primary-700">{{ title }}</span>
+      </div>
+
       <router-view />
     </q-page-container>
   </q-layout>
@@ -101,7 +120,8 @@
 <script lang="ts" setup>
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons-pro/core-stroke-standard'
+import { useQuasar } from 'quasar'
+import { ArrowLeft01Icon, ArrowRight01Icon, Menu01Icon } from '@hugeicons-pro/core-stroke-standard'
 import MenuItem from 'src/components/layouts/MenuItem.vue'
 import UiIconButton from 'sociair-quasar-crud/src/templates/UiIconButton.vue'
 
@@ -123,8 +143,15 @@ export interface Menu {
 }
 
 const route = useRoute()
+const $q = useQuasar()
 const minMode = ref(true)
 const leftDrawerOpen = ref(false)
+
+// Below 1024px this drawer is an overlay opened from the bar above the page.
+const isMobile = computed(() => $q.screen.lt.md)
+
+// Mini mode would hide the labels inside an overlay that has room for them.
+const effectiveMini = computed(() => (isMobile.value ? false : minMode.value))
 const STORAGE_KEY = 'sub_layout_min_mode'
 const drawerScrollArea = ref()
 const activeMenuItem = ref()

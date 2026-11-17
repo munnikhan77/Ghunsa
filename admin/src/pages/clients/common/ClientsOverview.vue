@@ -1,7 +1,7 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-6">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail.name" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name" :value="detail.name" />
       <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1">
         <p class="tw-text-gray-500">Image</p>
         <UiImage

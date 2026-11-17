@@ -7,7 +7,7 @@
           {{ data?.label }}
         </div>
       </div>
-      <div class="P3 tw-text-gray-500 tw-w-[392px] tw-flex tw-self-center tw-text-center tw-mt-3">
+      <div class="P3 tw-text-gray-500 tw-w-full tw-max-w-[392px] tw-flex tw-self-center tw-text-center tw-mt-3">
         {{ data?.description }}
       </div>
     </div>

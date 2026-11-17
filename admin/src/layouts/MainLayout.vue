@@ -5,17 +5,18 @@
       style="max-height: 55px"
       class="bg-white tw-z-10000 tw-border-b tw-border-blue-50 !tw-bg-[#21263c]"
     >
-      <q-toolbar class="tw-flex tw-justify-between tw-px-4 tw-py-[5px]">
+      <q-toolbar class="tw-flex tw-justify-between tw-px-2 sm:tw-px-4 tw-py-[5px]">
         <NavBar />
       </q-toolbar>
     </q-header>
 
     <q-drawer
       v-model="sideBarState"
-      :mini="minMode"
+      :mini="effectiveMini"
       :mini-width="70"
       :width="260"
-      :breakpoint="300"
+      :breakpoint="1023"
+      bordered
       class="tw-border-r tw-border-blue-50"
     >
       <q-scroll-area ref="drawerScrollArea" class="fit" :thumb-style="thumbStyle">
@@ -29,14 +30,14 @@
             :title="m.title"
             :route-name="m.routeName"
             :route-path="m.routePath"
-            :isMini="minMode"
+            :isMini="effectiveMini"
             :iconSize="17"
           />
         </q-list>
       </q-scroll-area>
     </q-drawer>
 
-    <q-page-container style="min-height: 100vh" class="tw-bg-background tw-relative">
+    <q-page-container class="tw-bg-background tw-relative tw-min-h-screen">
       <router-view v-slot="{ Component, route }">
         <component :is="Component" :key="route.fullPath" />
       </router-view>
@@ -44,7 +45,8 @@
   </q-layout>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
+import { useQuasar } from 'quasar';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
 import MenuItem from 'src/components/layouts/MenuItem.vue';
@@ -55,6 +57,36 @@ import { checkIfHasPermissions } from 'src/utils/moduleUtils';
 
 const { sideBarState, minMode } = storeToRefs(useLayoutStore());
 const route = useRoute();
+const $q = useQuasar();
+
+// Below 1024px the drawer is an overlay sitting on top of the page, so it must
+// start closed and never eat horizontal space from the content.
+const isMobile = computed(() => $q.screen.lt.md);
+
+// When the drawer is an overlay there is room for full labels, so mini mode is
+// only honoured on desktop. Drawer and menu items must agree on this value or
+// the icons render in mini style inside a full-width drawer.
+const effectiveMini = computed(() => (isMobile.value ? false : minMode.value));
+
+// Keep the drawer closed by default on small screens, and restore it when the
+// viewport grows back to desktop width.
+watch(
+  isMobile,
+  (mobile) => {
+    sideBarState.value = !mobile;
+  },
+  { immediate: true },
+);
+
+// On mobile the overlay covers the page, so navigating should dismiss it.
+watch(
+  () => route.fullPath,
+  () => {
+    if (isMobile.value) {
+      sideBarState.value = false;
+    }
+  },
+);
 
 const thumbStyle = {
   right: '2px !important',

@@ -1,11 +1,11 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-4">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Username" :value="detail.username ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Mobile" :value="detail.mobile_no ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Username" :value="detail.username ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Mobile" :value="detail.mobile_no ?? '-'" />
 
-      <UiLabelValueCard class="tw-col-span-4" label="Role" :value="detail.role_parsed ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Role" :value="detail.role_parsed ?? '-'" />
     </div>
 
     <div>

@@ -1,8 +1,8 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-6">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Question" :value="detail.question" />
-      <UiLabelValueCard class="tw-col-span-4" label="Answer" :value="detail.answer" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Question" :value="detail.question" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Answer" :value="detail.answer" />
     </div>
     <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />
     <ActivityTimeline ref="activityTimelineRef" :model-type="detail?.module_name" />

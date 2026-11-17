@@ -1,9 +1,9 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-6">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail.name" />
-      <UiLabelValueCard class="tw-col-span-4" label="Subtitle" :value="detail.subtitle" />
-      <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name" :value="detail.name" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Subtitle" :value="detail.subtitle" />
+      <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
         <p class="tw-text-gray-500">Image</p>
         <div @click="showImageLightbox" v-if="detail?.upload?.path">
           <UiImage
@@ -15,7 +15,7 @@
         <div v-else>-</div>
       </div>
 
-      <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+      <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
         <p class="tw-text-gray-500">Company Logo</p>
         <div
           @click="showCompanyImageLightbox"
@@ -30,7 +30,7 @@
         <div v-else>-</div>
       </div>
 
-      <div class="tw-col-span-6">
+      <div class="tw-col-span-12 md:tw-col-span-6">
         <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1">
           <div class="tw-text-gray-500">Content</div>
           <div v-html="detail?.content"></div>

@@ -1,11 +1,11 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-6">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Key" :value="detail?.key ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Group" :value="detail?.group_name ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Type" :value="detail?.type ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Key" :value="detail?.key ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Group" :value="detail?.group_name ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Type" :value="detail?.type ?? '-'" />
 
-      <div v-if="detail?.type === 'image'" class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+      <div v-if="detail?.type === 'image'" class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
         <p class="tw-text-gray-500">Image</p>
         <UiImage
           v-if="detail?.media_path"
@@ -15,7 +15,7 @@
         />
         <div v-else>-</div>
       </div>
-      <UiLabelValueCard v-else class="tw-col-span-4" label="Value" :value="detail?.value ?? '-'" />
+      <UiLabelValueCard v-else class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Value" :value="detail?.value ?? '-'" />
     </div>
   </div>
 </template>

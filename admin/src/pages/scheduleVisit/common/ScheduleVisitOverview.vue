@@ -1,37 +1,37 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Full Name"
       :value="detail?.full_name ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Phone Number"
       :value="detail?.phone_number ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Position"
       :value="detail?.position ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="District"
       :value="detail?.district ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Municipality"
       :value="detail?.municipality ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Visit Date"
       :value="detail?.visit_date ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Status"
       :value="detail?.status ? 'Active' : 'Inactive'"
     />

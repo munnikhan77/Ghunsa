@@ -1,27 +1,27 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Categories"
       :value="detail?.category_titles || '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Card Type"
       :value="detail?.card_type ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Student Name"
       :value="detail?.student_name ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="School Name"
       :value="detail?.school_name ?? '-'"
     />
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Video URL</p>
       <a
         v-if="detail?.video_url"
@@ -36,12 +36,12 @@
     </div>
 
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Status"
       :value="detail?.status ? 'Active' : 'Inactive'"
     />
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Thumbnail</p>
       <img
         v-if="detail?.upload?.path"

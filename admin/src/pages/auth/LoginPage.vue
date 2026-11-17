@@ -1,7 +1,7 @@
 <template>
   <div class="tw-min-h-screen tw-w-full tw-flex tw-justify-center tw-items-center tw-bg-background">
-    <div class="tw-flex tw-flex-col tw-items-center tw-justify-between tw-my-[60px] tw-w-[65%]">
-      <div class="tw-flex tw-flex-col tw-gap-10 tw-w-[490px]">
+    <div class="tw-flex tw-flex-col tw-items-center tw-justify-between tw-my-[60px] tw-w-full tw-px-4 sm:tw-w-[80%] lg:tw-w-[65%]">
+      <div class="tw-flex tw-flex-col tw-gap-10 tw-w-full tw-max-w-[490px]">
         <div class="tw-flex tw-flex-col tw-gap-6 tw-items-center">
           <NavLogo class="tw-w-[180px] tw-h-[45.45px] tw-scale-150" />
 
@@ -42,13 +42,20 @@
           </div>
 
           <div class="tw-flex tw-items-center tw-text-center tw-justify-center tw-gap-3">
-            <span class="tw-text-lg tw-font-medium tw-tracking-[0.2em] tw-text-[#D4D3D3]">
+            <span
+              class="tw-hidden sm:tw-inline tw-text-lg tw-font-medium tw-tracking-[0.2em] tw-text-[#D4D3D3]"
+            >
               ------------
             </span>
-            <a href="/reset-password-request" class="tw-text-[#2374E1] P2-M">
+            <a
+              href="/reset-password-request"
+              class="tw-text-[#2374E1] P2-M tw-whitespace-nowrap"
+            >
               Forgot your password ?
             </a>
-            <span class="tw-text-lg tw-font-medium tw-tracking-[0.2em] tw-text-[#D4D3D3]">
+            <span
+              class="tw-hidden sm:tw-inline tw-text-lg tw-font-medium tw-tracking-[0.2em] tw-text-[#D4D3D3]"
+            >
               ------------
             </span>
           </div>

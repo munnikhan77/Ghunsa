@@ -1,5 +1,5 @@
 <template>
-  <div class="tw-grid tw-grid-cols-2 tw-gap-6">
+  <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-6">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiFormLabel label="Name" />
       <div>
@@ -19,7 +19,7 @@
       </div>
     </div>
   </div>
-  <div class="tw-grid tw-grid-cols-2 tw-gap-6">
+  <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-6">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiFormLabel label="Email" />
       <div>

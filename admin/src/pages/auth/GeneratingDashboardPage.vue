@@ -1,7 +1,7 @@
 <template>
-  <div class="tw-my-[60px] tw-h-full tw-mx-auto tw-flex tw-flex-col tw-w-[1047px] tw-gap-[41px]">
+  <div class="tw-my-[60px] tw-h-full tw-mx-auto tw-flex tw-flex-col tw-w-full tw-max-w-[1047px] tw-gap-[41px]">
     <div class="tw-flex tw-items-center tw-gap-4">
-      <div class="tw-flex tw-flex-col tw-gap-2 tw-w-[967px]">
+      <div class="tw-flex tw-flex-col tw-gap-2 tw-w-full tw-max-w-[967px]">
         <UiTitle label="Generating Your Dashboard" />
         <UiDescription
           data="We're currently working on generating your pages to provide you with the best experience possible. Hang tight!"
@@ -12,13 +12,13 @@
 
     </div>
 
-    <img :src="dashboard" class="tw-h-[585px] tw-w-[1047px] tw-object-cover" />
+    <img :src="dashboard" class="tw-h-[585px] tw-w-full tw-max-w-[1047px] tw-object-cover" />
 
-    <UiDialog width="tw-w-[600px]" v-model:show="openWelcomeDialog" title="" position="standard">
+    <UiDialog width="tw-w-full tw-max-w-[600px]" v-model:show="openWelcomeDialog" title="" position="standard">
       <template #body>
         <div class="tw-flex tw-flex-col tw-gap-10 tw-items-center">
           <img :src="welcomeImage" alt="welcome-image" />
-          <div class="tw-flex tw-flex-col tw-items-center tw-gap-3 tw-w-[552px]">
+          <div class="tw-flex tw-flex-col tw-items-center tw-gap-3 tw-w-full tw-max-w-[552px]">
             <div class="tw-flex tw-gap-2 tw-items-center">
               <UiTitle label="Welcome to" />
               <img :src="sociair" alt="sociair" class="tw-w-[79.2px] tw-h-[20px]"/>

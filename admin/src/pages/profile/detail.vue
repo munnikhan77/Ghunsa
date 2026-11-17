@@ -49,11 +49,11 @@
       <template #left>
         <div class="col-12">
           <UiLabelValueCard
-            class="tw-col-span-4"
+            class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
             label="Created On"
             :value="detail?.created_at_parsed ?? '-'"
           />
-          <div class="tw-col-span-6" v-if="detail?.created_by">
+          <div class="tw-col-span-12 md:tw-col-span-6" v-if="detail?.created_by">
             <div class="tw-text-gray-500">Created By</div>
             <div v-if="detail?.created_by" class="tw-flex tw-gap-2 q-m-xs tw-items-center">
               <UiAvatar :image="detail?.created_by?.photo" :size="20" />

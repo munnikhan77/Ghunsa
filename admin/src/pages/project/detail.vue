@@ -22,7 +22,7 @@
           </div>
         </div>
         <UiLabelValueCard
-          class="tw-col-span-4"
+          class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
           label="Created At"
           :value="detail?.created_at_parsed || detail?.created_at || '-'"
         />

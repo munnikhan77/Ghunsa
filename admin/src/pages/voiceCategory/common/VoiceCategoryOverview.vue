@@ -1,19 +1,19 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
-    <UiLabelValueCard class="tw-col-span-4" label="Title" :value="detail?.title ?? '-'" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Title" :value="detail?.title ?? '-'" />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Title (Nepali)"
       :value="detail?.title_ne ?? '-'"
     />
-    <UiLabelValueCard class="tw-col-span-4" label="Slug" :value="detail?.slug ?? '-'" />
+    <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Slug" :value="detail?.slug ?? '-'" />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Order"
       :value="detail?.sort_order ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Status"
       :value="detail?.status ? 'Active' : 'Inactive'"
     />

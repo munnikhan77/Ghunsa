@@ -2,7 +2,7 @@
   <div
     class="tw-w-full tw-h-[100vh] tw-flex tw-flex-col tw-items-center tw-justify-between tw-py-10"
   >
-    <div class="tw-flex tw-flex-col tw-w-[490px] tw-gap-10">
+    <div class="tw-flex tw-flex-col tw-w-full tw-max-w-[490px] tw-gap-10">
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-6">
         <NavLogo class="tw-w-[180px] tw-h-[45.45px]" />
 

@@ -73,7 +73,7 @@
 
       <!-- Delete Confirmation Dialog -->
       <q-dialog v-model="showDeleteConfirm" persistent>
-        <q-card class="tw-p-4 tw-w-[400px]">
+        <q-card class="tw-p-4 tw-w-full tw-max-w-[400px]">
           <q-card-section>
             <div class="H5 tw-mb-4">Confirm Deletion</div>
             <div>

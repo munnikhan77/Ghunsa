@@ -1,0 +1,205 @@
+// ============================================================================
+// Responsive layer
+// ----------------------------------------------------------------------------
+// This file holds the cross-cutting responsive rules for the admin panel.
+//
+// It is intentionally written in PLAIN CSS (not Tailwind utilities) because a
+// large part of the UI comes from the `sociair-quasar-crud` package inside
+// node_modules. We cannot edit those templates (changes are wiped on every
+// reinstall), and Tailwind only generates classes it finds while scanning
+// files on disk, so injecting new utility classes into vendor markup at build
+// time would not produce any CSS. Plain CSS overrides avoid both problems.
+//
+// Breakpoints are aligned with Quasar:
+//   xs <600  |  sm 600-1023  |  md 1024-1439  |  lg 1440+
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// 1. Global overflow guard
+//    A single too-wide child used to drag the whole page sideways. Containers
+//    default to min-width:auto in flex/grid, which refuses to shrink; forcing
+//    min-width:0 lets children shrink instead of pushing the page out.
+// ---------------------------------------------------------------------------
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.q-page-container,
+.q-page {
+  min-width: 0;
+  max-width: 100%;
+}
+
+// Long unbroken strings (URLs, emails, API keys) are a common overflow source.
+.q-table td,
+.q-item__label,
+.q-card__section {
+  overflow-wrap: break-word;
+}
+
+// ---------------------------------------------------------------------------
+// 2. Vendor page header (UiAccountPageNavbar)
+//    Root is a non-wrapping `justify-between` row holding the page title plus
+//    up to ~10 action buttons. Below desktop it must wrap instead of squeezing
+//    the title to nothing.
+// ---------------------------------------------------------------------------
+@media (max-width: 1023px) {
+  .tw-flex.tw-items-center.tw-justify-between.tw-w-full {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  // Title cluster: allow it to shrink and wrap rather than overflow.
+  .tw-flex.tw-gap-6.tw-items-center {
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  // Tab strip inside the header is hard-coded to 203px.
+  .tw-w-\[203px\] {
+    width: 100%;
+    max-width: 203px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. Vendor detail shell (UiDetailLayout)
+//    A 12-column grid split 3 / 9. At phone and tablet widths a 25% sidebar is
+//    unusable, so the two panes stack.
+// ---------------------------------------------------------------------------
+@media (max-width: 1023px) {
+  .tw-grid.tw-grid-cols-12.tw-rounded-\[5px\].tw-border-blue-100 {
+    display: block;
+
+    > .tw-col-span-3 {
+      border-right: 0 !important;
+      border-bottom: 1px solid #deeafb;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. Dialogs
+//    Both the app's UiDialog and the vendor one set width/max-width as INLINE
+//    styles (default 840px / 70vw). 70vw of a 390px phone is a 273px dialog,
+//    so these need !important to be relaxed on small screens.
+// ---------------------------------------------------------------------------
+@media (max-width: 1023px) {
+  .q-dialog__inner > .q-card,
+  .q-dialog__inner > div > .q-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .q-dialog__inner--right > .q-card,
+  .q-dialog__inner--left > .q-card {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 599px) {
+  // Reclaim the generous desktop padding on phones.
+  .q-dialog__inner > .q-card {
+    padding: 16px !important;
+  }
+
+  // Standard (centered) dialogs should not be pinned to a tiny box.
+  .q-dialog__inner--standard > .q-card {
+    max-height: calc(100vh - 32px);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 5. Tables
+//    q-table scrolls horizontally on its own, but the toolbar and pagination
+//    rows do not wrap, and cell padding is wasteful on phones.
+// ---------------------------------------------------------------------------
+.q-table__container {
+  max-width: 100%;
+}
+
+.q-table__middle {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1023px) {
+  .q-table__top,
+  .q-table__bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 599px) {
+  .q-table th,
+  .q-table td {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+
+  .q-table th {
+    font-size: 13px !important;
+  }
+
+  .q-table tbody td {
+    font-size: 13px;
+  }
+
+  // Pagination: keep the controls on one legible line.
+  .q-table__bottom {
+    font-size: 12px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Filter / form rows
+//    Vendor filters use Quasar's `row q-col-gutter-md` with `col-12` children,
+//    which is already fluid; this just stops them overflowing their wrapper.
+// ---------------------------------------------------------------------------
+.row.q-col-gutter-md {
+  max-width: 100%;
+}
+
+@media (max-width: 599px) {
+  // Tabs that use `align="justify"` cram text; let them scroll instead.
+  .q-tabs--horizontal .q-tabs__content {
+    overflow-x: auto;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 7. Images and media
+// ---------------------------------------------------------------------------
+img,
+video,
+canvas,
+svg.responsive {
+  max-width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// 8. Editor (TipTap) — toolbars are long button rows.
+// ---------------------------------------------------------------------------
+@media (max-width: 1023px) {
+  .tiptap-toolbar,
+  .editor-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+.tiptap {
+  max-width: 100%;
+
+  img {
+    height: auto;
+  }
+
+  table {
+    width: 100% !important;
+    display: block;
+    overflow-x: auto;
+  }
+}

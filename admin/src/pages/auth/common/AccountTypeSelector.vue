@@ -1,11 +1,11 @@
 <template>
-  <div class="tw-flex tw-flex-col tw-gap-6 tw-mt-[143px] tw-mx-auto tw-w-[1008px]">
+  <div class="tw-flex tw-flex-col tw-gap-6 tw-mt-[143px] tw-mx-auto tw-w-full tw-max-w-[1008px]">
     <div class="tw-flex tw-flex-col tw-gap-2">
       <UiTitle label=" Choose your Account Type" />
       <UiDescription data="Your answer will help us to give you the best start." />
     </div>
 
-    <div class="tw-grid tw-grid-cols-4 tw-gap-3">
+    <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-3">
     </div>
 
     <div class="tw-flex tw-justify-between">

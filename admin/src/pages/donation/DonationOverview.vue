@@ -1,10 +1,10 @@
 <template>
   <div class="tw-flex tw-flex-col tw-gap-4">
     <div class="tw-grid tw-grid-cols-12 tw-gap-4">
-      <UiLabelValueCard class="tw-col-span-4" label="Name" :value="detail.name ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Name" :value="detail.name ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
 
-      <div class="tw-flex tw-flex-col tw-col-span-3">
+      <div class="tw-flex tw-flex-col tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-3">
         <div class="tw-text-gray-500 S1">Status</div>
         <div class="tw-pt-2 tw-flex">
           <q-radio
@@ -21,7 +21,7 @@
           />
         </div>
       </div>
-      <UiLabelValueCard class="tw-col-span-4" label="Mobile" :value="detail.mobile ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4" label="Mobile" :value="detail.mobile ?? '-'" />
     </div>
     <div>
       <ActivityComments :model-type="detail?.module_name" @refresh="refreshTimeline" />

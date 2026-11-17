@@ -7,7 +7,7 @@
     <div
       class="tw-flex tw-flex-col tw-gap-4 tw-border tw-p-4 tw-border-primary-100 tw-rounded-lg tw-bg-white"
     >
-      <div class="tw-grid tw-grid-cols-2 tw-gap-4">
+      <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-4">
         <div>
           <UiFormLabel label="Email" required />
           <InputField

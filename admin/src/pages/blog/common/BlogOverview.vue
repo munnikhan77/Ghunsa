@@ -1,11 +1,11 @@
 <template>
   <div class="tw-grid tw-grid-cols-12 tw-gap-4">
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Short Description"
       :value="detail?.short_description"
     />
-    <div class="tw-flex tw-flex-col tw-col-span-4 tw-py-3 tw-gap-1">
+    <div class="tw-flex tw-flex-col tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4 tw-py-3 tw-gap-1">
   <div class="tw-text-gray-500">Category</div>
   <div class="tw-text-gray-800 tw-flex tw-flex-wrap tw-gap-x-1">
     <template v-if="detail?.categories?.length">
@@ -22,7 +22,7 @@
   </div>
 </div>
 
-    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-4">
+    <div class="tw-flex tw-flex-col tw-py-3 tw-gap-1 tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4">
       <p class="tw-text-gray-500">Image</p>
       <div class="tw-flex tw-gap-2" v-if="detail.upload_multiple?.length > 0">
         <UiImage
@@ -38,23 +38,23 @@
     </div>
 
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Title"
       :value="detail.seo_title ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Description"
       :value="detail.seo_description ?? '-'"
     />
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="SEO Keywords"
       :value="detail?.seo_keywords?.map((attr: any) => attr).join(', ') ?? '-'"
     />
 
     <UiLabelValueCard
-      class="tw-col-span-4"
+      class="tw-col-span-12 sm:tw-col-span-6 lg:tw-col-span-4"
       label="Publish At"
       :value="detail?.published_at_parsed ?? '-'"
     />

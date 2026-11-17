@@ -4,12 +4,12 @@
     style="height: calc(100vh - 85px);"
   >
     <div>
-      <img :src="NoPermissonImage" class="tw-w-[360px] tw-h-[394.93px]" />
+      <img :src="NoPermissonImage" class="tw-w-full tw-max-w-[360px] tw-h-[394.93px]" />
     </div>
 
     <div class="tw-flex tw-items-center tw-flex-col tw-text-center">
       <p class="H3 !tw-text-[26px] tw-text-primary-700 tw-mt-6">Permission Not Granted</p>
-      <p class="tw-text-gray-700 tw-mt-3 tw-text-xl tw-w-[672px] tw-h-[84px]">
+      <p class="tw-text-gray-700 tw-mt-3 tw-text-xl tw-w-full tw-max-w-[672px] tw-h-[84px]">
         You do not have the required permissions to access this page or perform this action.
       </p>
     </div>
