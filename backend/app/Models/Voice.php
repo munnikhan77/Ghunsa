@@ -29,6 +29,9 @@ class  Voice extends Model
             'align' => 'left',
             'type' => 'text',
             'sortable' => false,
+            // The raw relation would land in the cell as a JSON dump, so the
+            // list shows the category titles joined into one line instead.
+            'formatter' => fn ($categories) => collect($categories)->pluck('title')->implode(', '),
         ],
         [
             'name' => 'card_type',

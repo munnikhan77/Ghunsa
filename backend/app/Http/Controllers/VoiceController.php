@@ -18,6 +18,9 @@ class VoiceController extends CrudController
     /** How many voices a homepage row shows before "See all". */
     private const HOME_PER_CATEGORY = 4;
 
+    /** Eager-loaded so the admin list can print category titles per row. */
+    public array $withAll = ['categories'];
+
     public function __construct()
     {
         parent::__construct(
