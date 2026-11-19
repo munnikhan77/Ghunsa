@@ -40,37 +40,42 @@ export const useLanguageStore = defineStore("language", () => {
         : "en")
   );
 
+  // The query is dropped from the address bar as soon as the page is mounted
+  // (see `syncUrl`), so it can no longer be re-read on the next request. The
+  // cookie takes over from here, which is what keeps a shared Nepali link
+  // reading in Nepali after a reload. Client-only: the server must not write
+  // this cookie onto a messenger's or crawler's preview fetch.
+  if (import.meta.client && injectedLanguage) {
+    cookie.value = injectedLanguage;
+  }
+
   const isNepali = computed(() => selectedLanguage.value === "ne");
 
-  // Keep the address bar in step with the reading language, so whatever the
-  // visitor copies out of it carries that language to the next reader (and to
-  // the crawler that builds the preview card). `ne` is spelled out; `en` is the
-  // server default, so its links stay clean.
+  // The reading language is kept OUT of the address bar in both languages: the
+  // cookie already carries it across requests, so the URL a visitor sees and
+  // copies stays clean. Links built for sharing still spell the language out —
+  // see `useShareLink` — because the messenger fetching them has no cookie.
+  // All this does is clear a `lang` query once it has been read.
   const router = useRouter();
 
-  const syncUrl = (lang: Language) => {
+  const syncUrl = () => {
     if (!import.meta.client) return;
 
     const current = router.currentRoute.value;
+    if (current.query.lang === undefined) return;
+
     const query = { ...current.query };
+    delete query.lang;
 
-    if (lang === "ne") {
-      if (query.lang === "ne") return;
-      query.lang = "ne";
-    } else {
-      if (query.lang === undefined) return;
-      delete query.lang;
-    }
-
-    // replace(), not push(): switching language is not a step in history the
-    // back button should have to walk through.
+    // replace(), not push(): the query is an implementation detail and should
+    // not be a step the back button has to walk through.
     router.replace({ path: current.path, query, hash: current.hash });
   };
 
   const setLanguage = (lang: Language) => {
     selectedLanguage.value = lang;
     cookie.value = lang;
-    syncUrl(lang);
+    syncUrl();
   };
 
   return {
