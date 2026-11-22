@@ -151,6 +151,7 @@ class  Project extends Model
                 'name' => 'upload_multiple',
                 'type' => 'upload_multiple',
                 'label' => 'Images',
+                'field_info' => 'Recommended ratio 16:9 (e.g. 1600 x 900 px). JPG/PNG/WebP.',
                 'tag' => 'upload_project',
                 'wrapper' => [
                     'class' => 'col-12'

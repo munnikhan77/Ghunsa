@@ -156,6 +156,7 @@ class Founder extends Model
                 'name' => 'upload',
                 'label' => 'Photo',
                 'type' => 'upload',
+                'field_info' => 'Recommended ratio 4:5 portrait (e.g. 800 x 1000 px). JPG/PNG/WebP, keep face centered.',
                 'wrapper' => ['class' => 'col-12'],
                 'rules' => ['nullable'],
             ],

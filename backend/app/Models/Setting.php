@@ -134,6 +134,7 @@ class Setting extends Model
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Image',
+                'field_info' => 'Use the size required by this setting (logo: transparent PNG/SVG, banner: 16:9 e.g. 1920 x 1080 px).',
                 'wrapper' => ['class' => 'col-12'],
                 'rules' => ['nullable'],
                 'limit' => 1,

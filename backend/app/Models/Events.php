@@ -162,6 +162,7 @@ class  Events extends Model
                 'name' => 'upload_multiple',
                 'type' => 'upload_multiple',
                 'label' => 'Images',
+                'field_info' => 'Recommended ratio 4:5 portrait (e.g. 1080 x 1350 px). Keep the subject centered, it is cropped to a wide banner on the detail page.',
                 'tag' => 'upload_events',
                 'wrapper' => [
                     'class' => 'col-12'

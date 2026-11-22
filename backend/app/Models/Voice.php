@@ -204,6 +204,7 @@ class  Voice extends Model
             'name' => 'upload',
             'label' => 'Thumbnail',
             'type' => 'upload',
+            'field_info' => 'Recommended ratio 4:3 (e.g. 1200 x 900 px). JPG/PNG/WebP.',
             'wrapper' => [
                 'class' => 'col-12',
             ],

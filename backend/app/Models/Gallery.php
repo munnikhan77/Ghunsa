@@ -146,6 +146,7 @@ class Gallery extends Model
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Cover Image',
+                'field_info' => 'Recommended ratio 16:10 (e.g. 1600 x 1000 px). JPG/PNG/WebP.',
                 'tag' => self::COVER_TAG,
                 'wrapper' => [
                     'class' => 'col-12',
@@ -158,6 +159,7 @@ class Gallery extends Model
                 'name' => 'upload_multiple',
                 'type' => 'upload_multiple',
                 'label' => 'Photos',
+                'field_info' => 'Recommended ratio 16:10 or 3:2 landscape (e.g. 1600 x 1000 px). JPG/PNG/WebP.',
                 'tag' => self::PHOTOS_TAG,
                 'wrapper' => [
                     'class' => 'col-12',

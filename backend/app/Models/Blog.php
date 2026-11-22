@@ -177,6 +177,7 @@ class  Blog extends Model
                 'name' => 'upload',
                 'type' => 'upload',
                 'label' => 'Image',
+                'field_info' => 'Recommended ratio 16:9 (e.g. 1600 x 900 px). JPG/PNG/WebP.',
                 'wrapper' => [
                     'class' => 'col-12'
                 ],
